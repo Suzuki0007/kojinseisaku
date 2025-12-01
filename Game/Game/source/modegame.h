@@ -5,6 +5,7 @@
 #include <memory>
 #include "modemenu.h"
 #include "charabase.h"
+#include "objectbase.h"
 #include "camera.h"
 #include "player.h"
 #include "map.h"
@@ -32,27 +33,35 @@ public:
 
 	bool PushChara(CharaBase* move, CharaBase* stop);
 	
-	static bool IsHitCircle(CharaBase* c1, CharaBase* c2);
+	bool IsHitCircle(CharaBase* c1, CharaBase* c2);
 	bool IsHitCircle(CharaBase* target)
 	{
-		// thisはModeGame*型なので、CharaBase*にキャストできません。
-		// ModeGameがCharaBaseを継承していないため、_charaなどから自分のCharaBase*を取得する必要があります。
-		// 例: 主人公キャラが_chara[0]の場合
-		if(_chara.empty()) return false;
-		return IsHitCircle(_chara[0].get(), target);
+		return IsHitCircle(_player.get(), target);
 	}
 
-	bool EscapeCollision();
-	bool CharaToCharaCollision(CharaBase* c1, CharaBase* c2);
+	// 当たり判定処理
+	bool EscapeCollision();// キャラの回避処理
+	bool CharaToCharaCollision(CharaBase* c1, CharaBase* c2);// キャラ同士の当たり判定処理
+	bool CharaToCubeCollision(CharaBase* chara, Cube* cube);// キャラとキューブの当たり判定処理
+	bool LandCheck();// 着地判定処理
 
-	bool CharaToCubeCollision(CharaBase* chara, Cube* cube);
-	bool LandCheck();
+	// デバック関数
+	bool DebugInitialize();
+	bool DebugProcess();
+	bool DebugRender();
+
+	// カメラ情報
+	bool PlayerCameraInfo();// プレイヤーのカメラ情報表示
+
+	// オブジェクト関数
+	bool ObjectInitialize();
 
 protected:
 	Camera* _camera;
 
 	// キャラクタ管理
 	std::vector<std::shared_ptr<CharaBase>> _chara;
+	std::vector<std::shared_ptr<ObjectBase>> _object;
 	std::shared_ptr<Player> _player;
 	// マップ
 	std::shared_ptr<Map> _map;

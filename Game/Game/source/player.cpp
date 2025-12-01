@@ -279,7 +279,6 @@ bool Player::Process()
 			{
 				_dir = v;
 				_status = STATUS::WALK;
-
 				_pos.x += v.x;
 				_pos.z += v.z;
 			}
@@ -294,8 +293,6 @@ bool Player::Process()
 			}
 		}
 	}
-
-
 
 	// ステータスが変わっていないか？
 	if(old_status == _status)

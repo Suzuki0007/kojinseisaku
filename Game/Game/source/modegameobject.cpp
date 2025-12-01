@@ -1,0 +1,21 @@
+#include "modegame.h"
+#include "player.h"
+#include "cube.h"
+#include "map.h"
+
+// オブジェクトの初期化
+bool ModeGame::ObjectInitialize()
+{
+	// キューブ初期化
+	_cube = std::make_shared<Cube>();
+	_object.emplace_back(_cube);
+
+	// マップ初期化
+	_map = std::make_shared<Map>();
+	_object.emplace_back(_map);
+
+	// プレイヤー初期化
+	_player = std::make_shared<Player>();
+	_chara.push_back(_player);
+	return true;
+}

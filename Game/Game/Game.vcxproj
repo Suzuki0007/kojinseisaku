@@ -24,6 +24,8 @@
     <ClInclude Include="source\camera.h" />
     <ClInclude Include="source\charabase.h" />
     <ClInclude Include="source\cube.h" />
+    <ClInclude Include="source\enemy.h" />
+    <ClInclude Include="source\enemybase.h" />
     <ClInclude Include="source\map.h" />
     <ClInclude Include="source\menuitembase.h" />
     <ClInclude Include="source\modeeffekseer.h" />
@@ -31,6 +33,7 @@
     <ClInclude Include="source\modemenu.h" />
     <ClInclude Include="source\objectbase.h" />
     <ClInclude Include="source\player.h" />
+    <ClInclude Include="source\playerbase.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\applicationglobal.cpp" />
@@ -38,13 +41,19 @@
     <ClCompile Include="source\camera.cpp" />
     <ClCompile Include="source\charabase.cpp" />
     <ClCompile Include="source\cube.cpp" />
+    <ClCompile Include="source\enemy.cpp" />
+    <ClCompile Include="source\enemybase.cpp" />
     <ClCompile Include="source\map.cpp" />
     <ClCompile Include="source\menuitembase.cpp" />
     <ClCompile Include="source\modeeffekseer.cpp" />
     <ClCompile Include="source\modegame.cpp" />
+    <ClCompile Include="source\modegamecollision.cpp" />
+    <ClCompile Include="source\modegamedebug.cpp" />
+    <ClCompile Include="source\modegameobject.cpp" />
     <ClCompile Include="source\modemenu.cpp" />
     <ClCompile Include="source\objectbase.cpp" />
     <ClCompile Include="source\player.cpp" />
+    <ClCompile Include="source\playerbase.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

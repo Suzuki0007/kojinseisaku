@@ -1,9 +1,9 @@
 #pragma once
-#include "charabase.h"
+#include "playerbase.h"
 #include "camera.h"
-class Player : public CharaBase
+class Player : public PlayerBase
 {
-	typedef CharaBase base;
+	typedef PlayerBase base;
 public:
 	virtual bool Initialize();
 	virtual bool Terminate();
