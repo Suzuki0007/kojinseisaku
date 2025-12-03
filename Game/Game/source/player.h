@@ -18,6 +18,8 @@ public:
 
 	void SetCamera(Camera* cam)  override { _cam = cam; }
 
+	bool AttackCapsule(VECTOR underpos, VECTOR overpos,float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir);
+
 protected:
 	Camera* _cam;
 	float _mv_speed;

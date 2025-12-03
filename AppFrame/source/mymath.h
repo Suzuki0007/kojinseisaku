@@ -4,6 +4,31 @@
 #define	DEG2RAD(x)			( ((x) / 180.0f ) * PI )
 #define	RAD2DEG(x)			( ((x) * 180.0f ) / PI )
 
+// 当たり判定用構造体
+struct COLLISIONCAPSULE
+{
+	VECTOR underpos;	// カプセルの下端座標
+	VECTOR overpos;		// カプセルの上端座標
+	float r;			// カプセルの半径
+	int modelhandle;	// 追従させるモデルのハンドル
+	int framenum;		// 追従させるモデルのフレーム番号
+};
+
+// 攻撃判定用構造体
+struct ATTACKCOLLISION
+{
+	std::string attackChara; // 攻撃をしたキャラクターの名前
+	MATRIX modelId; // 1フレーム前の追従させるモデルのフレーム変換行列
+	VECTOR vector;	// 攻撃の向き
+	float damage;	// ダメージ量
+	int waittime;	// 攻撃が有効になるまでの時間
+	int activetime;	// 攻撃が有効な時間
+	bool follow;	// カメラ方向に追従するかどうか
+	bool isHit = true;		// 当たったかどうか
+};
+
+
+
 struct AABB
 {
 	VECTOR min;
