@@ -2,6 +2,7 @@
 #include "objectbase.h"
 #include "appframe.h"
 #include "camera.h"
+#include <map>
 
 class Map : public ObjectBase
 {
@@ -12,7 +13,7 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	auto GetHandleMap() { return _handle_map; }
+	auto& GetHandleMap() { return _handle_map; }
 	auto GetHandleSkySphere() { return _handle_sky_sphere; }
 	auto GetFrameMapCollision() { return _frame_map_collision; }
 	auto GetHandleShadowMap() { return _handle_shadow_map; }
@@ -22,7 +23,8 @@ public:
 protected:
 	Camera* _cam;
 	// マップ用
-	int _handle_map;
+	// しまって取り出すときにstd::mapで管理
+	std::map<std::string, int> _handle_map;// std::map<マップ名, ハンドル>
 	int _handle_sky_sphere;
 	int _frame_map_collision;
 

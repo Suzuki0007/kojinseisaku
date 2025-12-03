@@ -38,11 +38,18 @@ bool ModeGame::DebugProcess()
 	}
 	if(_d_view_collision)
 	{
-		MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), TRUE);
+		if(_map->GetHandleMap().count("main") > 0)
+		{
+			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), TRUE);
+		}
+		
 	}
 	else
 	{
-		MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), FALSE);
+		if(_map->GetHandleMap().count("main") >= 0)
+		{
+			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), FALSE);
+		}
 	}
 
 	return true;

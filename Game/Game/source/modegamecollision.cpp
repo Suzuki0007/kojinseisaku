@@ -45,7 +45,7 @@ bool ModeGame::EscapeCollision()
 		MV1_COLL_RESULT_POLY hitPoly;
 
 		// 主人公の腰位置から下方向への直線
-		hitPoly = MV1CollCheck_Line(_map->GetHandleMap(), _map->GetFrameMapCollision(),
+		hitPoly = MV1CollCheck_Line(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(),
 			VAdd(_player->GetPos(), VGet(0, _player->GetColSubY(), 0)), VAdd(_player->GetPos(), VGet(0, -99999.f, 0)));
 		if(hitPoly.HitFlag)
 		{
@@ -122,7 +122,7 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 				{
 					MV1_COLL_RESULT_POLY hitpoly;
 					hitpoly = MV1CollCheck_Line(
-						_map->GetHandleMap(),
+						_map->GetHandleMap().at("main"),
 						_map->GetFrameMapCollision(),
 						VAdd(move->GetPos(), VGet(0, move->GetColSubY(), 0)), VAdd(move->GetPos(), VGet(0, -9999.f, 0))
 					);
@@ -254,7 +254,7 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	{
 		MV1_COLL_RESULT_POLY hitpoly;
 		hitpoly = MV1CollCheck_Line(
-			_map->GetHandleMap(),
+			_map->GetHandleMap().at("main"),
 			_map->GetFrameMapCollision(),
 			VAdd(chara->GetPos(), VGet(0, chara->GetColSubY(), 0)),
 			VAdd(chara->GetPos(), VGet(0, -9999.f, 0))
@@ -313,7 +313,7 @@ bool ModeGame::LandCheck()
 
 			MV1_COLL_RESULT_POLY hitpoly;
 			hitpoly = MV1CollCheck_Line(
-				_map->GetHandleMap(),
+				_map->GetHandleMap().at("main"),
 				_map->GetFrameMapCollision(),
 				start,
 				end
@@ -382,7 +382,7 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 
 		// 主人公の腰位置から下方向への直線
 		hitpoly = MV1CollCheck_Line(
-			_map->GetHandleMap(),
+			_map->GetHandleMap().at("main"),
 			_map->GetFrameMapCollision(),
 			VAdd(move->GetPos(), VGet(0, move->GetColSubY(), 0)), VAdd(move->GetPos(), VGet(0, -9999.f, 0))
 		);
