@@ -22,10 +22,10 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	bool GetDebugViewCollision() { return _d_view_collision; }
-	bool GetDebugUseCollision() { return _d_use_collision; }
-	bool GetDebugViewCameraInfo() { return _d_view_camera_info; }
-	bool GetDebugViewShadowMap() { return _d_view_shadow_map; }
+	bool GetDebugViewCollision() const { return _d_view_collision; }
+	bool GetDebugUseCollision() const { return _d_use_collision; }
+	bool GetDebugViewCameraInfo() const { return _d_view_camera_info; }
+	bool GetDebugViewShadowMap() const { return _d_view_shadow_map; }
 	void SetDebugViewCollsion(bool d) { this->_d_view_collision = d; }
 	void SetDebugUseCollision(bool d) { this->_d_use_collision = d; }
 	void SetDebugViewCameraInfo(bool d) { this->_d_view_camera_info = d; }
