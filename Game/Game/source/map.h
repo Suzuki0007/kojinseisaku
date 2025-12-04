@@ -24,7 +24,7 @@ protected:
 	Camera* _cam;
 	// マップ用
 	// しまって取り出すときにstd::mapで管理
-	std::map<std::string, int> _handle_map;// std::map<マップ名, ハンドル>
+	int _handle_map;// std::map<マップ名, ハンドル>
 	int _handle_sky_sphere;
 	int _frame_map_collision;
 

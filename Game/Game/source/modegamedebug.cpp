@@ -38,18 +38,12 @@ bool ModeGame::DebugProcess()
 	}
 	if(_d_view_collision)
 	{
-		if(_map->GetHandleMap().count("main") > 0)
-		{
-			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), TRUE);
-		}
+			MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), TRUE);
 		
 	}
 	else
 	{
-		if(_map->GetHandleMap().count("main") >= 0)
-		{
-			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), FALSE);
-		}
+			MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), FALSE);
 	}
 
 	return true;
@@ -58,6 +52,35 @@ bool ModeGame::DebugProcess()
 // デバック用の描画
 bool ModeGame::DebugRender()
 {
+	// 画面にデバッグ文字列を出力（DrawFormatString を使用）
+	{
+		int sx = 500;
+		int sy = 10;
+		int line = 18;
+		int y = sy;
+		int modelHandle = -1;
+		int frameIndex = -1;
+		if(_map && _map->GetHandleMap() > 0)
+		{
+			modelHandle = _map->GetHandleMap();
+		}
+		if(_map)
+		{
+			frameIndex = _map->GetFrameMapCollision();
+		}
+
+		DrawFormatString(sx, y, GetColor(255, 255, 255), "Map Handle(main) : %d", modelHandle); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 255), "Map Frame(collision) : %d", frameIndex); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 0), "ViewCollision : %d   UseCollision : %d", _d_view_collision ? 1 : 0, _d_use_collision ? 1 : 0); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 0), "ViewShadowMap : %d", _d_view_shadow_map ? 1 : 0); y += line;
+
+		if(_camera)
+		{
+			DrawFormatString(sx, y, GetColor(192, 255, 192), "Cam Pos : %0.2f, %0.2f, %0.2f", _camera->_v_pos.x, _camera->_v_pos.y, _camera->_v_pos.z); y += line;
+			DrawFormatString(sx, y, GetColor(192, 255, 192), "Cam Target : %0.2f, %0.2f, %0.2f", _camera->_v_target.x, _camera->_v_target.y, _camera->_v_target.z); y += line;
+		}
+	}
+
 	// 0,0,0を中心に線を引く
 	{
 		float linelenght = 1000.f;

@@ -1,5 +1,14 @@
 #include "player.h"
 
+
+// プレイヤーの移動
+bool Player::PlayerMove(VECTOR v)
+{
+	//_pos.x += v.x;
+	//_pos.z += v.z;
+	return true;
+}
+
 // 初期化
 bool Player::Initialize()
 {
@@ -51,6 +60,7 @@ bool Player::Terminate()
 	base::Terminate();
 	return true;
 }
+
 
 // 計算処理
 bool Player::Process()
@@ -274,13 +284,13 @@ bool Player::Process()
 		}
 		else
 		{
+
 			// 移動量をそのままキャラの向きにする
 			if(VSize(v) > 0.0f)
 			{
 				_dir = v;
 				_status = STATUS::WALK;
-				_pos.x += v.x;
-				_pos.z += v.z;
+				PlayerMove(v);
 			}
 			else
 			{
@@ -292,6 +302,7 @@ bool Player::Process()
 				}
 			}
 		}
+
 	}
 
 	// ステータスが変わっていないか？

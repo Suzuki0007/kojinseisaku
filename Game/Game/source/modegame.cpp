@@ -25,6 +25,7 @@ bool ModeGame::Initialize()
 		object->Initialize();
 	}
 
+
 	_map->SetCamera(_camera);
 	_player->SetCamera(_camera);
 
@@ -95,11 +96,11 @@ bool ModeGame::Process()
 	DebugProcess();// デバック処理
 	
 	// キャラ処理
-
 	for(auto& chara : _chara)
 	{
 		chara->Process();
 	}
+
 
 	// オブジェクト処理
 	for(auto& object : _object)
@@ -111,6 +112,8 @@ bool ModeGame::Process()
 	EscapeCollision();
 	CharaToCubeCollision(_player.get(), _cube.get());
 	LandCheck();
+
+
 
 	// プレイヤーのカメラ情報表示
 	PlayerCameraInfo();

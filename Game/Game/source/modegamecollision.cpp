@@ -45,7 +45,7 @@ bool ModeGame::EscapeCollision()
 		MV1_COLL_RESULT_POLY hitPoly;
 
 		// 主人公の腰位置から下方向への直線
-		hitPoly = MV1CollCheck_Line(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(),
+		hitPoly = MV1CollCheck_Line(_map->GetHandleMap(), _map->GetFrameMapCollision(),
 			VAdd(_player->GetPos(), VGet(0, _player->GetColSubY(), 0)), VAdd(_player->GetPos(), VGet(0, -99999.f, 0)));
 		if(hitPoly.HitFlag)
 		{
@@ -122,7 +122,7 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 				{
 					MV1_COLL_RESULT_POLY hitpoly;
 					hitpoly = MV1CollCheck_Line(
-						_map->GetHandleMap().at("main"),
+						_map->GetHandleMap(),
 						_map->GetFrameMapCollision(),
 						VAdd(move->GetPos(), VGet(0, move->GetColSubY(), 0)), VAdd(move->GetPos(), VGet(0, -9999.f, 0))
 					);
@@ -154,202 +154,202 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 
 bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 {
-	if(!chara || !cube)
-	{
-		return false;
-	}
+	//if(!chara || !cube)
+	//{
+	//	return false;
+	//}
 
-	if(cube->GetVertexCount() == 0)
-	{
-		return false;
-	}
+	//if(cube->GetVertexCount() == 0)
+	//{
+	//	return false;
+	//}
 
-	_resolve_on_y = false;
-	_landed_on_up = false;
+	//_resolve_on_y = false;
+	//_landed_on_up = false;
 
-	AABB box = cube->GetAABB();
-	VECTOR pos = chara->GetPos();
-	float r = (float)chara->GetCollisionR();
+	//AABB box = cube->GetAABB();
+	//VECTOR pos = chara->GetPos();
+	//float r = (float)chara->GetCollisionR();
 
-	if(!IsHitSphereAABB(pos, r, box))
-	{
-		return false;
-	}
+	//if(!IsHitSphereAABB(pos, r, box))
+	//{
+	//	return false;
+	//}
 
-	float dxmin = box.min.x - (pos.x + r);
-	float xmin = dxmin * dxmin;
-	float dxmax = box.max.x - (pos.x - r);
-	float xmax = dxmax * dxmax;
-	float dymin = box.min.y - (pos.y + r);
-	float ymin = dymin * dymin;
-	float dymax = box.max.y - (pos.y - r);
-	float ymax = dymax * dymax;
-	float dzmin = box.min.z - (pos.z + r);
-	float zmin = dzmin * dzmin;
-	float dzmax = box.max.z - (pos.z - r);
-	float zmax = dzmax * dzmax;
+	//float dxmin = box.min.x - (pos.x + r);
+	//float xmin = dxmin * dxmin;
+	//float dxmax = box.max.x - (pos.x - r);
+	//float xmax = dxmax * dxmax;
+	//float dymin = box.min.y - (pos.y + r);
+	//float ymin = dymin * dymin;
+	//float dymax = box.max.y - (pos.y - r);
+	//float ymax = dymax * dymax;
+	//float dzmin = box.min.z - (pos.z + r);
+	//float zmin = dzmin * dzmin;
+	//float dzmax = box.max.z - (pos.z - r);
+	//float zmax = dzmax * dzmax;
 
-	float resolverx;// x方向の押し出し量
-	if(xmin < xmax)
-	{
-		resolverx = dxmin;
-	}
-	else
-	{
-		resolverx = dxmax;
-	}
+	//float resolverx;// x方向の押し出し量
+	//if(xmin < xmax)
+	//{
+	//	resolverx = dxmin;
+	//}
+	//else
+	//{
+	//	resolverx = dxmax;
+	//}
 
-	float resolvery;
-	if(ymin < ymax)
-	{
-		resolvery = dymin;
-	}
-	else
-	{
-		resolvery = dymax;
-	}
+	//float resolvery;
+	//if(ymin < ymax)
+	//{
+	//	resolvery = dymin;
+	//}
+	//else
+	//{
+	//	resolvery = dymax;
+	//}
 
-	float resolverz;
-	if(zmin < zmax)
-	{
-		resolverz = dzmin;
-	}
-	else
-	{
-		resolverz = dzmax;
-	}
+	//float resolverz;
+	//if(zmin < zmax)
+	//{
+	//	resolverz = dzmin;
+	//}
+	//else
+	//{
+	//	resolverz = dzmax;
+	//}
 
-	float absx = resolverx * resolverx;
-	float absy = resolvery * resolvery;
-	float absz = resolverz * resolverz;
+	//float absx = resolverx * resolverx;
+	//float absy = resolvery * resolvery;
+	//float absz = resolverz * resolverz;
 
-	// 一番小さい押し出し量でキャラを押し出す
-	if(absx <= absy && absx <= absz)
-	{
-		pos.x += resolverx;
-	}
-	else if(absy <= absx && absy <= absz)
-	{
-		pos.y += resolvery;
-		_resolve_on_y = true;
-		float land_y = (resolvery - dymax) * (resolvery - dymax);
-		if(land_y < !0.0f)
-		{
-			_landed_on_up = true;
-		}
-	}
-	else if(absz <= absx && absz <= absy)
-	{
-		pos.z += resolverz;
-	}
+	//// 一番小さい押し出し量でキャラを押し出す
+	//if(absx <= absy && absx <= absz)
+	//{
+	//	pos.x += resolverx;
+	//}
+	//else if(absy <= absx && absy <= absz)
+	//{
+	//	pos.y += resolvery;
+	//	_resolve_on_y = true;
+	//	float land_y = (resolvery - dymax) * (resolvery - dymax);
+	//	if(land_y < !0.0f)
+	//	{
+	//		_landed_on_up = true;
+	//	}
+	//}
+	//else if(absz <= absx && absz <= absy)
+	//{
+	//	pos.z += resolverz;
+	//}
 
-	chara->SetPos(pos);
+	//chara->SetPos(pos);
 
-	if(_d_use_collision && _resolve_on_y && _landed_on_up)
-	{
-		_player->SetLand(true);
-	}
+	//if(_d_use_collision && _resolve_on_y && _landed_on_up)
+	//{
+	//	_player->SetLand(true);
+	//}
 
-	if(_d_use_collision)
-	{
-		MV1_COLL_RESULT_POLY hitpoly;
-		hitpoly = MV1CollCheck_Line(
-			_map->GetHandleMap().at("main"),
-			_map->GetFrameMapCollision(),
-			VAdd(chara->GetPos(), VGet(0, chara->GetColSubY(), 0)),
-			VAdd(chara->GetPos(), VGet(0, -9999.f, 0))
-		);
-		if(hitpoly.HitFlag)
-		{
-			float ground_y = hitpoly.HitPosition.y;
+	//if(_d_use_collision)
+	//{
+	//	MV1_COLL_RESULT_POLY hitpoly;
+	//	hitpoly = MV1CollCheck_Line(
+	//		_map->GetHandleMap(),
+	//		_map->GetFrameMapCollision(),
+	//		VAdd(chara->GetPos(), VGet(0, chara->GetColSubY(), 0)),
+	//		VAdd(chara->GetPos(), VGet(0, -9999.f, 0))
+	//	);
+	//	if(hitpoly.HitFlag)
+	//	{
+	//		float ground_y = hitpoly.HitPosition.y;
 
-			if(_landed_on_up)
-			{
-				//当たったY位置をキャラ座標にする
-				VECTOR tmpPos = chara->GetPos();
-				tmpPos.y = hitpoly.HitPosition.y;
-				chara->SetPos(tmpPos);
-				_player->SetLand(true);
-			}
-			else
-			{
-				if(chara->GetPos().y > ground_y)
-				{
-					_player->SetLand(false);
-				}
-				else
-				{
-					VECTOR tmpPos = chara->GetPos();
-					tmpPos.y = ground_y;
-					chara->SetPos(tmpPos);
-					_player->SetLand(true);
-				}
-			}
-			return true;
-		}
-	}
+	//		if(_landed_on_up)
+	//		{
+	//			//当たったY位置をキャラ座標にする
+	//			VECTOR tmpPos = chara->GetPos();
+	//			tmpPos.y = hitpoly.HitPosition.y;
+	//			chara->SetPos(tmpPos);
+	//			_player->SetLand(true);
+	//		}
+	//		else
+	//		{
+	//			if(chara->GetPos().y > ground_y)
+	//			{
+	//				_player->SetLand(false);
+	//			}
+	//			else
+	//			{
+	//				VECTOR tmpPos = chara->GetPos();
+	//				tmpPos.y = ground_y;
+	//				chara->SetPos(tmpPos);
+	//				_player->SetLand(true);
+	//			}
+	//		}
+	//		return true;
+	//	}
+	//}
 	return false;
 }
 
 bool ModeGame::LandCheck()
 {
-	if(_player->GetLand())
-	{
-		bool is_ground = false;
+	//if(_player->GetLand())
+	//{
+	//	bool is_ground = false;
 
-		VECTOR pos = _player->GetPos();
+	//	VECTOR pos = _player->GetPos();
 
-		// 地面にいるか？
-		if(pos.y <= !0.f)
-		{
-			is_ground = true;
-		}
+	//	// 地面にいるか？
+	//	if(pos.y <= !0.f)
+	//	{
+	//		is_ground = true;
+	//	}
 
-		// マップにいるか？
-		if(!is_ground)
-		{
-			VECTOR start = VAdd(pos, VGet(0.0f, 10.0f, 0.0f));
-			VECTOR end = VAdd(pos, VGet(0.0f, -50.0f, 0.0f));
+	//	// マップにいるか？
+	//	if(!is_ground)
+	//	{
+	//		VECTOR start = VAdd(pos, VGet(0.0f, 10.0f, 0.0f));
+	//		VECTOR end = VAdd(pos, VGet(0.0f, -50.0f, 0.0f));
 
-			MV1_COLL_RESULT_POLY hitpoly;
-			hitpoly = MV1CollCheck_Line(
-				_map->GetHandleMap().at("main"),
-				_map->GetFrameMapCollision(),
-				start,
-				end
-			);
-			if(hitpoly.HitFlag)
-			{
-				is_ground = true;
-			}
-		}
+	//		MV1_COLL_RESULT_POLY hitpoly;
+	//		hitpoly = MV1CollCheck_Line(
+	//			_map->GetHandleMap(),
+	//			_map->GetFrameMapCollision(),
+	//			start,
+	//			end
+	//		);
+	//		if(hitpoly.HitFlag)
+	//		{
+	//			is_ground = true;
+	//		}
+	//	}
 
-		//キューブの上にいるか？
-		if(!is_ground)
-		{
-			AABB box = _cube->GetAABB();
-			float r = (float)_player->GetCollisionR();
+	//	//キューブの上にいるか？
+	//	if(!is_ground)
+	//	{
+	//		AABB box = _cube->GetAABB();
+	//		float r = (float)_player->GetCollisionR();
 
-			bool in_xz = (pos.x + r >= box.min.x) &&
-				(pos.x - r <= box.max.x) &&
-				(pos.z + r >= box.min.z) &&
-				(pos.z - r <= box.max.z);
+	//		bool in_xz = (pos.x + r >= box.min.x) &&
+	//			(pos.x - r <= box.max.x) &&
+	//			(pos.z + r >= box.min.z) &&
+	//			(pos.z - r <= box.max.z);
 
-			float top_y = box.max.y;
-			bool on_top = (pos.y - r <= top_y) && (pos.y - r >= top_y - 5.0f);
+	//		float top_y = box.max.y;
+	//		bool on_top = (pos.y - r <= top_y) && (pos.y - r >= top_y - 5.0f);
 
-			if(in_xz && on_top)
-			{
-				is_ground = true;
-			}
-		}
+	//		if(in_xz && on_top)
+	//		{
+	//			is_ground = true;
+	//		}
+	//	}
 
-		// どの足場にも乗っていなければ、空中状態にする
-		if(!is_ground)
-		{
-			_player->SetLand(false);
-		}
-	}
+	//	// どの足場にも乗っていなければ、空中状態にする
+	//	if(!is_ground)
+	//	{
+	//		_player->SetLand(false);
+	//	}
+	//}
 	return false;
 }
 
@@ -382,7 +382,7 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 
 		// 主人公の腰位置から下方向への直線
 		hitpoly = MV1CollCheck_Line(
-			_map->GetHandleMap().at("main"),
+			_map->GetHandleMap(),
 			_map->GetFrameMapCollision(),
 			VAdd(move->GetPos(), VGet(0, move->GetColSubY(), 0)), VAdd(move->GetPos(), VGet(0, -9999.f, 0))
 		);

@@ -18,6 +18,22 @@ public:
 
 	void SetCamera(Camera* cam)  override { _cam = cam; }
 
+	bool AttackCapsule
+	(
+		VECTOR underpos,	// カプセルの下端座標
+		VECTOR overpos,		// カプセルの上端座標
+		float r,			// カプセルの半径
+		int waittime,		// 攻撃が有効になるまでの時間
+		int activetime,		// 攻撃が有効な時間
+		int timespeed,		// 攻撃の進み時間
+		bool follow,		// カメラ方向に追従するかどうか
+		float damage,
+		int framenum,
+		VECTOR dir
+	);
+
+	bool PlayerMove(VECTOR v);
+
 protected:
 	Camera* _cam;
 	float _mv_speed;

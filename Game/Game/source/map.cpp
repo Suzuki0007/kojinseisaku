@@ -14,12 +14,12 @@ bool Map::Initialize()
 
 #if MAP_SELECT == 0
 	// ダンジョン
-	_handle_map["main"] = MV1LoadModel("res/Dungeon/Dungeon.mv1");
-	_frame_map_collision = MV1SearchFrame(_handle_map["main"], "dungeon_collision");
+	_handle_map = MV1LoadModel("res/Dungeon/Dungeon.mv1");
+	_frame_map_collision = MV1SearchFrame(_handle_map, "dungeon_collision");
 #elif MAP_SELECT == 1
 	// フィールド
-	_handle_map["main"] = MV1LoadModel("res/Ground/Ground.mv1");
-	_frame_map_collision = MV1SearchFrame(_handle_map["main"], "ground_navmesh");
+	_handle_map = MV1LoadModel("res/Ground/Ground.mv1");
+	_frame_map_collision = MV1SearchFrame(_handle_map, "ground_navmesh");
 #elif MAP_SELECT == 2
 	_ground_handle = LoadGraph("res/Texture/Groundplants1_D.jpg");
 	// 地面全体の中心を原点にする
@@ -48,9 +48,9 @@ bool Map::Initialize()
 
 #endif
 	// コリジョン情報の生成
-	MV1SetupCollInfo(_handle_map["main"], _frame_map_collision, 16, 16, 16);// コリジョン情報を構築する(16以上は当たり判定を行う際に調べる区画の数が少なくなり、処理が速くなる)
+	MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);// コリジョン情報を構築する(16以上は当たり判定を行う際に調べる区画の数が少なくなり、処理が速くなる)
 	// コリジョンのフレームを描画しない設定
-	MV1SetFrameVisible(_handle_map["main"], _frame_map_collision, FALSE);
+	MV1SetFrameVisible(_handle_map, _frame_map_collision, FALSE);
 
 	// シャドウマップの生成
 	_handle_shadow_map = MakeShadowMap(2048, 2048);
@@ -166,7 +166,7 @@ bool Map::Render()
 
 		// マップモデルを描画
 		{
-			MV1DrawModel(_handle_map["main"]);
+			MV1DrawModel(_handle_map);
 			MV1DrawModel(_handle_sky_sphere);
 		}
 	}
