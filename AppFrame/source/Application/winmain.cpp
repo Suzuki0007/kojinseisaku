@@ -1,9 +1,9 @@
-/*
+ï»¿/*
 ** WinMain
 */
 
 //
-// include •”
+// include éƒ¨
 //
 
 #include "../appframe.h"
@@ -11,7 +11,7 @@
 
 
 //
-// WinMain(). ƒvƒƒOƒ‰ƒ€‹N“®ŠÖ”
+// WinMain(). ãƒ—ãƒ­ã‚°ãƒ©ãƒ èµ·å‹•é–¢æ•°
 //
 int WINAPI WinMain(
 	HINSTANCE hInstance,
@@ -27,15 +27,15 @@ int WINAPI WinMain(
 		return 0;
 	}
 
-	// 1ƒtƒŒ[ƒ€ƒ‹[ƒv‚ğ‘g‚Ş ----------------------------------------------------------
-	while (ProcessMessage() == 0)		// ƒvƒƒOƒ‰ƒ€‚ªI—¹‚·‚é‚Ü‚Åƒ‹[ƒv
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ«ãƒ¼ãƒ—ã‚’çµ„ã‚€ ----------------------------------------------------------
+	while (ProcessMessage() == 0)		// ãƒ—ãƒ­ã‚°ãƒ©ãƒ ãŒçµ‚äº†ã™ã‚‹ã¾ã§ãƒ«ãƒ¼ãƒ—
 	{
 		appBase->Input();
 		appBase->Process();
 
-		ClearDrawScreen();		// ‰æ–Ê‚ğ‰Šú‰»‚·‚é
+		ClearDrawScreen();		// ç”»é¢ã‚’åˆæœŸåŒ–ã™ã‚‹
 		appBase->Render();
-		ScreenFlip();			// — ‰æ–Ê‚Ì“à—e‚ğ•\‰æ–Ê‚É”½‰f‚³‚¹‚é
+		ScreenFlip();			// è£ç”»é¢ã®å†…å®¹ã‚’è¡¨ç”»é¢ã«åæ˜ ã•ã›ã‚‹
 	}
 
 	appBase->Terminate();

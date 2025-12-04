@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include	<string>
 
@@ -18,19 +18,19 @@ public:
 
 
 public:
-	int	GetModeCount() { return _cntMode; }			// ‚±‚Ìƒ‚[ƒh‚ªn‚Ü‚Á‚Ä‚©‚ç‚ÌƒJƒEƒ“ƒ^
-	unsigned long GetModeTm() { return _tmMode; }	// ‚±‚Ìƒ‚[ƒh‚ªn‚Ü‚Á‚Ä‚©‚ç‚ÌŠÔms
-	unsigned long GetStepTm() { return _tmStep; }	// ‘OƒtƒŒ[ƒ€‚©‚ç‚ÌŒo‰ßŠÔms
+	int	GetModeCount() { return _cntMode; }			// ã“ã®ãƒ¢ãƒ¼ãƒ‰ãŒå§‹ã¾ã£ã¦ã‹ã‚‰ã®ã‚«ã‚¦ãƒ³ã‚¿
+	unsigned long GetModeTm() { return _tmMode; }	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ãŒå§‹ã¾ã£ã¦ã‹ã‚‰ã®æ™‚é–“ms
+	unsigned long GetStepTm() { return _tmStep; }	// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ã®çµŒéæ™‚é–“ms
 
-	void SetCallPerFrame(int frame) { _callPerFrame = _callPerFrame_cnt = frame; }	// ‰½ƒtƒŒ[ƒ€‚É1‰ñProcess()‚ğŒÄ‚Ô‚©(def:1)
-	void SetCallOfCount(int count) { _callOfCount = count; }		// 1‰ñ‚ÌŒÄ‚Ño‚µ‚É‰½‰ñProcess()‚ğŒÄ‚Ô‚©(def:1)
+	void SetCallPerFrame(int frame) { _callPerFrame = _callPerFrame_cnt = frame; }	// ä½•ãƒ•ãƒ¬ãƒ¼ãƒ ã«1å›Process()ã‚’å‘¼ã¶ã‹(def:1)
+	void SetCallOfCount(int count) { _callOfCount = count; }		// 1å›ã®å‘¼ã³å‡ºã—ã«ä½•å›Process()ã‚’å‘¼ã¶ã‹(def:1)
 	int GetCallPerFrame() { return _callPerFrame; }
 	int GetCallOfCount() { return _callOfCount; }
 
 
 private:
 	friend	ModeServer;
-	// ModeServer—p
+	// ModeServerç”¨
 	std::string		_szName;
 	int				_uid;
 	int				_layer;
@@ -38,16 +38,16 @@ private:
 	void StepTime(unsigned long tmNow);
 	void StepCount();
 
-	// ƒ‚[ƒh“àˆ——p
-	int		_cntMode;	// –{ƒ‚[ƒh‚É“ü‚Á‚Ä‚©‚ç‚ÌƒJƒEƒ“ƒ^, 0ƒXƒ^[ƒg
-	unsigned long	_tmMode;	// –{ƒ‚[ƒh‚É“ü‚Á‚Ä‚©‚ç‚ÌŠÔBms
-	unsigned long	_tmStep;	// ‘OƒtƒŒ[ƒ€‚©‚ç‚ÌŒo‰ßŠÔBms
-	unsigned long	_tmModeBase;	// ‚±‚Ìƒ‚[ƒh‚ªn‚Ü‚Á‚½ŠÔBms
-	unsigned long	_tmPauseBase;	// ƒ|[ƒY’†‚Ìƒx[ƒXŠÔBms
-	unsigned long	_tmPauseStep;	// ƒ|[ƒY’†‚ÌÏZŠÔBms “®ì’†A‚±‚Ì’l‚ğ _tmMode ‚É—p‚¢‚é
-	unsigned long	_tmOldFrame;	// ‘OƒtƒŒ[ƒ€‚ÌŠÔBms
+	// ãƒ¢ãƒ¼ãƒ‰å†…å‡¦ç†ç”¨
+	int		_cntMode;	// æœ¬ãƒ¢ãƒ¼ãƒ‰ã«å…¥ã£ã¦ã‹ã‚‰ã®ã‚«ã‚¦ãƒ³ã‚¿, 0ã‚¹ã‚¿ãƒ¼ãƒˆ
+	unsigned long	_tmMode;	// æœ¬ãƒ¢ãƒ¼ãƒ‰ã«å…¥ã£ã¦ã‹ã‚‰ã®æ™‚é–“ã€‚ms
+	unsigned long	_tmStep;	// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ã®çµŒéæ™‚é–“ã€‚ms
+	unsigned long	_tmModeBase;	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ãŒå§‹ã¾ã£ãŸæ™‚é–“ã€‚ms
+	unsigned long	_tmPauseBase;	// ãƒãƒ¼ã‚ºä¸­ã®ãƒ™ãƒ¼ã‚¹æ™‚é–“ã€‚ms
+	unsigned long	_tmPauseStep;	// ãƒãƒ¼ã‚ºä¸­ã®ç©ç®—æ™‚é–“ã€‚ms å‹•ä½œä¸­ã€ã“ã®å€¤ã‚’ _tmMode ã«ç”¨ã„ã‚‹
+	unsigned long	_tmOldFrame;	// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ™‚é–“ã€‚ms
 
-	// CallPerFrame / CallOfCount—p
+	// CallPerFrame / CallOfCountç”¨
 	int		_callPerFrame, _callPerFrame_cnt;
 	int		_callOfCount;
 

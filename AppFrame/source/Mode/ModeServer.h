@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <list>
 #include "ModeBase.h"
@@ -14,8 +14,8 @@ public:
 	static ModeServer		*_lpInstance;
 	static ModeServer*GetInstance() { return (ModeServer*)_lpInstance; }
 
-	int Add(ModeBase *mode, int layer, const char *name);		// “o˜^‚Í‚·‚é‚ªAˆê“xƒƒCƒ“‚ğ‰ñ‚³‚È‚¢‚Æ‚¢‚¯‚È‚¢
-	int Del(ModeBase *mode);		// íœ—\–ñ
+	int Add(ModeBase *mode, int layer, const char *name);		// ç™»éŒ²ã¯ã™ã‚‹ãŒã€ä¸€åº¦ãƒ¡ã‚¤ãƒ³ã‚’å›ã•ãªã„ã¨ã„ã‘ãªã„
+	int Del(ModeBase *mode);		// å‰Šé™¤äºˆç´„
 	ModeBase *Get(int uid);
 	ModeBase *Get(const char *name);
 	int GetId(ModeBase* mode);
@@ -29,36 +29,36 @@ public:
 		return x->_layer < y->_layer;
 	}
 
-	int ProcessInit();	// ƒvƒƒZƒX‚ğ‰ñ‚·‚½‚ß‚Ì‰Šú‰»
-	int Process();		// ƒŒƒCƒ„[‚Ìã‚Ì•û‚©‚çˆ—
-	int ProcessFinish();		// ƒvƒƒZƒX‚ğ‰ñ‚µ‚½Œã‚ÌŒãn––
+	int ProcessInit();	// ãƒ—ãƒ­ã‚»ã‚¹ã‚’å›ã™ãŸã‚ã®åˆæœŸåŒ–
+	int Process();		// ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä¸Šã®æ–¹ã‹ã‚‰å‡¦ç†
+	int ProcessFinish();		// ãƒ—ãƒ­ã‚»ã‚¹ã‚’å›ã—ãŸå¾Œã®å¾Œå§‹æœ«
 
-	int RenderInit();		// •`‰æ‚ğ‰ñ‚·‚½‚ß‚Ì‰Šú‰»
-	int Render();		// ƒŒƒCƒ„[‚Ì‰º‚Ì•û‚©‚çˆ—
-	int RenderFinish();		// •`‰æ‚ğ‰ñ‚µ‚½Œã‚ÌŒãn––
+	int RenderInit();		// æç”»ã‚’å›ã™ãŸã‚ã®åˆæœŸåŒ–
+	int Render();		// ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä¸‹ã®æ–¹ã‹ã‚‰å‡¦ç†
+	int RenderFinish();		// æç”»ã‚’å›ã—ãŸå¾Œã®å¾Œå§‹æœ«
 
-	int SkipProcessUnderLayer();		// Œ»Process‚ÅA¡ˆ—‚µ‚Ä‚¢‚éƒŒƒCƒ„[‚æ‚è‰º‚ÌƒŒƒCƒ„[‚ÍAˆ—‚ğŒÄ‚Î‚È‚¢
-	int SkipRenderUnderLayer();			// Œ»Process‚ÅA¡ˆ—‚µ‚Ä‚¢‚éƒŒƒCƒ„[‚æ‚è‰º‚ÌƒŒƒCƒ„[‚ÍA•`‰æ‚ğŒÄ‚Î‚È‚¢
-	int PauseProcessUnderLayer();		// Œ»Process‚ÅA¡ˆ—‚µ‚Ä‚¢‚éƒŒƒCƒ„[‚æ‚è‰º‚ÌƒŒƒCƒ„[‚ÍAŠÔŒo‰ß‚ğ~‚ß‚é
+	int SkipProcessUnderLayer();		// ç¾Processã§ã€ä»Šå‡¦ç†ã—ã¦ã„ã‚‹ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚ˆã‚Šä¸‹ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯ã€å‡¦ç†ã‚’å‘¼ã°ãªã„
+	int SkipRenderUnderLayer();			// ç¾Processã§ã€ä»Šå‡¦ç†ã—ã¦ã„ã‚‹ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚ˆã‚Šä¸‹ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯ã€æç”»ã‚’å‘¼ã°ãªã„
+	int PauseProcessUnderLayer();		// ç¾Processã§ã€ä»Šå‡¦ç†ã—ã¦ã„ã‚‹ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚ˆã‚Šä¸‹ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯ã€æ™‚é–“çµŒéã‚’æ­¢ã‚ã‚‹
 
 private:
-	int Release(ModeBase *mode);		// íœ•delete
-	bool IsDelRegist(ModeBase *mode);	// íœ—\–ñ‚³‚ê‚Ä‚¢‚é‚©H
-	bool IsAdd(ModeBase *mode);		// ƒŠƒXƒg‚É‚ ‚é‚©H
+	int Release(ModeBase *mode);		// å‰Šé™¤ï¼†delete
+	bool IsDelRegist(ModeBase *mode);	// å‰Šé™¤äºˆç´„ã•ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
+	bool IsAdd(ModeBase *mode);		// ãƒªã‚¹ãƒˆã«ã‚ã‚‹ã‹ï¼Ÿ
 
 
 public:
 
 
 private:
-	lstModeBase		_vMode;			// ƒ‚[ƒhƒŠƒXƒg
-	int				_uid_count;		// uidƒJƒEƒ“ƒ^
-	lstModeBase		_vModeAdd;		// ’Ç‰Á—\–ñ
-	lstModeBase		_vModeDel;		// íœ—\–ñ
+	lstModeBase		_vMode;			// ãƒ¢ãƒ¼ãƒ‰ãƒªã‚¹ãƒˆ
+	int				_uid_count;		// uidã‚«ã‚¦ãƒ³ã‚¿
+	lstModeBase		_vModeAdd;		// è¿½åŠ äºˆç´„
+	lstModeBase		_vModeDel;		// å‰Šé™¤äºˆç´„
 
-	ModeBase		*_nowMode;		// Œ»İŒÄ‚Ño‚µ’†‚Ìƒ‚[ƒh
-	ModeBase		*_skipProcessMode;	// ‚±‚Ìƒ‚[ƒh‚æ‚è‰º‚ÍProcess‚ğŒÄ‚Î‚È‚¢
-	ModeBase		*_skipRenderMode;	// ‚±‚Ìƒ‚[ƒh‚æ‚è‰º‚ÍRender‚ğŒÄ‚Î‚È‚¢
-	ModeBase		*_pauseProcessMode;	// ‚±‚Ìƒ‚[ƒh‚æ‚è‰º‚ÍProcess‚ÉŠÔŒo‰ß‚ğ‚³‚¹‚È‚¢
+	ModeBase		*_nowMode;		// ç¾åœ¨å‘¼ã³å‡ºã—ä¸­ã®ãƒ¢ãƒ¼ãƒ‰
+	ModeBase		*_skipProcessMode;	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚ˆã‚Šä¸‹ã¯Processã‚’å‘¼ã°ãªã„
+	ModeBase		*_skipRenderMode;	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚ˆã‚Šä¸‹ã¯Renderã‚’å‘¼ã°ãªã„
+	ModeBase		*_pauseProcessMode;	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚ˆã‚Šä¸‹ã¯Processæ™‚ã«æ™‚é–“çµŒéã‚’ã•ã›ãªã„
 
 };

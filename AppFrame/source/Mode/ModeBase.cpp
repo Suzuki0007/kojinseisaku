@@ -1,4 +1,4 @@
-
+ï»¿
 #include "ModeBase.h"
 
 
@@ -23,13 +23,13 @@ ModeBase::~ModeBase() {
 }
 
 
-// ModeServer‚ÉÚ‘±AProcess()‚Ì‘O‚Éˆê“x‚¾‚¯ŒÄ‚Î‚ê‚é
+// ModeServerã«æ¥ç¶šæ™‚ã€Process()ã®å‰ã«ä¸€åº¦ã ã‘å‘¼ã°ã‚Œã‚‹
 bool	ModeBase::Initialize() {
 
 	return true;
 }
 
-// ModeServer‚©‚çíœ‚³‚ê‚éÛAˆê“x‚¾‚¯ŒÄ‚Î‚ê‚é
+// ModeServerã‹ã‚‰å‰Šé™¤ã•ã‚Œã‚‹éš›ã€ä¸€åº¦ã ã‘å‘¼ã°ã‚Œã‚‹
 bool	ModeBase::Terminate() {
 
 	return true;
@@ -37,7 +37,7 @@ bool	ModeBase::Terminate() {
 
 
 // --------------------------------------------------------------------------
-/// @brief –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éBˆ—•”‚ğ‹Lq
+/// @brief æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹ã€‚å‡¦ç†éƒ¨ã‚’è¨˜è¿°
 // --------------------------------------------------------------------------
 bool	ModeBase::Process()
 {
@@ -45,16 +45,16 @@ bool	ModeBase::Process()
 }
 
 // --------------------------------------------------------------------------
-/// @brief –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éB•`‰æ•”‚ğ‹Lq
+/// @brief æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹ã€‚æç”»éƒ¨ã‚’è¨˜è¿°
 // --------------------------------------------------------------------------
 bool	ModeBase::Render()
 {
 	return	true;
 }
 
-// ŠÔŒo‰ß‚ğ‚³‚¹‚é
+// æ™‚é–“çµŒéã‚’ã•ã›ã‚‹
 void ModeBase::StepTime(unsigned long tmNow) {
-	// ŠÔŒo‰ßˆ—
+	// æ™‚é–“çµŒéå‡¦ç†
 	if (_cntMode == 0) {
 		_tmMode = 0;
 		_tmStep = 0;
@@ -69,7 +69,7 @@ void ModeBase::StepTime(unsigned long tmNow) {
 	_tmOldFrame = tmNow;
 }
 
-// ƒJƒEƒ“ƒg‚ği‚ß‚é
+// ã‚«ã‚¦ãƒ³ãƒˆã‚’é€²ã‚ã‚‹
 void ModeBase::StepCount() {
 	_cntMode++;
 }

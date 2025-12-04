@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 
 #include <string>
 
 class CFile
 {
 public:
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	CFile(const std::string filename);
-	// ‘‚«‚İ
-	CFile(const std::string filename, void* data, int size);		// ƒoƒCƒiƒŠƒf[ƒ^
-	CFile(const std::string filename, const std::string writestr) : CFile(filename, (void*)writestr.c_str(), (int)writestr.size()) {		// •¶š—ñƒf[ƒ^
-		// ˆÏ”CƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÅAƒoƒCƒiƒŠƒf[ƒ^‘‚«‚İ‚ğŒÄ‚Ño‚·
+	// æ›¸ãè¾¼ã¿
+	CFile(const std::string filename, void* data, int size);		// ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿
+	CFile(const std::string filename, const std::string writestr) : CFile(filename, (void*)writestr.c_str(), (int)writestr.size()) {		// æ–‡å­—åˆ—ãƒ‡ãƒ¼ã‚¿
+		// å§”ä»»ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã€ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿æ›¸ãè¾¼ã¿ã‚’å‘¼ã³å‡ºã™
 	}
 
 	~CFile();

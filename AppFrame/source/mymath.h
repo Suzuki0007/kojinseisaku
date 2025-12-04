@@ -1,48 +1,48 @@
-#pragma once
-// ŒvŽZ—pƒ}ƒNƒ
+ï»¿#pragma once
+// è¨ˆç®—ç”¨ãƒžã‚¯ãƒ­
 #define	PI	(3.1415926535897932386f)
 #define	DEG2RAD(x)			( ((x) / 180.0f ) * PI )
 #define	RAD2DEG(x)			( ((x) * 180.0f ) / PI )
 
-// “–‚½‚è”»’è—p\‘¢‘Ì
+// å½“ãŸã‚Šåˆ¤å®šç”¨æ§‹é€ ä½“
 struct COLLISIONCAPSULE
 {
-	VECTOR underpos;		// ƒJƒvƒZƒ‹‚Ì‰º’[À•W
-	VECTOR overpos;			// ƒJƒvƒZƒ‹‚Ìã’[À•W
-	float r;				// ƒJƒvƒZƒ‹‚Ì”¼Œa
-	int modelhandle;		// ’Ç]‚³‚¹‚éƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹
-	int framenum;			// ’Ç]‚³‚¹‚éƒ‚ƒfƒ‹‚ÌƒtƒŒ[ƒ€”Ô†
+	VECTOR underpos;		// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸‹ç«¯åº§æ¨™
+	VECTOR overpos;			// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸Šç«¯åº§æ¨™
+	float r;				// ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
+	int modelhandle;		// è¿½å¾“ã•ã›ã‚‹ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«
+	int framenum;			// è¿½å¾“ã•ã›ã‚‹ãƒ¢ãƒ‡ãƒ«ã®ãƒ•ãƒ¬ãƒ¼ãƒ ç•ªå·
 };
 
-// UŒ‚”»’è—p\‘¢‘Ì
+// æ”»æ’ƒåˆ¤å®šç”¨æ§‹é€ ä½“
 struct ATTACKCOLLISION
 {
-	COLLISIONCAPSULE capsule; // UŒ‚”»’è—pƒJƒvƒZƒ‹
-	COLLISIONCAPSULE oldcapsule; // 1ƒtƒŒ[ƒ€‘O‚ÌUŒ‚”»’è—pƒJƒvƒZƒ‹
-	std::string attackChara; // UŒ‚‚ð‚µ‚½ƒLƒƒƒ‰ƒNƒ^[‚Ì–¼‘O
-	MATRIX modelId; // 1ƒtƒŒ[ƒ€‘O‚Ì’Ç]‚³‚¹‚éƒ‚ƒfƒ‹‚ÌƒtƒŒ[ƒ€•ÏŠ·s—ñ
-	VECTOR vector;	// UŒ‚‚ÌŒü‚«
-	float damage;	// ƒ_ƒ[ƒW—Ê
-	int waittime;	// UŒ‚‚ª—LŒø‚É‚È‚é‚Ü‚Å‚ÌŽžŠÔ
-	int activetime;	// UŒ‚‚ª—LŒø‚ÈŽžŠÔ
-	bool follow;	// ƒJƒƒ‰•ûŒü‚É’Ç]‚·‚é‚©‚Ç‚¤‚©
-	bool isHit = true;		// “–‚½‚Á‚½‚©‚Ç‚¤‚©
+	COLLISIONCAPSULE capsule; // æ”»æ’ƒåˆ¤å®šç”¨ã‚«ãƒ—ã‚»ãƒ«
+	COLLISIONCAPSULE oldcapsule; // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®æ”»æ’ƒåˆ¤å®šç”¨ã‚«ãƒ—ã‚»ãƒ«
+	std::string attackChara; // æ”»æ’ƒã‚’ã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®åå‰
+	MATRIX modelId; // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®è¿½å¾“ã•ã›ã‚‹ãƒ¢ãƒ‡ãƒ«ã®ãƒ•ãƒ¬ãƒ¼ãƒ å¤‰æ›è¡Œåˆ—
+	VECTOR vector;	// æ”»æ’ƒã®å‘ã
+	float damage;	// ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
+	int waittime;	// æ”»æ’ƒãŒæœ‰åŠ¹ã«ãªã‚‹ã¾ã§ã®æ™‚é–“
+	int activetime;	// æ”»æ’ƒãŒæœ‰åŠ¹ãªæ™‚é–“
+	bool follow;	// ã‚«ãƒ¡ãƒ©æ–¹å‘ã«è¿½å¾“ã™ã‚‹ã‹ã©ã†ã‹
+	bool isHit = true;		// å½“ãŸã£ãŸã‹ã©ã†ã‹
 };
 
 
-// AABB(Ž²‚É•½s‚È‹«ŠEƒ{ƒbƒNƒX)\‘¢‘Ì
+// AABB(è»¸ã«å¹³è¡Œãªå¢ƒç•Œãƒœãƒƒã‚¯ã‚¹)æ§‹é€ ä½“
 struct AABB
 {
 	VECTOR min;
 	VECTOR max;
 };
 
-// ‹…‚ÆAABB‚Ì“–‚½‚è”»’è
+// çƒã¨AABBã®å½“ãŸã‚Šåˆ¤å®š
 static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AABB& box)
 {
 
-	VECTOR closest;// ˆê”Ô‹ß‚¢“_
-	// xŽ²•ûŒü
+	VECTOR closest;// ä¸€ç•ªè¿‘ã„ç‚¹
+	// xè»¸æ–¹å‘
 	if(center.x < box.min.x)
 	{
 		closest.x = box.min.x;
@@ -56,7 +56,7 @@ static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AAB
 		closest.x = center.x;
 	}
 
-	// yŽ²•ûŒü
+	// yè»¸æ–¹å‘
 	if(center.y < box.min.y)
 	{
 		closest.y = box.min.y;
@@ -70,7 +70,7 @@ static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AAB
 		closest.y = center.y;
 	}
 
-	// zŽ²•ûŒü
+	// zè»¸æ–¹å‘
 	if(center.z < box.min.z)
 	{
 		closest.z = box.min.z;
