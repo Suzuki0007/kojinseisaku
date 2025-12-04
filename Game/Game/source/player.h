@@ -20,13 +20,13 @@ public:
 
 	bool AttackCapsule
 	(
-		VECTOR underpos,	// ƒJƒvƒZƒ‹‚Ì‰º’[À•W
-		VECTOR overpos,		// ƒJƒvƒZƒ‹‚Ìã’[À•W
-		float r,			// ƒJƒvƒZƒ‹‚Ì”¼Œa
-		int waittime,		// UŒ‚‚ª—LŒø‚É‚È‚é‚Ü‚Å‚ÌŠÔ
-		int activetime,		// UŒ‚‚ª—LŒø‚ÈŠÔ
-		int timespeed,		// UŒ‚‚Ìi‚İŠÔ
-		bool follow,		// ƒJƒƒ‰•ûŒü‚É’Ç]‚·‚é‚©‚Ç‚¤‚©
+		VECTOR underpos,	// ï¿½Jï¿½vï¿½Zï¿½ï¿½ï¿½Ì‰ï¿½ï¿½[ï¿½ï¿½ï¿½W
+		VECTOR overpos,		// ï¿½Jï¿½vï¿½Zï¿½ï¿½ï¿½Ìï¿½[ï¿½ï¿½ï¿½W
+		float r,			// ï¿½Jï¿½vï¿½Zï¿½ï¿½ï¿½Ì”ï¿½ï¿½a
+		int waittime,		// ï¿½Uï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½É‚È‚ï¿½Ü‚Å‚Ìï¿½ï¿½ï¿½
+		int activetime,		// ï¿½Uï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½Èï¿½ï¿½ï¿½
+		int timespeed,		// ï¿½Uï¿½ï¿½ï¿½Ìiï¿½İï¿½ï¿½ï¿½
+		bool follow,		// ï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É’Ç]ï¿½ï¿½ï¿½é‚©ï¿½Ç‚ï¿½ï¿½ï¿½
 		float damage,
 		int framenum,
 		VECTOR dir
@@ -38,25 +38,25 @@ protected:
 	Camera* _cam;
 	float _mv_speed;
 	VECTOR _input_v;
-	// ƒWƒƒƒ“ƒvAd—ÍŠÖ˜A
-	bool _land; // ’…’n‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	float _jump_height; // ƒWƒƒƒ“ƒv‚Ì‚‚³
-	float _gravity; // d—Í
+	// ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½vï¿½Aï¿½dï¿½ÍŠÖ˜A
+	bool _land; // ï¿½ï¿½ï¿½nï¿½ï¿½ï¿½Ä‚ï¿½ï¿½é‚©ï¿½Ç‚ï¿½ï¿½ï¿½
+	float _jump_height; // ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½vï¿½Ìï¿½ï¿½ï¿½
+	float _gravity; // ï¿½dï¿½ï¿½
 
-	bool _is_dashing;// ƒ_ƒbƒVƒ…’†‚©‚Ç‚¤‚©
-	float _dash_speed;// ƒ_ƒbƒVƒ…‘¬“x
-	float _dash_time;// ƒ_ƒbƒVƒ…Œp‘±ŠÔ
-	float _dash_timer;// ƒ_ƒbƒVƒ…c‚èŠÔ
-	VECTOR _dash_direction;// ƒ_ƒbƒVƒ…•ûŒü
+	bool _is_dashing;// ï¿½_ï¿½bï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½
+	float _dash_speed;// ï¿½_ï¿½bï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½x
+	float _dash_time;// ï¿½_ï¿½bï¿½Vï¿½ï¿½ï¿½pï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	float _dash_timer;// ï¿½_ï¿½bï¿½Vï¿½ï¿½ï¿½cï¿½èï¿½ï¿½
+	VECTOR _dash_direction;// ï¿½_ï¿½bï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-	// ƒhƒbƒWƒ[ƒ‹
-	bool _is_rolling; // ƒhƒbƒWƒ[ƒ‹’†‚©‚Ç‚¤‚©
-	float _roll_speed; // ƒhƒbƒWƒ[ƒ‹‘¬“x
-	float _roll_time; // ƒhƒbƒWƒ[ƒ‹Œp‘±ŠÔ
-	float _roll_timer; // ƒhƒbƒWƒ[ƒ‹c‚èŠÔ
-	VECTOR _roll_direction; // ƒhƒbƒWƒ[ƒ‹•ûŒü
+	// ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½
+	bool _is_rolling; // ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½
+	float _roll_speed; // ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½x
+	float _roll_time; // ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½pï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	float _roll_timer; // ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½cï¿½èï¿½ï¿½
+	VECTOR _roll_direction; // ï¿½hï¿½bï¿½Wï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-	bool _jump_count; // ƒWƒƒƒ“ƒv‰ñ”
-	float _air_control; // ‹ó’†§Œä—Í
+	bool _jump_count; // ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½vï¿½ï¿½
+	float _air_control; // ï¿½ó’†ï¿½ï¿½ï¿½ï¿½
 };
 
