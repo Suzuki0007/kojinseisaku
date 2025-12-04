@@ -1,20 +1,21 @@
-#include "modegame.h"
+ï»¿#include "modegame.h"
 #include "player.h"
 #include "cube.h"
 #include "map.h"
 
-// ƒIƒuƒWƒFƒNƒg‚Ì‰Šú‰»
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
+// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
 bool ModeGame::ObjectInitialize()
 {
-	// ƒLƒ…[ƒu‰Šú‰»
-	//_cube = std::make_shared<Cube>();
-	//_object.emplace_back(_cube);
+	// ã‚­ãƒ¥ãƒ¼ãƒ–åˆæœŸåŒ–
+	_cube = std::make_shared<Cube>();
+	_object.emplace_back(_cube);
 
-	// ƒ}ƒbƒv‰Šú‰»
+	// ãƒãƒƒãƒ—åˆæœŸåŒ–
 	_map = std::make_shared<Map>();
 	_object.emplace_back(_map);
 
-	// ƒvƒŒƒCƒ„[‰Šú‰»
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åˆæœŸåŒ–
 	_player = std::make_shared<Player>();
 	_chara.push_back(_player);
 	return true;

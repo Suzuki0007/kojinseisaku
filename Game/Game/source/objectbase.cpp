@@ -1,22 +1,22 @@
-#include "objectbase.h"
+ï»¿#include "objectbase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ObjectBase::Initialize()
 {
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ObjectBase::Terminate()
 {
 	return true;
 }
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ObjectBase::Process()
 {
 	return true;
 }
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ObjectBase::Render()
 {
 	return true;

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 #include "modeeffekseer.h"
 #include "modegame.h"
@@ -9,21 +9,21 @@ public:
 	MenuItemBase(void* param, std::string text);
 	virtual ~MenuItemBase();
 
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected();
 
-	void* _param;      // €–Ú‚ÉŠÖ˜A•t‚¯‚éƒpƒ‰ƒ[ƒ^
-	std::string _text; // ƒƒjƒ…[‚É•\¦‚·‚éƒeƒLƒXƒg
+	void* _param;      // é …ç›®ã«é–¢é€£ä»˜ã‘ã‚‹ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+	std::string _text; // ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã«è¡¨ç¤ºã™ã‚‹ãƒ†ã‚­ã‚¹ãƒˆ
 };
 
-// ƒƒjƒ…[€–Ú
+// ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®
 class MenuItemViewCollision : public MenuItemBase
 {
 public:
 	MenuItemViewCollision(void* param, std::string text): MenuItemBase(param, text) {}
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected()
 	{
 		ModeGame* game = static_cast<ModeGame*>(_param);
@@ -36,8 +36,8 @@ class MenuItemUseCollision : public MenuItemBase
 {
 public:
 	MenuItemUseCollision(void* param, std::string text) : MenuItemBase(param, text) {}
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected()
 	{
 		ModeGame* game = static_cast<ModeGame*>(_param);
@@ -50,8 +50,8 @@ class MenuItemViewCameraInfo : public MenuItemBase
 {
 public:
 	MenuItemViewCameraInfo(void* param, std::string text) : MenuItemBase(param, text) {}
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected()
 	{
 		ModeGame* game = static_cast<ModeGame*>(_param);
@@ -64,11 +64,11 @@ class MenuItemLaunchEffekseer : public MenuItemBase
 {
 public:
 	MenuItemLaunchEffekseer(void* param, std::string text) : MenuItemBase(param, text) {}
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected()
 	{
-		// ModeGame‚æ‚èã‚ÌƒŒƒCƒ„[‚É“o˜^‚·‚é
+		// ModeGameã‚ˆã‚Šä¸Šã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ç™»éŒ²ã™ã‚‹
 		ModeServer::GetInstance()->Add(new ModeEffekseer(), 100, "effectsample");
 		return 0;
 	}
@@ -78,8 +78,8 @@ class MenuItemViewShadowMap : public MenuItemBase
 {
 public:
 	MenuItemViewShadowMap(void* param, std::string text) : MenuItemBase(param, text) {}
-	// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-	// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+	// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+	// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 	virtual int Selected()
 	{
 		ModeGame* game = static_cast<ModeGame*>(_param);

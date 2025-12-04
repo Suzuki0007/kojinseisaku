@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "objectbase.h"
 #include "appframe.h"
 #include "camera.h"
@@ -22,26 +22,26 @@ public:
 
 protected:
 	Camera* _cam;
-	// ƒ}ƒbƒv—p
-	// ‚µ‚Ü‚Á‚Äæ‚èo‚·‚Æ‚«‚Éstd::map‚ÅŠÇ—
-	int _handle_map;// std::map<ƒ}ƒbƒv–¼, ƒnƒ“ƒhƒ‹>
+	// ãƒãƒƒãƒ—ç”¨
+	// ã—ã¾ã£ã¦å–ã‚Šå‡ºã™ã¨ãã«std::mapã§ç®¡ç†
+	int _handle_map;// std::map<ãƒãƒƒãƒ—å, ãƒãƒ³ãƒ‰ãƒ«>
 	int _handle_sky_sphere;
 	int _frame_map_collision;
 
-	// ƒVƒƒƒhƒEƒ}ƒbƒv—p
+	// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨
 	int _handle_shadow_map;
 
-	// ’n–Ê‚ÌƒeƒNƒXƒ`ƒƒ
+	// åœ°é¢ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	int _ground_handle;
 	std::vector<VERTEX3D> _ground_vertex;
 	std::vector<unsigned short> _ground_index;
 
-	// ’n–Ê‘S‘Ì‚Ì’†S‚ğŒ´“_‚É‚·‚é
+	// åœ°é¢å…¨ä½“ã®ä¸­å¿ƒã‚’åŸç‚¹ã«ã™ã‚‹
 	float _start_x;
 	float _start_z;
-	// ’¸“_—p‚ÌŒÅ’èî•ñ
+	// é ‚ç‚¹ç”¨ã®å›ºå®šæƒ…å ±
 	VECTOR _ground_normal;
-	//’n–Ê‚Ì³•ûŒ`—p‚Ìƒe[ƒuƒ‹
+	//åœ°é¢ã®æ­£æ–¹å½¢ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«
 	VECTOR _ground_pos_0;
 	VECTOR _ground_pos_1;
 	VECTOR _ground_pos_2;

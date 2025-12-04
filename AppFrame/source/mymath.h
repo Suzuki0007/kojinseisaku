@@ -7,16 +7,18 @@
 // 当たり判定用構造体
 struct COLLISIONCAPSULE
 {
-	VECTOR underpos;	// カプセルの下端座標
-	VECTOR overpos;		// カプセルの上端座標
-	float r;			// カプセルの半径
-	int modelhandle;	// 追従させるモデルのハンドル
-	int framenum;		// 追従させるモデルのフレーム番号
+	VECTOR underpos;		// カプセルの下端座標
+	VECTOR overpos;			// カプセルの上端座標
+	float r;				// カプセルの半径
+	int modelhandle;		// 追従させるモデルのハンドル
+	int framenum;			// 追従させるモデルのフレーム番号
 };
 
 // 攻撃判定用構造体
 struct ATTACKCOLLISION
 {
+	COLLISIONCAPSULE capsule; // 攻撃判定用カプセル
+	COLLISIONCAPSULE oldcapsule; // 1フレーム前の攻撃判定用カプセル
 	std::string attackChara; // 攻撃をしたキャラクターの名前
 	MATRIX modelId; // 1フレーム前の追従させるモデルのフレーム変換行列
 	VECTOR vector;	// 攻撃の向き
@@ -28,7 +30,7 @@ struct ATTACKCOLLISION
 };
 
 
-
+// AABB(軸に平行な境界ボックス)構造体
 struct AABB
 {
 	VECTOR min;

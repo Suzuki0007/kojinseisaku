@@ -1,84 +1,84 @@
-#include "modeeffekseer.h"
+ï»¿#include "modeeffekseer.h"
 #include "appframe.h"
 #include "applicationmain.h"
 #include "applicationglobal.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ModeEffekseer::Initialize()
 {
 	if(!base::Initialize()) { return false; }
 
-	// ƒGƒtƒFƒNƒgƒŠƒ\[ƒX‚ğ“Ç‚İ‚ŞB
-	// “Ç‚İ‚Ş‚É‘å‚«‚³‚ğw’è‚·‚éB
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒªã‚½ãƒ¼ã‚¹ã‚’èª­ã¿è¾¼ã‚€ã€‚
+	// èª­ã¿è¾¼ã‚€æ™‚ã«å¤§ãã•ã‚’æŒ‡å®šã™ã‚‹ã€‚
 	_effect_resource_handle = LoadEffekseerEffect("res/Laser01.efkefc", 10.0f);
 
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ModeEffekseer::Terminate()
 {
 	base::Terminate();
 
-	// ƒGƒtƒFƒNƒgƒŠƒ\[ƒX‚ğíœ‚·‚é
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒªã‚½ãƒ¼ã‚¹ã‚’å‰Šé™¤ã™ã‚‹
 	DeleteEffekseerEffect(_effect_resource_handle);
 
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ModeEffekseer::Process()
 {
 	base::Process();
 	int key = ApplicationMain::GetInstance()->GetKey();
 	int trg = ApplicationMain::GetInstance()->GetTrg();
 
-	// ‚±‚Ìƒ‚[ƒh‚æ‚è‰º‚ÌƒŒƒCƒ„[‚ÍProcess()‚ğŒÄ‚Î‚È‚¢
+	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚ˆã‚Šä¸‹ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯Process()ã‚’å‘¼ã°ãªã„
 	ModeServer::GetInstance()->SkipProcessUnderLayer();
 
-	// ESCƒL[‚Å•Â‚¶‚é
+	// ESCã‚­ãƒ¼ã§é–‰ã˜ã‚‹
 	bool close = false;
 	if(trg & PAD_INPUT_9)
 	{
 		close = true;
 	}
 
-	// ƒ‚[ƒhƒJƒEƒ“ƒ^‚ğg‚Á‚Ä60fps‚ÅƒGƒtƒFƒNƒg‚ğ¶¬
+	// ãƒ¢ãƒ¼ãƒ‰ã‚«ã‚¦ãƒ³ã‚¿ã‚’ä½¿ã£ã¦60fpsã§ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆ
 	if(GetModeCount() % 60 == 0)
 	{
-		// ƒGƒtƒFƒNƒg‚ğÄ¶‚·‚éB
+		// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿã™ã‚‹ã€‚
 		_playing_effect_handle = PlayEffekseer3DEffect(_effect_resource_handle);
 
-		// ƒGƒtƒFƒNƒg‚ÌˆÊ’u‚ğƒŠƒZƒbƒg‚·‚éB
+		// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ä½ç½®ã‚’ãƒªã‚»ãƒƒãƒˆã™ã‚‹ã€‚
 		_position_x = 0.0f;
 	}
 
-	// Ä¶’†‚ÌƒGƒtƒFƒNƒg‚ğˆÚ“®‚·‚éB
+	// å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç§»å‹•ã™ã‚‹ã€‚
 	SetPosPlayingEffekseer3DEffect(_playing_effect_handle, _position_x, 50.f, 0);
 	_position_x += 0.2f;
 
-	// Effekseer‚É‚æ‚èÄ¶’†‚ÌƒGƒtƒFƒNƒg‚ğXV‚·‚éB
+	// Effekseerã«ã‚ˆã‚Šå†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ›´æ–°ã™ã‚‹ã€‚
 	UpdateEffekseer3D();
 
-	// •Â‚¶‚é
+	// é–‰ã˜ã‚‹
 	if(close)
 	{
-		// ‚±‚Ìƒ‚[ƒh‚ğíœ‚·‚é
+		// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚’å‰Šé™¤ã™ã‚‹
 		ModeServer::GetInstance()->Del(this);
 	}
 
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ModeEffekseer::Render()
 {
 	base::Render();
 
-	// DXƒ‰ƒCƒuƒ‰ƒŠ‚ÌƒJƒƒ‰‚ÆEffekseer‚ÌƒJƒƒ‰‚ğ“¯Šú‚·‚éB
+	// DXãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®ã‚«ãƒ¡ãƒ©ã¨Effekseerã®ã‚«ãƒ¡ãƒ©ã‚’åŒæœŸã™ã‚‹ã€‚
 	Effekseer_Sync3DSetting();
 
-	// Effekseer‚É‚æ‚èÄ¶’†‚ÌƒGƒtƒFƒNƒg‚ğ•`‰æ‚·‚éB
+	// Effekseerã«ã‚ˆã‚Šå†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æç”»ã™ã‚‹ã€‚
 	DrawEffekseer3D();
 
 	return true;

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "objectbase.h"
 
 class Cube : public ObjectBase
@@ -31,7 +31,7 @@ protected:
 	std::vector<VERTEX3D> _cube_vertex;
 	std::vector<unsigned short> _cube_index;
 
-	// ’¸“_—p‚ÌŒÅ’èî•ñ
+	// é ‚ç‚¹ç”¨ã®å›ºå®šæƒ…å ±
 	VECTOR _cube_normal_front;
 	VECTOR _cube_normal_right;
 	VECTOR _cube_normal_back;
@@ -39,7 +39,7 @@ protected:
 	VECTOR _cube_normal_top;
 	VECTOR _cube_normal_bottom;
 	std::array<VECTOR, 6> _cube_normal_list;
-	// Šî–{‚Ì8’¸“_‚ÌÀ•W
+	// åŸºæœ¬ã®8é ‚ç‚¹ã®åº§æ¨™
 	VECTOR _cube_pos_0;
 	VECTOR _cube_pos_1;
 	VECTOR _cube_pos_2;

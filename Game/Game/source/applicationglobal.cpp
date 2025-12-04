@@ -1,22 +1,22 @@
-#include "applicationglobal.h"
+ï»¿#include "applicationglobal.h"
 #include "appframe.h"
 
-// À‘Ì
+// å®Ÿä½“
 ApplicationGlobal gGlobal;
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 ApplicationGlobal::ApplicationGlobal()
 {
-	// ‰½‚à‚µ‚È‚¢
+	// ä½•ã‚‚ã—ãªã„
 }
 
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 ApplicationGlobal::~ApplicationGlobal()
 {
-	// ‰½‚à‚µ‚È‚¢
+	// ä½•ã‚‚ã—ãªã„
 }
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ApplicationGlobal::Init()
 {
 	_cg_cursor = LoadGraph("res/cursor.png");

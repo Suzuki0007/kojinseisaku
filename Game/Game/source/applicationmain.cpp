@@ -1,47 +1,47 @@
-#include "applicationmain.h"
+ï»¿#include "applicationmain.h"
 #include "appframe.h"
 #include "applicationglobal.h"
 #include "modegame.h"
 
-// À‘Ì
+// å®Ÿä½“
 ApplicationMain g_application_main;
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ApplicationMain::Initialize(HINSTANCE hInstance)
 {
 	if(!base::Initialize(hInstance)) { return false; }
 
-	// ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒOƒ[ƒoƒ‹‚Ì‰Šú‰»
+	// ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã‚°ãƒ­ãƒ¼ãƒãƒ«ã®åˆæœŸåŒ–
 	gGlobal.Init();
 
-	// ƒ‚[ƒh‚Ì“o˜^
+	// ãƒ¢ãƒ¼ãƒ‰ã®ç™»éŒ²
 	ModeServer::GetInstance()->Add(new ModeGame(), 1, "game");
 
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ApplicationMain::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// “ü—Íˆ—
+// å…¥åŠ›å‡¦ç†
 bool ApplicationMain::Input()
 {
 	base::Input();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ApplicationMain::Process()
 {
 	base::Process();
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ApplicationMain::Render()
 {
 	base::Render();

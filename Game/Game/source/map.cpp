@@ -1,11 +1,11 @@
-#include "map.h"
+ï»¿#include "map.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool Map::Initialize()
 {
 	if(!base::Initialize()) { return false; }
 
-	// ƒ}ƒbƒv
+	// ãƒãƒƒãƒ—
 	_handle_sky_sphere = MV1LoadModel("res/SkySphere/skysphere.mv1");
 
 #ifndef MAP_SELECT
@@ -13,24 +13,24 @@ bool Map::Initialize()
 #endif
 
 #if MAP_SELECT == 0
-	// ƒ_ƒ“ƒWƒ‡ƒ“
+	// ãƒ€ãƒ³ã‚¸ãƒ§ãƒ³
 	_handle_map = MV1LoadModel("res/Dungeon/Dungeon.mv1");
 	_frame_map_collision = MV1SearchFrame(_handle_map, "dungeon_collision");
 #elif MAP_SELECT == 1
-	// ƒtƒB[ƒ‹ƒh
+	// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
 	_handle_map = MV1LoadModel("res/Ground/Ground.mv1");
 	_frame_map_collision = MV1SearchFrame(_handle_map, "ground_navmesh");
 #elif MAP_SELECT == 2
 	_ground_handle = LoadGraph("res/Texture/Groundplants1_D.jpg");
-	// ’n–Ê‘S‘Ì‚Ì’†S‚ğŒ´“_‚É‚·‚é
+	// åœ°é¢å…¨ä½“ã®ä¸­å¿ƒã‚’åŸç‚¹ã«ã™ã‚‹
 	_half_polygon_size = GROUND_POLYGON_SIZE * 0.5f;
 	_start_x = -_half_polygon_size * static_cast<float>(GROUND_X);
 	_start_z = -_half_polygon_size * static_cast<float>(GROUND_Z);
-	// ’¸“_—p‚ÌŒÅ’èî•ñ
+	// é ‚ç‚¹ç”¨ã®å›ºå®šæƒ…å ±
 	_ground_normal = VGet(0.0f, 1.0f, 0.0f);
 	_diffuse = GetColorU8(255, 255, 255, 255);
 	_specular = GetColorU8(0, 0, 0, 0);
-	//’n–Ê‚Ì³•ûŒ`—p‚Ìƒe[ƒuƒ‹
+	//åœ°é¢ã®æ­£æ–¹å½¢ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«
 	_ground_pos_0 = VGet(0.0f, 0.0f, 0.0f);
 	_ground_pos_1 = VGet(0.0f, 0.0f, GROUND_POLYGON_SIZE);
 	_ground_pos_2 = VGet(GROUND_POLYGON_SIZE, 0.0f, 0.0f);
@@ -42,23 +42,23 @@ bool Map::Initialize()
 		_ground_pos_2, 
 		_ground_pos_3
 	};
-	// uv‚Ìƒe[ƒuƒ‹
+	// uvã®ãƒ†ãƒ¼ãƒ–ãƒ«
 	_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
 	_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
 
 #endif
-	// ƒRƒŠƒWƒ‡ƒ“î•ñ‚Ì¶¬
-	MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);// ƒRƒŠƒWƒ‡ƒ“î•ñ‚ğ\’z‚·‚é(16ˆÈã‚Í“–‚½‚è”»’è‚ğs‚¤Û‚É’²‚×‚é‹æ‰æ‚Ì”‚ª­‚È‚­‚È‚èAˆ—‚ª‘¬‚­‚È‚é)
-	// ƒRƒŠƒWƒ‡ƒ“‚ÌƒtƒŒ[ƒ€‚ğ•`‰æ‚µ‚È‚¢İ’è
+	// ã‚³ãƒªã‚¸ãƒ§ãƒ³æƒ…å ±ã®ç”Ÿæˆ
+	MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);// ã‚³ãƒªã‚¸ãƒ§ãƒ³æƒ…å ±ã‚’æ§‹ç¯‰ã™ã‚‹(16ä»¥ä¸Šã¯å½“ãŸã‚Šåˆ¤å®šã‚’è¡Œã†éš›ã«èª¿ã¹ã‚‹åŒºç”»ã®æ•°ãŒå°‘ãªããªã‚Šã€å‡¦ç†ãŒé€Ÿããªã‚‹)
+	// ã‚³ãƒªã‚¸ãƒ§ãƒ³ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æç”»ã—ãªã„è¨­å®š
 	MV1SetFrameVisible(_handle_map, _frame_map_collision, FALSE);
 
-	// ƒVƒƒƒhƒEƒ}ƒbƒv‚Ì¶¬
+	// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã®ç”Ÿæˆ
 	_handle_shadow_map = MakeShadowMap(2048, 2048);
 
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool Map::Terminate()
 {
 
@@ -66,7 +66,7 @@ bool Map::Terminate()
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool Map::Process()
 {
 	base::Process();
@@ -79,8 +79,8 @@ bool Map::Process()
 
 	for(int i= 0; i < GROUND_Z * GROUND_X; i++)
 	{
-		int z = i / static_cast<int>(GROUND_X);// s
-		int x = i % static_cast<int>(GROUND_X);// —ñ
+		int z = i / static_cast<int>(GROUND_X);// è¡Œ
+		int x = i % static_cast<int>(GROUND_X);// åˆ—
 
 		auto offset_x = _start_x + static_cast<float>(x) * GROUND_POLYGON_SIZE;
 		auto offset_z = _start_z + static_cast<float>(z) * GROUND_POLYGON_SIZE;
@@ -103,7 +103,7 @@ bool Map::Process()
 			_ground_vertex.push_back(vertex);
 		}
 
-		// 2–‡‚ÌOŠpŒ`‚ÌƒCƒ“ƒfƒbƒNƒX
+		// 2æšã®ä¸‰è§’å½¢ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 		auto index = static_cast<unsigned short>(i * 4);
 		_ground_index.push_back(static_cast<unsigned short>(index + 0));
 		_ground_index.push_back(static_cast<unsigned short>(index + 1));
@@ -117,71 +117,71 @@ bool Map::Process()
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool Map::Render()
 {
 	base::Render();
 
-	// 3DŠî–{İ’è
+	// 3DåŸºæœ¬è¨­å®š
 	SetUseZBuffer3D(TRUE);
 	SetWriteZBuffer3D(TRUE);
 	SetUseBackCulling(TRUE);
 
-	// ƒ‰ƒCƒgİ’è
+	// ãƒ©ã‚¤ãƒˆè¨­å®š
 	SetUseLighting(TRUE);
 
 	VECTOR lightdir = VGet(-1.0f, -1.0f, 0.5f);
-#if 1 // •½sƒ‰ƒCƒg
+#if 1 // å¹³è¡Œãƒ©ã‚¤ãƒˆ
 	SetGlobalAmbientLight(GetColorF(0.f, 0.f, 0.f, 0.f));
 	ChangeLightTypeDir(lightdir);
 #endif
-#if 0 // ƒ|ƒCƒ“ƒgƒ‰ƒCƒg
+#if 0 // ãƒã‚¤ãƒ³ãƒˆãƒ©ã‚¤ãƒˆ
 	SetGlobalAmbientLight(GetColorF(0.f, 0.f, 0.f, 0.f));
 	ChangeLightTypePoint(VAdd(_pos, VGet(0.50f, 0)), 1000.f, 0.f, 0.005f, 0.f);
 #endif
 
-	// ƒVƒƒƒhƒEƒ}ƒbƒv‚ª‘z’è‚·‚éƒ‰ƒCƒg‚Ì•ûŒü‚àƒZƒbƒg
+	// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ãŒæƒ³å®šã™ã‚‹ãƒ©ã‚¤ãƒˆã®æ–¹å‘ã‚‚ã‚»ãƒƒãƒˆ
 	SetShadowMapLightDirection(_handle_shadow_map, lightdir);
 
-	// ƒVƒƒƒhƒEƒ}ƒbƒv‚É•`‰æ‚·‚é”ÍˆÍ‚ğİ’è
-	// ƒJƒƒ‰‚Ì’‹“_‚ğ’†S‚É‚·‚é
+	// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã«æç”»ã™ã‚‹ç¯„å›²ã‚’è¨­å®š
+	// ã‚«ãƒ¡ãƒ©ã®æ³¨è¦–ç‚¹ã‚’ä¸­å¿ƒã«ã™ã‚‹
 	float lenght = 800.f;
 	SetShadowMapDrawArea(_handle_shadow_map, VAdd(_cam->_v_target, VGet(-lenght, -1.0f, -lenght)), VAdd(_cam->_v_target, VGet(lenght, lenght, lenght)));
 
-	// 2‰ñ‚Ü‚í‚µ‚ÄApath = 0: ƒVƒƒƒhƒEƒ}ƒbƒv‚Ö‚Ì•`‰æApath = 1: ƒ‚ƒfƒ‹‚ÌF•`‰æ
+	// 2å›ã¾ã‚ã—ã¦ã€path = 0: ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã¸ã®æç”»ã€path = 1: ãƒ¢ãƒ‡ãƒ«ã®ï¼šæç”»
 	for(int path = 0; path < 2; path++)
 	{
 		if(path == 0)
 		{
-			// ƒVƒƒƒhƒEƒ}ƒbƒv‚Ö‚Ì•`‰æ‚Ì€”õ
+			// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã¸ã®æç”»ã®æº–å‚™
 			ShadowMap_DrawSetup(_handle_shadow_map);
 		}
 		else if(path == 1)
 		{
-			// ƒVƒƒƒhƒEƒ}ƒbƒv‚Ö‚Ì•`‰æI—¹
+			// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã¸ã®æç”»çµ‚äº†
 			ShadowMap_DrawEnd();
-			// •`‰æ‚Ég—p‚·‚éƒVƒƒƒhƒEƒ}ƒbƒv‚ğİ’è
+			// æç”»ã«ä½¿ç”¨ã™ã‚‹ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã‚’è¨­å®š
 			SetUseShadowMap(0, _handle_shadow_map);
 		}
 
-		// ƒ}ƒbƒvƒ‚ƒfƒ‹‚ğ•`‰æ
+		// ãƒãƒƒãƒ—ãƒ¢ãƒ‡ãƒ«ã‚’æç”»
 		{
 			MV1DrawModel(_handle_map);
 			MV1DrawModel(_handle_sky_sphere);
 		}
 	}
-	SetUseShadowMap(0, -1); // ƒVƒƒƒhƒEƒ}ƒbƒv‚Ì‰ğœ
+	SetUseShadowMap(0, -1); // ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã®è§£é™¤
 
 	if(_ground_handle == -1)
 	{
 		return false;
 	}
 
-	// ’n–Ê‚ğ•`‰æ
+	// åœ°é¢ã‚’æç”»
 	auto vertex_num = static_cast<int>(_ground_vertex.size());
 	auto index_num = static_cast<int>(_ground_index.size());
 
-	// ƒ|ƒŠƒSƒ“‚ª1‚Â‚à‚È‚¯‚ê‚Î•`‰æ‚µ‚È‚¢
+	// ãƒãƒªã‚´ãƒ³ãŒ1ã¤ã‚‚ãªã‘ã‚Œã°æç”»ã—ãªã„
 	if(3 > vertex_num || 3 > index_num)
 	{
 		return false;

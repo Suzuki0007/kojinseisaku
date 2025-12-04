@@ -1,6 +1,6 @@
-#include "charabase.h"
+ï»¿#include "charabase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool CharaBase::Initialize()
 {
 	if(!base::Initialize()) { return false; }
@@ -18,21 +18,21 @@ bool CharaBase::Initialize()
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool CharaBase::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool CharaBase::Process()
 {
 	base::Process();
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool CharaBase::Render()
 {
 	base::Render();

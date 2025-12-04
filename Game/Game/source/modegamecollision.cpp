@@ -1,22 +1,22 @@
-#include "modegame.h"
+ï»¿#include "modegame.h"
 
-// ƒRƒŠƒWƒ‡ƒ“”»’è‚Åˆø‚Á‚©‚©‚Á‚½‚ÉAescapeTbl[]‡‚ÉŠp“x‚ğ•Ï‚¦‚Ä‰ñ”ğ‚ğ‚İ‚é
+// ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®šã§å¼•ã£ã‹ã‹ã£ãŸæ™‚ã«ã€escapeTbl[]é †ã«è§’åº¦ã‚’å¤‰ãˆã¦å›é¿ã‚’è©¦ã¿ã‚‹
 bool ModeGame::EscapeCollision()
 {
-	// ƒvƒŒƒCƒ„[‚ª‹ó’†‚È‚çˆ—‚µ‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒç©ºä¸­ãªã‚‰å‡¦ç†ã—ãªã„
 	if(!_player->GetLand())
 	{
 		return false;
 	}
 
-	// ƒRƒŠƒWƒ‡ƒ“”»’è‚Åˆø‚Á‚©‚©‚Á‚½‚ÉAescapeTbl[]‡‚ÉŠp“x‚ğ•Ï‚¦‚Ä‰ñ”ğ‚ğ‚İ‚é
+	// ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®šã§å¼•ã£ã‹ã‹ã£ãŸæ™‚ã«ã€escapeTbl[]é †ã«è§’åº¦ã‚’å¤‰ãˆã¦å›é¿ã‚’è©¦ã¿ã‚‹
 	float escapeTbl[] =
 	{
 		0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60, -70, 70, -80, 80,
 	};
 	for(int i = 0; i < sizeof(escapeTbl) / sizeof(escapeTbl[0]); i++)
 	{
-		// ˆÚ“®‘O‚ÌˆÊ’u‚ğ•Û‘¶
+		// ç§»å‹•å‰ã®ä½ç½®ã‚’ä¿å­˜
 		VECTOR oldvPos = _player->GetPos();
 		VECTOR v = _player->GetInputVector();
 		VECTOR oldv = v;
@@ -26,44 +26,44 @@ bool ModeGame::EscapeCollision()
 		float sz = _camera->_v_pos.z - _camera->_v_target.z;
 		float camrad = atan2(sz, sx);
 
-		// escapeTbl[i]‚Ì•ª‚¾‚¯ˆÚ“®—Êv‰ñ“]
+		// escapeTbl[i]ã®åˆ†ã ã‘ç§»å‹•é‡vå›è»¢
 		float escape_rad = DEG2RAD(escapeTbl[i]);
 		v.x = cos(rad + camrad + escape_rad) * length;
 		v.z = sin(rad + camrad + escape_rad) * length;
 
-		// v‚Ì•ªˆÚ“®
+		// vã®åˆ†ç§»å‹•
 		_player->SetPos(VAdd(_player->GetPos(), v));
 
-		// ƒRƒŠƒWƒ‡ƒ“ˆ—‚µ‚È‚¢‚È‚çƒ‹[ƒv‚©‚ç”²‚¯‚é
+		// ã‚³ãƒªã‚¸ãƒ§ãƒ³å‡¦ç†ã—ãªã„ãªã‚‰ãƒ«ãƒ¼ãƒ—ã‹ã‚‰æŠœã‘ã‚‹
 		if(!_d_use_collision)
 		{
-			//ƒJƒƒ‰‚àˆÚ“®‚·‚é
+			//ã‚«ãƒ¡ãƒ©ã‚‚ç§»å‹•ã™ã‚‹
 			break;
 		}
 
-		// ˆÚ“®‚µ‚½æ‚ÅƒRƒŠƒWƒ‡ƒ“”»’è
+		// ç§»å‹•ã—ãŸå…ˆã§ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®š
 		MV1_COLL_RESULT_POLY hitPoly;
 
-		// ålŒö‚Ì˜ˆÊ’u‚©‚ç‰º•ûŒü‚Ö‚Ì’¼ü
+		// ä¸»äººå…¬ã®è…°ä½ç½®ã‹ã‚‰ä¸‹æ–¹å‘ã¸ã®ç›´ç·š
 		hitPoly = MV1CollCheck_Line(_map->GetHandleMap(), _map->GetFrameMapCollision(),
 			VAdd(_player->GetPos(), VGet(0, _player->GetColSubY(), 0)), VAdd(_player->GetPos(), VGet(0, -99999.f, 0)));
 		if(hitPoly.HitFlag)
 		{
-			// “–‚½‚Á‚½
-			// “–‚½‚Á‚½YˆÊ’u‚ğƒLƒƒƒ‰À•W‚É‚·‚é
+			// å½“ãŸã£ãŸ
+			// å½“ãŸã£ãŸYä½ç½®ã‚’ã‚­ãƒ£ãƒ©åº§æ¨™ã«ã™ã‚‹
 			VECTOR tmpPos = _player->GetPos();
 			tmpPos.y = hitPoly.HitPosition.y;
 			_player->SetPos(tmpPos);
 
-			// ƒLƒƒƒ‰‚ªã‰º‚ÉˆÚ“®‚µ‚½—Ê‚¾‚¯AˆÚ“®—Ê‚ğC³
+			// ã‚­ãƒ£ãƒ©ãŒä¸Šä¸‹ã«ç§»å‹•ã—ãŸé‡ã ã‘ã€ç§»å‹•é‡ã‚’ä¿®æ­£
 			v.y += _player->GetPos().y - oldvPos.y;
 
-			// ƒ‹[ƒvi‚©‚ç”²‚¯‚é
+			// ãƒ«ãƒ¼ãƒ—iã‹ã‚‰æŠœã‘ã‚‹
 			break;
 		}
 		else
 		{
-			// “–‚½‚ç‚È‚©‚Á‚½BŒ³‚ÌÀ•W‚É–ß‚·
+			// å½“ãŸã‚‰ãªã‹ã£ãŸã€‚å…ƒã®åº§æ¨™ã«æˆ»ã™
 			_player->SetPos(oldvPos);
 			v = oldv;
 		}
@@ -86,7 +86,7 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 			}
 			CharaBase* move = nullptr;
 			CharaBase* stop = nullptr;
-			// d‚³‚ÌŒy‚¢•û‚ğmoveAd‚¢•û‚ğstop‚É‚·‚é
+			// é‡ã•ã®è»½ã„æ–¹ã‚’moveã€é‡ã„æ–¹ã‚’stopã«ã™ã‚‹
 			if(c1->GetCollisionWeight() < c2->GetCollisionWeight())
 			{
 				move = c1;
@@ -99,13 +99,13 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 			}
 			else
 			{
-				// d‚³‚ª“¯‚¶ê‡Aˆ—‚µ‚È‚¢
+				// é‡ã•ãŒåŒã˜å ´åˆã€å‡¦ç†ã—ãªã„
 				move = nullptr;
 				stop = nullptr;
 			}
 			if(move && stop && ModeGame::IsHitCircle(move, stop))
 			{
-				// move‚ªstop‚©‚ç‚Í‚İo‚é‚æ‚¤‚É‰Ÿ‚µo‚·
+				// moveãŒstopã‹ã‚‰ã¯ã¿å‡ºã‚‹ã‚ˆã†ã«æŠ¼ã—å‡ºã™
 				VECTOR oldpos = move->GetPos();
 
 				float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
@@ -117,7 +117,7 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 				newPosz.z = stop->GetPos().z + (int)(sin(rad) * lenght);
 				move->SetPos(newPosz);
 
-				// ƒ}ƒbƒv‚Æ‚ÌƒRƒŠƒWƒ‡ƒ“ˆ—‚ğs‚¤
+				// ãƒãƒƒãƒ—ã¨ã®ã‚³ãƒªã‚¸ãƒ§ãƒ³å‡¦ç†ã‚’è¡Œã†
 				if(_d_use_collision)
 				{
 					MV1_COLL_RESULT_POLY hitpoly;
@@ -128,20 +128,20 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 					);
 					if(hitpoly.HitFlag)
 					{
-						//“–‚½‚Á‚½YˆÊ’u‚ğƒLƒƒƒ‰À•W‚É‚·‚é
+						//å½“ãŸã£ãŸYä½ç½®ã‚’ã‚­ãƒ£ãƒ©åº§æ¨™ã«ã™ã‚‹
 						VECTOR tmpPos = move->GetPos();
 						tmpPos.y = hitpoly.HitPosition.y;
 						move->SetPos(tmpPos);
 					}
 					else
 					{
-						// “–‚½‚ç‚È‚©‚Á‚½BŒ³‚ÌÀ•W‚É–ß‚·
+						// å½“ãŸã‚‰ãªã‹ã£ãŸã€‚å…ƒã®åº§æ¨™ã«æˆ»ã™
 						move->SetPos(oldpos);
 						return false;
 					}
 				}
 			}
-			// Ÿ‚Ì‘g‚İ‡‚í‚¹‚Ö
+			// æ¬¡ã®çµ„ã¿åˆã‚ã›ã¸
 			if(j++ == n)
 			{
 				i++;
@@ -189,7 +189,7 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	//float dzmax = box.max.z - (pos.z - r);
 	//float zmax = dzmax * dzmax;
 
-	//float resolverx;// x•ûŒü‚Ì‰Ÿ‚µo‚µ—Ê
+	//float resolverx;// xæ–¹å‘ã®æŠ¼ã—å‡ºã—é‡
 	//if(xmin < xmax)
 	//{
 	//	resolverx = dxmin;
@@ -223,7 +223,7 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	//float absy = resolvery * resolvery;
 	//float absz = resolverz * resolverz;
 
-	//// ˆê”Ô¬‚³‚¢‰Ÿ‚µo‚µ—Ê‚ÅƒLƒƒƒ‰‚ğ‰Ÿ‚µo‚·
+	//// ä¸€ç•ªå°ã•ã„æŠ¼ã—å‡ºã—é‡ã§ã‚­ãƒ£ãƒ©ã‚’æŠ¼ã—å‡ºã™
 	//if(absx <= absy && absx <= absz)
 	//{
 	//	pos.x += resolverx;
@@ -265,7 +265,7 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 
 	//		if(_landed_on_up)
 	//		{
-	//			//“–‚½‚Á‚½YˆÊ’u‚ğƒLƒƒƒ‰À•W‚É‚·‚é
+	//			//å½“ãŸã£ãŸYä½ç½®ã‚’ã‚­ãƒ£ãƒ©åº§æ¨™ã«ã™ã‚‹
 	//			VECTOR tmpPos = chara->GetPos();
 	//			tmpPos.y = hitpoly.HitPosition.y;
 	//			chara->SetPos(tmpPos);
@@ -299,13 +299,13 @@ bool ModeGame::LandCheck()
 
 	//	VECTOR pos = _player->GetPos();
 
-	//	// ’n–Ê‚É‚¢‚é‚©H
+	//	// åœ°é¢ã«ã„ã‚‹ã‹ï¼Ÿ
 	//	if(pos.y <= !0.f)
 	//	{
 	//		is_ground = true;
 	//	}
 
-	//	// ƒ}ƒbƒv‚É‚¢‚é‚©H
+	//	// ãƒãƒƒãƒ—ã«ã„ã‚‹ã‹ï¼Ÿ
 	//	if(!is_ground)
 	//	{
 	//		VECTOR start = VAdd(pos, VGet(0.0f, 10.0f, 0.0f));
@@ -324,7 +324,7 @@ bool ModeGame::LandCheck()
 	//		}
 	//	}
 
-	//	//ƒLƒ…[ƒu‚Ìã‚É‚¢‚é‚©H
+	//	//ã‚­ãƒ¥ãƒ¼ãƒ–ã®ä¸Šã«ã„ã‚‹ã‹ï¼Ÿ
 	//	if(!is_ground)
 	//	{
 	//		AABB box = _cube->GetAABB();
@@ -344,7 +344,7 @@ bool ModeGame::LandCheck()
 	//		}
 	//	}
 
-	//	// ‚Ç‚Ì‘«ê‚É‚àæ‚Á‚Ä‚¢‚È‚¯‚ê‚ÎA‹ó’†ó‘Ô‚É‚·‚é
+	//	// ã©ã®è¶³å ´ã«ã‚‚ä¹—ã£ã¦ã„ãªã‘ã‚Œã°ã€ç©ºä¸­çŠ¶æ…‹ã«ã™ã‚‹
 	//	if(!is_ground)
 	//	{
 	//		_player->SetLand(false);
@@ -353,18 +353,18 @@ bool ModeGame::LandCheck()
 	return false;
 }
 
-// ƒLƒƒƒ‰“¯m‚Ì‰Ÿ‚µo‚µˆ—
+// ã‚­ãƒ£ãƒ©åŒå£«ã®æŠ¼ã—å‡ºã—å‡¦ç†
 bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 {
-	// ˆÚ“®‘O‚ÌˆÊ’u‚ğ•Û‘¶
+	// ç§»å‹•å‰ã®ä½ç½®ã‚’ä¿å­˜
 	VECTOR oldpos = move->GetPos();
 
-	// [stop]‚Ì”¼Œa‚É“–‚½‚ç‚È‚¢ˆÊ’u‚Ü‚ÅA[move]‚ğ‰Ÿ‚µo‚·
-	// [stop]‚Ì’†SˆÊ’u‚©‚çA[move]‚Ì’†SˆÊ’u‚Ü‚Å‚ÌŠp“x‚ğ“¾‚é
-	// Šp“x‚Í atan2() ‚Å‹‚ß‚ç‚ê‚éBƒ‰ƒWƒAƒ“’l‚È‚Ì‚Å’ˆÓ
+	// [stop]ã®åŠå¾„ã«å½“ãŸã‚‰ãªã„ä½ç½®ã¾ã§ã€[move]ã‚’æŠ¼ã—å‡ºã™
+	// [stop]ã®ä¸­å¿ƒä½ç½®ã‹ã‚‰ã€[move]ã®ä¸­å¿ƒä½ç½®ã¾ã§ã®è§’åº¦ã‚’å¾—ã‚‹
+	// è§’åº¦ã¯ atan2() ã§æ±‚ã‚ã‚‰ã‚Œã‚‹ã€‚ãƒ©ã‚¸ã‚¢ãƒ³å€¤ãªã®ã§æ³¨æ„
 	float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
 
-	// [stop]‚Ì’†SˆÊ’u‚©‚çAradŠp“x‚Å [stop].r+[move].r ‚Ì‹——£‚ÌˆÊ’u‚ÉA[move]‚Ì’†SˆÊ’u‚ğİ’è‚·‚é
+	// [stop]ã®ä¸­å¿ƒä½ç½®ã‹ã‚‰ã€radè§’åº¦ã§ [stop].r+[move].r ã®è·é›¢ã®ä½ç½®ã«ã€[move]ã®ä¸­å¿ƒä½ç½®ã‚’è¨­å®šã™ã‚‹
 	int lenght = stop->GetCollisionR() + move->GetCollisionR() + 2;
 	VECTOR newPosx = move->GetPos();
 	newPosx.x = stop->GetPos().x + (int)(cos(rad) * lenght);
@@ -374,13 +374,13 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 	newPosz.z = stop->GetPos().z + (int)(sin(rad) * lenght);
 	move->SetPos(newPosz);
 
-	// ƒRƒŠƒWƒ‡ƒ“ˆ—‚·‚é‚©H
+	// ã‚³ãƒªã‚¸ãƒ§ãƒ³å‡¦ç†ã™ã‚‹ã‹ï¼Ÿ
 	if(_d_use_collision)
 	{
-		// ˆÚ“®‚µ‚½ê‡Aƒ}ƒbƒvƒRƒŠƒWƒ‡ƒ“‚©‚ço‚Ä‚¢‚È‚¢‚©H
+		// ç§»å‹•ã—ãŸå ´åˆã€ãƒãƒƒãƒ—ã‚³ãƒªã‚¸ãƒ§ãƒ³ã‹ã‚‰å‡ºã¦ã„ãªã„ã‹ï¼Ÿ
 		MV1_COLL_RESULT_POLY hitpoly;
 
-		// ålŒö‚Ì˜ˆÊ’u‚©‚ç‰º•ûŒü‚Ö‚Ì’¼ü
+		// ä¸»äººå…¬ã®è…°ä½ç½®ã‹ã‚‰ä¸‹æ–¹å‘ã¸ã®ç›´ç·š
 		hitpoly = MV1CollCheck_Line(
 			_map->GetHandleMap(),
 			_map->GetFrameMapCollision(),
@@ -388,14 +388,14 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 		);
 		if(hitpoly.HitFlag)
 		{
-			//“–‚½‚Á‚½YˆÊ’u‚ğƒLƒƒƒ‰À•W‚É‚·‚é
+			//å½“ãŸã£ãŸYä½ç½®ã‚’ã‚­ãƒ£ãƒ©åº§æ¨™ã«ã™ã‚‹
 			VECTOR tmpPos = move->GetPos();
 			tmpPos.y = hitpoly.HitPosition.y;
 			move->SetPos(tmpPos);
 		}
 		else
 		{
-			// “–‚½‚ç‚È‚©‚Á‚½BŒ³‚ÌÀ•W‚É–ß‚·
+			// å½“ãŸã‚‰ãªã‹ã£ãŸã€‚å…ƒã®åº§æ¨™ã«æˆ»ã™
 			move->SetPos(oldpos);
 			return false;
 		}

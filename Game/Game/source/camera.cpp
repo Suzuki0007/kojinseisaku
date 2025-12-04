@@ -1,9 +1,9 @@
-#include "camera.h"
+ï»¿#include "camera.h"
 #include "appframe.h"
 
 bool Camera::Initialize()
 {
-	// ƒJƒƒ‰‚Ìİ’è(‚í‚©‚è‚â‚·‚¢ˆÊ’u‚É)
+	// ã‚«ãƒ¡ãƒ©ã®è¨­å®š(ã‚ã‹ã‚Šã‚„ã™ã„ä½ç½®ã«)
 	_v_pos = VGet(0.0f, 90.0f, -300.0f);
 	_v_target = VGet(0.0f, 60.0f, 0.0f);
 	_clip_near = 2.0f;
@@ -16,10 +16,10 @@ bool Camera::Process()
 {
 	int key = ApplicationMain::GetInstance()->GetKey();
 	int trg = ApplicationMain::GetInstance()->GetTrg();
-	// ƒJƒƒ‰‘€ì
+	// ã‚«ãƒ¡ãƒ©æ“ä½œ
 	if((key & (PAD_INPUT_7 | PAD_INPUT_8)) == (PAD_INPUT_7 | PAD_INPUT_8))
 	{
-		// ‹——£Aƒ^[ƒQƒbƒg‚Ì‚‚³•ÏX
+		// è·é›¢ã€ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®é«˜ã•å¤‰æ›´
 		float sx = _v_pos.x - _v_target.x;
 		float sz = _v_pos.z - _v_target.z;
 		float rad = atan2(sz, sx);
@@ -35,7 +35,7 @@ bool Camera::Process()
 		_v_pos.x = _v_target.x + cos(rad) * length;
 		_v_pos.z = _v_target.z + sin(rad) * length;
 
-		// YˆÊ’u
+		// Yä½ç½®
 		if(key & PAD_INPUT_DOWN)
 		{
 			_v_target.y -= 1.0f;
@@ -47,8 +47,8 @@ bool Camera::Process()
 	}
 	else if(key & PAD_INPUT_7)
 	{
-		// Šp“x•ÏX
-		// Y²‰ñ“]
+		// è§’åº¦å¤‰æ›´
+		// Yè»¸å›è»¢
 		float sx = _v_pos.x - _v_target.x;
 		float sz = _v_pos.z - _v_target.z;
 		float rad = atan2(sz, sx);
@@ -64,7 +64,7 @@ bool Camera::Process()
 		_v_pos.x = _v_target.x + cos(rad) * length;
 		_v_pos.z = _v_target.z + sin(rad) * length;
 
-		// Y²ˆÊ’u
+		// Yè»¸ä½ç½®
 		if(key & PAD_INPUT_DOWN)
 		{
 			_v_pos.y -= 5.0f;
@@ -76,12 +76,12 @@ bool Camera::Process()
 	}
 	else if(key & PAD_INPUT_8)
 	{
-		// ƒJƒƒ‰ˆÊ’u(’–ÚˆÊ’u‚àXZƒXƒ‰ƒCƒh)
+		// ã‚«ãƒ¡ãƒ©ä½ç½®(æ³¨ç›®ä½ç½®ã‚‚XZã‚¹ãƒ©ã‚¤ãƒ‰)
 		float sx = _v_pos.x - _v_target.x;
 		float sz = _v_pos.z - _v_target.z;
 		float camrad = atan2(sz, sx);
 
-		// ˆÚ“®•ûŒü‚ğŒˆ‚ß‚é
+		// ç§»å‹•æ–¹å‘ã‚’æ±ºã‚ã‚‹
 		VECTOR v = { 0,0,0 };
 		float mvSpeed = 2.0f;
 		if(key & PAD_INPUT_DOWN)
@@ -101,7 +101,7 @@ bool Camera::Process()
 			v.z = 1;
 		}
 
-		// v‚ğrad•ª‰ñ“]‚³‚¹‚é
+		// vã‚’radåˆ†å›è»¢ã•ã›ã‚‹
 		float length = 0.0f;
 		if(VSize(v) > 0.0f)
 		{
@@ -111,7 +111,7 @@ bool Camera::Process()
 		v.x = cos(rad + camrad) * length;
 		v.z = sin(rad + camrad) * length;
 
-		// v‚Ì•ªˆÚ“®
+		// vã®åˆ†ç§»å‹•
 		_v_pos = VAdd(_v_pos, v);
 		_v_target = VAdd(_v_target, v);
 	}
