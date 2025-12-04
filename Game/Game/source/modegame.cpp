@@ -64,7 +64,7 @@ bool ModeGame::IsHitCircle(CharaBase* c1, CharaBase* c2)
 	float w, h, length;
 	w = c1->GetPos().x - c2->GetPos().x;
 	h = c1->GetPos().z - c2->GetPos().z;
-	length = (int)sqrt((float)(w * w + h * h));
+	length = static_cast<float>(sqrtf(w * w + h * h));
 
 	// 中心点間の距離が、2つの円の半径の合計よりも小さい場合、当たり
 	if(length < c1->GetCollisionR() + c2->GetCollisionR())

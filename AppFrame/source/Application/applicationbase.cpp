@@ -7,6 +7,9 @@ ApplicationBase	*ApplicationBase::_lp_instance = nullptr;
 ApplicationBase::ApplicationBase()
 {
 	_lp_instance = this;
+	_gkey = 0;
+	_gtrg = 0;
+	_server_mode = nullptr;
 }
 
 ApplicationBase::~ApplicationBase()

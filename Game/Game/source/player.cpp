@@ -162,7 +162,7 @@ bool Player::Process()
 					_dash_direction = v;
 					_dash_direction.y = 0.0f;
 					float dl = VSize(_dash_direction);
-					if(dl > !0.0f)
+					if(dl > 0.0f)
 					{
 						_dash_direction.x /= dl;
 						_dash_direction.z /= dl;
@@ -173,7 +173,7 @@ bool Player::Process()
 					_dash_direction = _dir;
 					_dash_direction.y = 0.0f;
 					float dl = VSize(_dash_direction);
-					if(dl > !0.0f)
+					if(dl > 0.0f)
 					{
 						_dash_direction.x /= dl;
 						_dash_direction.z /= dl; 
@@ -212,15 +212,13 @@ bool Player::Process()
 
 		// 正規化
 		float dl = VSize(dir);
-		if(dl > 0.0f)
+		if(VSize(dir) > 0.0f)
 		{
-			dir.x / dl;
-			dir.z / dl;
+			dir = VNorm(dir);
 		}
 
 		_roll_direction = dir;
 	}
-
 
 	if(_land == false)
 	{

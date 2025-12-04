@@ -109,7 +109,7 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 				VECTOR oldpos = move->GetPos();
 
 				float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
-				int lenght = stop->GetCollisionR() + move->GetCollisionR() + 2;
+				int lenght = static_cast<int>(stop->GetCollisionR() + move->GetCollisionR() + 2);
 				VECTOR newPosx = move->GetPos();
 				newPosx.x = stop->GetPos().x + (int)(cos(rad) * lenght);
 				move->SetPos(newPosx);
@@ -365,7 +365,7 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 	float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
 
 	// [stop]の中心位置から、rad角度で [stop].r+[move].r の距離の位置に、[move]の中心位置を設定する
-	int lenght = stop->GetCollisionR() + move->GetCollisionR() + 2;
+	int lenght = static_cast<int>(stop->GetCollisionR() + move->GetCollisionR() + 2.0f);
 	VECTOR newPosx = move->GetPos();
 	newPosx.x = stop->GetPos().x + (int)(cos(rad) * lenght);
 	move->SetPos(newPosx);

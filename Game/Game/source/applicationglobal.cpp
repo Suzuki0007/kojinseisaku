@@ -7,7 +7,7 @@ ApplicationGlobal gGlobal;
 // コンストラクタ
 ApplicationGlobal::ApplicationGlobal()
 {
-	// 何もしない
+	_cg_cursor = -1;
 }
 
 // デストラクタ

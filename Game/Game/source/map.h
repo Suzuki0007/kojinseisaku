@@ -14,9 +14,9 @@ public:
 	virtual bool Render();
 
 	auto& GetHandleMap() { return _handle_map; }
-	auto GetHandleSkySphere() { return _handle_sky_sphere; }
-	auto GetFrameMapCollision() { return _frame_map_collision; }
-	auto GetHandleShadowMap() { return _handle_shadow_map; }
+	auto GetHandleSkySphere() const { return _handle_sky_sphere; }
+	auto GetFrameMapCollision() const { return _frame_map_collision; }
+	auto GetHandleShadowMap() const { return _handle_shadow_map; }
 
 	void SetCamera(Camera* cam) override { _cam = cam; }
 

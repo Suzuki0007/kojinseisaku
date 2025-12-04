@@ -109,7 +109,7 @@ bool ModeMenu::Render()
 	SetFontSize(fontSize);
 	for(auto* ite : _items)
 	{
-		int item_w = GetDrawStringWidth((ite)->_text.c_str(), strlen((ite)->_text.c_str()));
+		int item_w = GetDrawStringWidth((ite)->_text.c_str(), static_cast<int>((ite)->_text.length()));
 		if(w < item_w)
 		{
 			w = item_w;

@@ -9,7 +9,7 @@ bool Map::Initialize()
 	_handle_sky_sphere = MV1LoadModel("res/SkySphere/skysphere.mv1");
 
 #ifndef MAP_SELECT
-	#define MAP_SELECT 0
+	constexpr auto MAP_SELECT = 0;
 #endif
 
 #if MAP_SELECT == 0
