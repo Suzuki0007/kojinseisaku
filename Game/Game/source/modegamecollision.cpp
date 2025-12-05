@@ -73,143 +73,67 @@ bool ModeGame::EscapeCollision()
 
 bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 {
-	//size_t n = _chara.size();
-	//if(n >= 2)
-	//{
-	//	for(size_t i = 0, j = 1; i < n - 1;)
-	//	{
-	//		c1 = _chara[i].get();
-	//		c2 = _chara[j].get();
-	//		if(c1 == c2)
-	//		{
-	//			continue;
-	//		}
-	//		CharaBase* move = nullptr;
-	//		CharaBase* stop = nullptr;
-	//		// 重さの軽い方をmove、重い方をstopにする
-	//		if(c1->GetCollisionWeight() < c2->GetCollisionWeight())
-	//		{
-	//			move = c1;
-	//			stop = c2;
-	//		}
-	//		else if(c2->GetCollisionWeight() < c1->GetCollisionWeight())
-	//		{
-	//			move = c2;
-	//			stop = c1;
-	//		}
-	//		else
-	//		{
-	//			// 重さが同じ場合、処理しない
-	//			move = nullptr;
-	//			stop = nullptr;
-	//		}
-	//		if(move && stop && ModeGame::IsHitCircle(move, stop))
-	//		{
-	//			// moveがstopからはみ出るように押し出す
-	//			VECTOR oldpos = move->GetPos();
+	if(!c1 || !c2) { return false; }
 
-	//			float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
-	//			int lenght = static_cast<int>(stop->GetCollisionR() + move->GetCollisionR() + 2);
-	//			VECTOR newPosx = move->GetPos();
-	//			newPosx.x = stop->GetPos().x + (int)(cos(rad) * lenght);
-	//			move->SetPos(newPosx);
-	//			VECTOR newPosz = move->GetPos();
-	//			newPosz.z = stop->GetPos().z + (int)(sin(rad) * lenght);
-	//			move->SetPos(newPosz);
-
-	//			// マップとのコリジョン処理を行う
-	//			if(_d_use_collision)
-	//			{
-	//				MV1_COLL_RESULT_POLY hitpoly;
-	//				hitpoly = MV1CollCheck_Line(
-	//					_map->GetHandleMap(),
-	//					_map->GetFrameMapCollision(),
-	//					VAdd(move->GetPos(), VGet(0, move->GetColSubY(), 0)), VAdd(move->GetPos(), VGet(0, -9999.f, 0))
-	//				);
-	//				if(hitpoly.HitFlag)
-	//				{
-	//					//当たったY位置をキャラ座標にする
-	//					VECTOR tmpPos = move->GetPos();
-	//					tmpPos.y = hitpoly.HitPosition.y;
-	//					move->SetPos(tmpPos);
-	//				}
-	//				else
-	//				{
-	//					// 当たらなかった。元の座標に戻す
-	//					move->SetPos(oldpos);
-	//					return false;
-	//				}
-	//			}
-	//		}
-	//		// 次の組み合わせへ
-	//		if(j++ == n)
-	//		{
-	//			i++;
-	//			j = i + 1;
-	//		}
-	//	}
-	//}
-
-	// カプセル上下を生成
+	// カプセル上下を生成（top: +Y, bottom: -Y）
 	VECTOR c1_pos = c1->GetPos();
 	VECTOR c2_pos = c2->GetPos();
 
 	float c1_half = c1->GetColSubY();
 	float c2_half = c2->GetColSubY();
 
-	VECTOR c1_top = VAdd(c1_pos, VGet(0.0f, -c1_half, 0.0f));
-	VECTOR c1_bottom = VAdd(c1_pos, VGet(0.0f, c1_half, 0.0f));
-	VECTOR c2_top = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
-	VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, c2_half, 0.0f));
+	VECTOR c1_top = VAdd(c1_pos, VGet(0.0f, c1_half, 0.0f));
+	VECTOR c1_bottom = VAdd(c1_pos, VGet(0.0f, -c1_half, 0.0f));
+	VECTOR c2_top = VAdd(c2_pos, VGet(0.0f, c2_half, 0.0f));
+	VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
 
 	float c1_r = (float)c1->GetCollisionR();
 	float c2_r = (float)c2->GetCollisionR();
 
+	// カプセル同士が当たっていなければ終了
 	if(!HitCheck_Capsule_Capsule(c1_top, c1_bottom, c1_r, c2_top, c2_bottom, c2_r))
 	{
 		return false;
 	}
 
-	// 重さの軽い方をmove、重い方をstopにする
+	// 重さの軽い方をmove、重い方をstopにする（同じなら処理しない）
 	CharaBase* move = nullptr;
 	CharaBase* stop = nullptr;
-
 	if(c1->GetCollisionWeight() < c2->GetCollisionWeight())
 	{
-		move = c1;
+		move = c1; 
 		stop = c2;
 	}
 	else if(c2->GetCollisionWeight() < c1->GetCollisionWeight())
 	{
-		move = c2;
+		move = c2; 
 		stop = c1;
 	}
 	else
 	{
-		// 重さが同じ場合、処理しない
-		move = nullptr;
-		stop = nullptr;
+		return false;
 	}
 
-	// moveがstopからはみ出るように押し出す
-	PushChara(move, stop);
+	// 設定が有効なら押し出す
+	if(_d_use_collision)
+	{
+		PushChara(move, stop);
+	}
 
-	// デバック用
+	// デバック描画
 	if(_d_view_collision)
 	{
-		VECTOR mid = VGet
-		(
+		VECTOR mid = VGet(
 			(stop->GetPos().x + move->GetPos().x) / 2,
 			(stop->GetPos().y + move->GetPos().y) / 2,
-			(stop->GetPos().z + move->GetPos().z) / 2
-		);
+			(stop->GetPos().z + move->GetPos().z) / 2);
 		float halfSize = 8.0f;
 		VECTOR aBox = VAdd(mid, VGet(-halfSize, -halfSize, -halfSize));
 		VECTOR bBox = VAdd(mid, VGet(halfSize, halfSize, halfSize));
 		DrawCube3D(aBox, bBox, GetColor(255, 0, 255), TRUE, FALSE);
 	}
-	
-	return false;
+
+	return true;
 }
 
 bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
@@ -224,6 +148,11 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 		return false;
 	}
 
+	if(!_d_use_collision && chara == _player.get())
+	{
+		return false;
+	}
+
 	_resolve_on_y = false;
 	_landed_on_up = false;
 
@@ -234,6 +163,31 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	if(!IsHitSphereAABB(pos, r, box))
 	{
 		return false;
+	}
+
+	// デバッグ表示：プレイヤー位置と AABB の最短点を線で描画し、AABB を可視化する
+	if(_d_view_collision)
+	{
+		// AABB の最短点 (clamp)
+		VECTOR closest = pos;
+		if(closest.x < box.min.x) closest.x = box.min.x;
+		else if(closest.x > box.max.x) closest.x = box.max.x;
+		if(closest.y < box.min.y) closest.y = box.min.y;
+		else if(closest.y > box.max.y) closest.y = box.max.y;
+		if(closest.z < box.min.z) closest.z = box.min.z;
+		else if(closest.z > box.max.z) closest.z = box.max.z;
+
+		// AABB をワイヤー/薄緑で描画（デバッグ）
+		DrawCube3D(box.min, box.max, GetColor(0, 200, 0), FALSE, FALSE);
+
+		// プレイヤー中心から最短点までの線を赤で描画
+		DrawLine3D(pos, closest, GetColor(255, 0, 0));
+
+		// 最短点に小さな赤い立方体を置いて当たり点を表示
+		float markerHalf = 0.25f;
+		VECTOR aMarker = VAdd(closest, VGet(-markerHalf, -markerHalf, -markerHalf));
+		VECTOR bMarker = VAdd(closest, VGet(markerHalf, markerHalf, markerHalf));
+		DrawCube3D(aMarker, bMarker, GetColor(255, 0, 0), TRUE, FALSE);
 	}
 
 	float dxmin = box.min.x - (pos.x + r);
@@ -360,7 +314,7 @@ bool ModeGame::LandCheck()
 		VECTOR pos = _player->GetPos();
 
 		// 地面にいるか？
-		if(pos.y <= !0.f)
+		if(pos.y <= 0.0f)
 		{
 			is_ground = true;
 		}
@@ -385,23 +339,9 @@ bool ModeGame::LandCheck()
 		}
 
 		//キューブの上にいるか？
-		if(!is_ground)
+		if(!is_ground && _d_use_collision)
 		{
-			AABB box = _cube->GetAABB();
-			float r = (float)_player->GetCollisionR();
-
-			bool in_xz = (pos.x + r >= box.min.x) &&
-				(pos.x - r <= box.max.x) &&
-				(pos.z + r >= box.min.z) &&
-				(pos.z - r <= box.max.z);
-
-			float top_y = box.max.y;
-			bool on_top = (pos.y - r <= top_y) && (pos.y - r >= top_y - 5.0f);
-
-			if(in_xz && on_top)
-			{
-				is_ground = true;
-			}
+			is_ground = true;
 		}
 
 		// どの足場にも乗っていなければ、空中状態にする
@@ -416,6 +356,8 @@ bool ModeGame::LandCheck()
 // キャラ同士の押し出し処理
 bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 {
+	if(!move || !stop) { return false; }
+
 	// 移動前の位置を保存
 	VECTOR oldpos = move->GetPos();
 
@@ -425,14 +367,11 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 	float rad = atan2((float)(move->GetPos().z - stop->GetPos().z), (float)(move->GetPos().x - stop->GetPos().x));
 
 	// [stop]の中心位置から、rad角度で [stop].r+[move].r の距離の位置に、[move]の中心位置を設定する
-	int lenght = static_cast<int>(stop->GetCollisionR() + move->GetCollisionR() + 2.0f);
-	VECTOR newPosx = move->GetPos();
-	newPosx.x = stop->GetPos().x + (int)(cos(rad) * lenght);
-	move->SetPos(newPosx);
-
-	VECTOR newPosz = move->GetPos();
-	newPosz.z = stop->GetPos().z + (int)(sin(rad) * lenght);
-	move->SetPos(newPosz);
+	float lenght = stop->GetCollisionR() + move->GetCollisionR() + 2.0f;
+	VECTOR newPos = move->GetPos();
+	newPos.x = stop->GetPos().x + cos(rad) * lenght;
+	newPos.z = stop->GetPos().z + sin(rad) * lenght;
+	move->SetPos(newPos);
 
 	// コリジョン処理するか？
 	if(_d_use_collision)
@@ -448,16 +387,10 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 		);
 		if(hitpoly.HitFlag)
 		{
-			//当たったY位置をキャラ座標にする
+			// 当たったY位置をキャラ座標にする
 			VECTOR tmpPos = move->GetPos();
 			tmpPos.y = hitpoly.HitPosition.y;
 			move->SetPos(tmpPos);
-		}
-		else
-		{
-			// 当たらなかった。元の座標に戻す
-			move->SetPos(oldpos);
-			return false;
 		}
 	}
 	return true;

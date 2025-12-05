@@ -5,7 +5,6 @@ bool Enemy::Initialize()
 {
 	base::Initialize();
 
-	_pos = VGet(0.0f, 0.0f, 0.0f);
 	_handle = MV1LoadModel("res/PoorEnemyMelee/PoorEnemy.mv1");
 	_attach_index = -1;
 	// ステータスを「無し」に設定
@@ -14,7 +13,7 @@ bool Enemy::Initialize()
 	_total_time = 0.0f;
 	_play_time = 0.0f;
 	// 位置、向きの初期化
-	_pos = VGet(0.0f, 0.0f, 0.0f);
+	_pos = VGet(100.0f, 0.0f, 0.0f);
 	_dir = VGet(0.0f, 0.0f, -1.0f);// キャラモデルはデフォルトで-Z方向を向いている
 	// 腰位置の設定
 	_col_sub_y = 40.0f;

@@ -115,7 +115,7 @@ bool ModeGame::Process()
 	CharaToCubeCollision(_player.get(), _cube.get());
 	LandCheck();
 
-
+	CharaToCharaCollision(_player.get(), _enemy.get());
 
 
 
