@@ -1,4 +1,4 @@
-#include "appframe.h"
+ï»¿#include "appframe.h"
 
 
 class ApplicationGlobal
@@ -12,5 +12,5 @@ public:
 	int _cg_cursor;
 };
 
-// ‘¼‚Ìƒ\[ƒX‚ÅgGlobal‚ğg‚¦‚é‚æ‚¤‚É
+// ä»–ã®ã‚½ãƒ¼ã‚¹ã§gGlobalã‚’ä½¿ãˆã‚‹ã‚ˆã†ã«
 extern ApplicationGlobal gGlobal;

@@ -1,27 +1,27 @@
-#include "enemybase.h"
+ï»¿#include "enemybase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool EnemyBase::Initialize()
 {
 	base::Initialize();
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool EnemyBase::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool EnemyBase::Process()
 {
 	base::Process();
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool EnemyBase::Render()
 {
 	base::Render();
@@ -30,8 +30,8 @@ bool EnemyBase::Render()
 
 /*********************************************************************/
 //* \file   scenegamemenu.h
-// * \brief  ƒƒjƒ…[ƒNƒ‰ƒX
+// * \brief  ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 // * \date   2025/7/22
  /*********************************************************************/

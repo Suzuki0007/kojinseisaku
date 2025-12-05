@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "camera.h"
 
 namespace
@@ -25,7 +25,7 @@ protected:
 	float _half_polygon_size;
 	COLOR_U8 _diffuse;
 	COLOR_U8 _specular;
-	// uv‚Ìƒe[ƒuƒ‹
+	// uvã®ãƒ†ãƒ¼ãƒ–ãƒ«
 	std::array<float, 4> _u_list;
 	std::array<float, 4> _v_list;
 };

@@ -1,14 +1,14 @@
-#include "cube.h"
+ï»¿#include "cube.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool Cube::Initialize()
 {
 	if(!base::Initialize()) { return false; }
 	
 	_cube_handle = LoadGraph("res/Texture/kime-yoko.jpg");
-	// ’n–Ê‘S‘Ì‚Ì’†S‚ğŒ´“_‚É‚·‚é
+	// åœ°é¢å…¨ä½“ã®ä¸­å¿ƒã‚’åŸç‚¹ã«ã™ã‚‹
 	_half_polygon_size = GROUND_POLYGON_SIZE * 0.5f;
-	// ’¸“_—p‚ÌŒÅ’èî•ñ
+	// é ‚ç‚¹ç”¨ã®å›ºå®šæƒ…å ±
 	_cube_normal_front = VGet(0.0f, 0.0f, -1.0f);
 	_cube_normal_right = VGet(1.0f, 0.0f, 0.0f);
 	_cube_normal_back = VGet(0.0f, 0.0f, 1.0f);
@@ -26,7 +26,7 @@ bool Cube::Initialize()
 	};
 	_diffuse = GetColorU8(255, 255, 255, 255);
 	_specular = GetColorU8(0, 0, 0, 0);
-	// Šî–{‚Ì8’¸“_‚ÌÀ•W
+	// åŸºæœ¬ã®8é ‚ç‚¹ã®åº§æ¨™
 	_cube_pos_0 = VGet(-_half_polygon_size,  _half_polygon_size, -_half_polygon_size);
 	_cube_pos_1 = VGet(-_half_polygon_size,  _half_polygon_size,  _half_polygon_size);
 	_cube_pos_2 = VGet( _half_polygon_size,  _half_polygon_size, -_half_polygon_size);
@@ -77,14 +77,14 @@ bool Cube::Initialize()
 		_cube_pos_6,
 		_cube_pos_7
 	};
-	//ˆ—: ƒŠƒXƒg‚Ìƒƒ‚ƒŠ—Ìˆæ‚ÉA’¼Úƒf[ƒ^‚ğ¶¬‚µ‚Ü‚·B–³‘Ê‚ÈƒRƒs[‚âˆÚ“®‚ÌèŠÔ‚ªÈ‚¯‚é‚½‚ßAˆ—‘¬“x‚ª‘¬‚­‚È‚éŒXŒü‚ª‚ ‚è‚Ü‚·
+	//å‡¦ç†: ãƒªã‚¹ãƒˆã®ãƒ¡ãƒ¢ãƒªé ˜åŸŸã«ã€ç›´æ¥ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã—ã¾ã™ã€‚ç„¡é§„ãªã‚³ãƒ”ãƒ¼ã‚„ç§»å‹•ã®æ‰‹é–“ãŒçœã‘ã‚‹ãŸã‚ã€å‡¦ç†é€Ÿåº¦ãŒé€Ÿããªã‚‹å‚¾å‘ãŒã‚ã‚Šã¾ã™
 	_cube_pos_list.emplace_back(_cube_pos_front);
 	_cube_pos_list.emplace_back(_cube_pos_right);
 	_cube_pos_list.emplace_back(_cube_pos_back);
 	_cube_pos_list.emplace_back(_cube_pos_left);
 	_cube_pos_list.emplace_back(_cube_pos_top);
 	_cube_pos_list.emplace_back(_cube_pos_bottom);
-	// uv‚Ìƒe[ƒuƒ‹
+	// uvã®ãƒ†ãƒ¼ãƒ–ãƒ«
 	_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
 	_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
 
@@ -94,7 +94,7 @@ bool Cube::Initialize()
 	return true;
 }
 
-// AABBXV
+// AABBæ›´æ–°
 bool Cube::UpdateAABB()
 {
 	std::array<VECTOR, 8> pt =
@@ -139,22 +139,22 @@ bool Cube::UpdateAABB()
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool Cube::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool Cube::Process()
 {
 	base::Process();
-	// ’¸“_AƒCƒ“ƒfƒbƒNƒXî•ñ‚ÌƒNƒŠƒA
+	// é ‚ç‚¹ã€ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æƒ…å ±ã®ã‚¯ãƒªã‚¢
 	_cube_vertex.clear();
 	_cube_index.clear();
 
-	// cube‚Ì6–Ê
+	// cubeã®6é¢
 	for(int i = 0; i < 6 * 4; i++)
 	{
 		auto face = i / 4;
@@ -177,7 +177,7 @@ bool Cube::Process()
 		if(j == 3)
 		{
 			int baseindex = static_cast<int>(_cube_vertex.size()) - 4;
-			// 2–‡‚ÌOŠpŒ`‚ÌƒCƒ“ƒfƒbƒNƒX
+			// 2æšã®ä¸‰è§’å½¢ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 			_cube_index.push_back(static_cast<unsigned short>(baseindex + 0));
 			_cube_index.push_back(static_cast<unsigned short>(baseindex + 1));
 			_cube_index.push_back(static_cast<unsigned short>(baseindex + 2));
@@ -192,7 +192,7 @@ bool Cube::Process()
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool Cube::Render()
 {
 	base::Render();
@@ -202,11 +202,11 @@ bool Cube::Render()
 		return false;
 	}
 
-	// •`‰æ
+	// æç”»
 	auto vertex_num = static_cast<int>(_cube_vertex.size());
 	auto index_num = static_cast<int>(_cube_index.size());
 
-	// ƒ|ƒŠƒSƒ“‚ª1‚Â‚à‚È‚¢ê‡‚Í•`‰æ‚µ‚È‚¢
+	// ãƒãƒªã‚´ãƒ³ãŒ1ã¤ã‚‚ãªã„å ´åˆã¯æç”»ã—ãªã„
 	if(vertex_num == 0 || index_num == 0)
 	{
 		return false;

@@ -1,45 +1,46 @@
-#include "modegame.h"
+ï»¿#include "modegame.h"
 #include "applicationmain.h"
 #include "modeeffekseer.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ModeGame::Initialize()
 {
 	if(!base::Initialize()) { return false; }
 
-	// ƒJƒƒ‰‰Šú‰»
+	// ã‚«ãƒ¡ãƒ©åˆæœŸåŒ–
 	_camera = new Camera();
 	_camera->Initialize();
 
-	ObjectInitialize();	// ƒIƒuƒWƒFƒNƒg‰Šú‰»
+	ObjectInitialize();	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆåˆæœŸåŒ–
 
-	// ƒLƒƒƒ‰
+	// ã‚­ãƒ£ãƒ©
 	for(auto& chara : _chara)
 	{
 		chara->Initialize();
 	}
 
-	// ƒIƒuƒWƒFƒNƒg‚Ì‰Šú‰»
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
 	for(auto& object : _object)
 	{
 		object->Initialize();
 	}
 
+
 	_map->SetCamera(_camera);
 	_player->SetCamera(_camera);
 
-	DebugInitialize();// ƒfƒoƒbƒN‰Šú‰»
+	DebugInitialize();// ãƒ‡ãƒãƒƒã‚¯åˆæœŸåŒ–
 
 	_resolve_on_y = false;
 	_landed_on_up = false;
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ModeGame::Terminate()
 {
 	base::Terminate();
-	// ƒLƒƒƒ‰
+	// ã‚­ãƒ£ãƒ©
 	for(auto& chara : _chara)
 	{
 		chara->Terminate();
@@ -54,18 +55,18 @@ bool ModeGame::Terminate()
 	return true;
 }
 
-// ‰~“¯m‚Ì“–‚½‚è”»’è
+// å††åŒå£«ã®å½“ãŸã‚Šåˆ¤å®š
 bool ModeGame::IsHitCircle(CharaBase* c1, CharaBase* c2)
 {
-	// u2‚Â‚Ì‰~‚Ì’†S“_v‚Ì‹——£‚ğ‹‚ß‚é
-	// ƒsƒ^ƒSƒ‰ƒX‚Ì’è—iO•½•û‚Ì’è—j‚Å‹‚ß‚é‚±‚Æ‚ª‚Å‚«‚é
-	// x,z‚Åˆ—By‚Í”»’è‚¹‚¸
+	// ã€Œ2ã¤ã®å††ã®ä¸­å¿ƒç‚¹ã€ã®è·é›¢ã‚’æ±‚ã‚ã‚‹
+	// ãƒ”ã‚¿ã‚´ãƒ©ã‚¹ã®å®šç†ï¼ˆä¸‰å¹³æ–¹ã®å®šç†ï¼‰ã§æ±‚ã‚ã‚‹ã“ã¨ãŒã§ãã‚‹
+	// x,zã§å‡¦ç†ã€‚yã¯åˆ¤å®šã›ãš
 	float w, h, length;
 	w = c1->GetPos().x - c2->GetPos().x;
 	h = c1->GetPos().z - c2->GetPos().z;
-	length = (int)sqrt((float)(w * w + h * h));
+	length = static_cast<float>(sqrtf(w * w + h * h));
 
-	// ’†S“_ŠÔ‚Ì‹——£‚ªA2‚Â‚Ì‰~‚Ì”¼Œa‚Ì‡Œv‚æ‚è‚à¬‚³‚¢ê‡A“–‚½‚è
+	// ä¸­å¿ƒç‚¹é–“ã®è·é›¢ãŒã€2ã¤ã®å††ã®åŠå¾„ã®åˆè¨ˆã‚ˆã‚Šã‚‚å°ã•ã„å ´åˆã€å½“ãŸã‚Š
 	if(length < c1->GetCollisionR() + c2->GetCollisionR())
 	{
 		return true;
@@ -74,73 +75,79 @@ bool ModeGame::IsHitCircle(CharaBase* c1, CharaBase* c2)
 	return false;
 }
 
-// ƒvƒŒƒCƒ„[‚ÌƒJƒƒ‰î•ñ•\¦
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¡ãƒ©æƒ…å ±è¡¨ç¤º
 bool ModeGame::PlayerCameraInfo()
 {
-	// ƒJƒƒ‰‚ÌˆÊ’u/‹“_‚ÌˆÚ“®‚ğAƒvƒŒƒCƒ„[‚ÌˆÚ“®—Ê‚É’Ç]‚·‚é
+	// ã‚«ãƒ¡ãƒ©ã®ä½ç½®/è¦–ç‚¹ã®ç§»å‹•ã‚’ã€ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•é‡ã«è¿½å¾“ã™ã‚‹
 	VECTOR playermove = VSub(_player->GetPos(), _player->GetOldPos());
 	_camera->_v_pos = VAdd(_camera->_v_pos, playermove);
 	_camera->_v_target = VAdd(_camera->_v_target, playermove);
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ModeGame::Process()
 {
 	base::Process();
 
-	// ƒJƒƒ‰‘€ì
+	// ã‚«ãƒ¡ãƒ©æ“ä½œ
 	_camera->Process();
 	
-	DebugProcess();// ƒfƒoƒbƒNˆ—
+	DebugProcess();// ãƒ‡ãƒãƒƒã‚¯å‡¦ç†
 	
-	// ƒLƒƒƒ‰ˆ—
-
+	// ã‚­ãƒ£ãƒ©å‡¦ç†
 	for(auto& chara : _chara)
 	{
 		chara->Process();
 	}
 
-	// ƒIƒuƒWƒFƒNƒgˆ—
+
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå‡¦ç†
 	for(auto& object : _object)
 	{
 		object->Process();
 	}
 
-	// “–‚½‚è”»’è‚Ìˆ—‚ğ‚±‚±‚É‘‚­
+	CharaToCharaCollision(_player.get(), _enemy.get());
+
+	// å½“ãŸã‚Šåˆ¤å®šã®å‡¦ç†ã‚’ã“ã“ã«æ›¸ã
 	EscapeCollision();
 	CharaToCubeCollision(_player.get(), _cube.get());
 	LandCheck();
 
-	// ƒvƒŒƒCƒ„[‚ÌƒJƒƒ‰î•ñ•\¦
+	CharaToCharaCollision(_player.get(), _enemy.get());
+
+
+
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¡ãƒ©æƒ…å ±è¡¨ç¤º
 	PlayerCameraInfo();
 
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ModeGame::Render()
 {
 	base::Render();
 
 	
-	// ƒJƒƒ‰İ’èXV
+	// ã‚«ãƒ¡ãƒ©è¨­å®šæ›´æ–°
 	SetCameraPositionAndTarget_UpVecY(_camera->_v_pos, _camera->_v_target);
 	SetCameraNearFar(_camera->_clip_near, _camera->_clip_far);
 
-	// ƒLƒƒƒ‰‚ğ•`‰æ
+	// ã‚­ãƒ£ãƒ©ã‚’æç”»
 	for(auto& chara : _chara)
 	{
 		chara->Render();
 	}
 
-	// ƒIƒuƒWƒFƒNƒg‚ğ•`‰æ
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æç”»
 	for(auto& object : _object)
 	{
 		object->Render();
 	}
 
-	DebugRender();// ƒfƒoƒbƒN•`‰æˆ—
+	DebugRender();// ãƒ‡ãƒãƒƒã‚¯æç”»å‡¦ç†
 
 	return true;
 }

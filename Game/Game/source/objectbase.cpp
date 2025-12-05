@@ -1,22 +1,30 @@
-#include "objectbase.h"
+ï»¿#include "objectbase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ObjectBase::Initialize()
 {
+	_cam = nullptr;
+	_handle = -1;
+	_half_polygon_size = 0.0f;
+	_diffuse = GetColorU8(255, 255, 255, 255);
+	_specular = GetColorU8(0, 0, 0, 0);
+	_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
+	_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
+
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ObjectBase::Terminate()
 {
 	return true;
 }
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ObjectBase::Process()
 {
 	return true;
 }
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ObjectBase::Render()
 {
 	return true;

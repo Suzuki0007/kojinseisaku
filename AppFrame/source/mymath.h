@@ -1,46 +1,48 @@
-#pragma once
-// �v�Z�p�}�N��
+﻿#pragma once
+// 計算用マクロ
 #define	PI	(3.1415926535897932386f)
 #define	DEG2RAD(x)			( ((x) / 180.0f ) * PI )
 #define	RAD2DEG(x)			( ((x) * 180.0f ) / PI )
 
-// �����蔻��p�\����
+// 当たり判定用構造体
 struct COLLISIONCAPSULE
 {
-	VECTOR underpos;	// �J�v�Z���̉��[���W
-	VECTOR overpos;		// �J�v�Z���̏�[���W
-	float r;			// �J�v�Z���̔��a
-	int modelhandle;	// �Ǐ]�����郂�f���̃n���h��
-	int framenum;		// �Ǐ]�����郂�f���̃t���[���ԍ�
+	VECTOR underpos;		// カプセルの下端座標
+	VECTOR overpos;			// カプセルの上端座標
+	float r;				// カプセルの半径
+	int modelhandle;		// 追従させるモデルのハンドル
+	int framenum;			// 追従させるモデルのフレーム番号
 };
 
-// �U������p�\����
+// 攻撃判定用構造体
 struct ATTACKCOLLISION
 {
-	std::string attackChara; // �U���������L�����N�^�[�̖��O
-	MATRIX modelId; // 1�t���[���O�̒Ǐ]�����郂�f���̃t���[���ϊ��s��
-	VECTOR vector;	// �U���̌���
-	float damage;	// �_���[�W��
-	int waittime;	// �U�����L���ɂȂ�܂ł̎���
-	int activetime;	// �U�����L���Ȏ���
-	bool follow;	// �J���������ɒǏ]���邩�ǂ���
-	bool isHit = true;		// �����������ǂ���
+	COLLISIONCAPSULE capsule; // 攻撃判定用カプセル
+	COLLISIONCAPSULE oldcapsule; // 1フレーム前の攻撃判定用カプセル
+	std::string attackChara; // 攻撃をしたキャラクターの名前
+	MATRIX modelId; // 1フレーム前の追従させるモデルのフレーム変換行列
+	VECTOR vector;	// 攻撃の向き
+	float damage;	// ダメージ量
+	int waittime;	// 攻撃が有効になるまでの時間
+	int activetime;	// 攻撃が有効な時間
+	bool follow;	// カメラ方向に追従するかどうか
+	bool isHit = true;		// 当たったかどうか
 };
 
 
-
+// AABB(軸に平行な境界ボックス)構造体
 struct AABB
 {
 	VECTOR min;
 	VECTOR max;
 };
 
-// ����AABB�̓����蔻��
+// 球とAABBの当たり判定
 static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AABB& box)
 {
 
-	VECTOR closest;// ��ԋ߂��_
-	// x������
+	VECTOR closest;// 一番近い点
+	// x軸方向
 	if(center.x < box.min.x)
 	{
 		closest.x = box.min.x;
@@ -54,7 +56,7 @@ static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AAB
 		closest.x = center.x;
 	}
 
-	// y������
+	// y軸方向
 	if(center.y < box.min.y)
 	{
 		closest.y = box.min.y;
@@ -68,7 +70,7 @@ static inline bool IsHitSphereAABB(const VECTOR& center, float radius, const AAB
 		closest.y = center.y;
 	}
 
-	// z������
+	// z軸方向
 	if(center.z < box.min.z)
 	{
 		closest.z = box.min.z;

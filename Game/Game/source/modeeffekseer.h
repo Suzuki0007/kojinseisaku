@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "appframe.h"
 
 #include <string>
@@ -14,10 +14,10 @@ public:
 	virtual bool Render();
 
 protected:
-	int _effect_resource_handle;	// ƒGƒtƒFƒNƒgƒtƒ@ƒCƒ‹‚ğƒ[ƒh‚·‚éƒnƒ“ƒhƒ‹
-	int _playing_effect_handle;		// ƒ[ƒh‚µ‚½ƒGƒtƒFƒNƒgƒtƒ@ƒCƒ‹‚©‚çAƒGƒtƒFƒNƒg‚ğ¶¬‚µ‚½‚à‚Ì
+	int _effect_resource_handle;	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ãƒãƒ³ãƒ‰ãƒ«
+	int _playing_effect_handle;		// ãƒ­ãƒ¼ãƒ‰ã—ãŸã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ã€ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆã—ãŸã‚‚ã®
 
-	// ƒGƒtƒFƒNƒgˆÊ’u
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆä½ç½®
 	float _position_x;
 	float _position_y;
 };
