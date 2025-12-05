@@ -8,6 +8,7 @@
 #include "objectbase.h"
 #include "camera.h"
 #include "player.h"
+#include "enemy.h"
 #include "map.h"
 #include "cube.h"
 
@@ -67,6 +68,8 @@ protected:
 	std::shared_ptr<Map> _map;
 	// キューブ
 	std::shared_ptr<Cube> _cube;
+	// 敵
+	std::shared_ptr<Enemy> _enemy;
 	// デバッグ用
 	bool _d_view_collision;
 	bool _d_use_collision;

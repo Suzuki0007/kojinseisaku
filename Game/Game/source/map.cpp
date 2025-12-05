@@ -8,45 +8,50 @@ bool Map::Initialize()
 	// マップ
 	_handle_sky_sphere = MV1LoadModel("res/SkySphere/skysphere.mv1");
 
-#ifndef MAP_SELECT
-	constexpr auto MAP_SELECT = 0;
-#endif
+	constexpr int MAP_SELECT = 2;
 
-#if MAP_SELECT == 0
-	// ダンジョン
-	_handle_map = MV1LoadModel("res/Dungeon/Dungeon.mv1");
-	_frame_map_collision = MV1SearchFrame(_handle_map, "dungeon_collision");
-#elif MAP_SELECT == 1
-	// フィールド
-	_handle_map = MV1LoadModel("res/Ground/Ground.mv1");
-	_frame_map_collision = MV1SearchFrame(_handle_map, "ground_navmesh");
-#elif MAP_SELECT == 2
-	_ground_handle = LoadGraph("res/Texture/Groundplants1_D.jpg");
-	// 地面全体の中心を原点にする
-	_half_polygon_size = GROUND_POLYGON_SIZE * 0.5f;
-	_start_x = -_half_polygon_size * static_cast<float>(GROUND_X);
-	_start_z = -_half_polygon_size * static_cast<float>(GROUND_Z);
-	// 頂点用の固定情報
-	_ground_normal = VGet(0.0f, 1.0f, 0.0f);
-	_diffuse = GetColorU8(255, 255, 255, 255);
-	_specular = GetColorU8(0, 0, 0, 0);
-	//地面の正方形用のテーブル
-	_ground_pos_0 = VGet(0.0f, 0.0f, 0.0f);
-	_ground_pos_1 = VGet(0.0f, 0.0f, GROUND_POLYGON_SIZE);
-	_ground_pos_2 = VGet(GROUND_POLYGON_SIZE, 0.0f, 0.0f);
-	_ground_pos_3 = VGet(GROUND_POLYGON_SIZE, 0.0f, GROUND_POLYGON_SIZE);
-	_ground_pos_list =
+	if(MAP_SELECT == 0)
 	{
-		_ground_pos_0,
-		_ground_pos_1,
-		_ground_pos_2, 
-		_ground_pos_3
-	};
-	// uvのテーブル
-	_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
-	_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
+		// ダンジョン
+		_handle_map = MV1LoadModel("res/Dungeon/Dungeon.mv1");
+		_frame_map_collision = MV1SearchFrame(_handle_map, "dungeon_collision");
 
-#endif
+		// コリジョン情報の生成
+		MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);
+		MV1SetFrameVisible(_handle_map, _frame_map_collision, FALSE);
+	}
+	else if(MAP_SELECT == 1)
+	{
+		// フィールド
+		_handle_map = MV1LoadModel("res/Ground/Ground.mv1");
+		_frame_map_collision = MV1SearchFrame(_handle_map, "ground_navmesh");
+
+		// コリジョン情報の生成
+		MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);
+		MV1SetFrameVisible(_handle_map, _frame_map_collision, FALSE);
+	}
+	else if(MAP_SELECT == 2)
+	{
+		// 地面を使うパターン（モデルは読み込まない）
+		_handle_map = -1;
+		_frame_map_collision = -1;
+
+		_ground_handle = LoadGraph("res/Texture/Groundplants1_D.jpg");
+		// 以降の初期化（省略せず元の処理を入れてください）
+		_half_polygon_size = GROUND_POLYGON_SIZE * 0.5f;
+		_start_x = -_half_polygon_size * static_cast<float>(GROUND_X);
+		_start_z = -_half_polygon_size * static_cast<float>(GROUND_Z);
+		_ground_normal = VGet(0.0f, 1.0f, 0.0f);
+		_diffuse = GetColorU8(255, 255, 255, 255);
+		_specular = GetColorU8(0, 0, 0, 0);
+		_ground_pos_0 = VGet(0.0f, 0.0f, 0.0f);
+		_ground_pos_1 = VGet(0.0f, 0.0f, GROUND_POLYGON_SIZE);
+		_ground_pos_2 = VGet(GROUND_POLYGON_SIZE, 0.0f, 0.0f);
+		_ground_pos_3 = VGet(GROUND_POLYGON_SIZE, 0.0f, GROUND_POLYGON_SIZE);
+		_ground_pos_list = { _ground_pos_0, _ground_pos_1, _ground_pos_2, _ground_pos_3 };
+		_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
+		_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
+	}
 	// コリジョン情報の生成
 	MV1SetupCollInfo(_handle_map, _frame_map_collision, 16, 16, 16);// コリジョン情報を構築する(16以上は当たり判定を行う際に調べる区画の数が少なくなり、処理が速くなる)
 	// コリジョンのフレームを描画しない設定

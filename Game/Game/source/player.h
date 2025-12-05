@@ -59,5 +59,6 @@ protected:
 
 	bool _jump_count; 
 	float _air_control; 
+
 };
 

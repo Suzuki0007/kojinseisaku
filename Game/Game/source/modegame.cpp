@@ -108,10 +108,14 @@ bool ModeGame::Process()
 		object->Process();
 	}
 
+	CharaToCharaCollision(_player.get(), _enemy.get());
+
 	// 当たり判定の処理をここに書く
 	EscapeCollision();
 	CharaToCubeCollision(_player.get(), _cube.get());
 	LandCheck();
+
+
 
 
 

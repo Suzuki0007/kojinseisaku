@@ -27,7 +27,7 @@ bool Player::Initialize()
 	_col_sub_y = 40.0f;
 	// コリジョン半径の設定
 	_collision_r = 30.0f;
-	_collision_weight = 10.0f;
+	_collision_weight = 20.0f;
 	_cam = nullptr;
 	_mv_speed = 6.0f;
 	// ジャンプ、重力関連初期化
@@ -161,22 +161,20 @@ bool Player::Process()
 				{
 					_dash_direction = v;
 					_dash_direction.y = 0.0f;
-					float dl = VSize(_dash_direction);
-					if(dl > 0.0f)
+				
+					if(VSize(_dash_direction) > 0.0f)
 					{
-						_dash_direction.x /= dl;
-						_dash_direction.z /= dl;
+						_dash_direction = VNorm(_dash_direction);
 					}
 				}
 				else
 				{
 					_dash_direction = _dir;
 					_dash_direction.y = 0.0f;
-					float dl = VSize(_dash_direction);
-					if(dl > 0.0f)
+					
+					if(VSize(_dash_direction) > 0.0f)
 					{
-						_dash_direction.x /= dl;
-						_dash_direction.z /= dl; 
+						_dash_direction = VNorm(_dash_direction);
 					}
 					else
 					{
@@ -211,7 +209,6 @@ bool Player::Process()
 		}
 
 		// 正規化
-		float dl = VSize(dir);
 		if(VSize(dir) > 0.0f)
 		{
 			dir = VNorm(dir);

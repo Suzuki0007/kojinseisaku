@@ -18,5 +18,10 @@ bool ModeGame::ObjectInitialize()
 	// プレイヤー初期化
 	_player = std::make_shared<Player>();
 	_chara.push_back(_player);
+
+	// 敵初期化
+	_enemy = std::make_shared<Enemy>();
+	_chara.push_back(_enemy);
+
 	return true;
 }
