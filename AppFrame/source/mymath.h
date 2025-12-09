@@ -26,7 +26,7 @@ struct ATTACKCOLLISION
 	int waittime;	// 攻撃が有効になるまでの時間
 	int activetime;	// 攻撃が有効な時間
 	bool follow;	// カメラ方向に追従するかどうか
-	bool isHit = true;		// 当たったかどうか
+	bool isHit = false;		// 当たったかどうか
 };
 
 

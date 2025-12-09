@@ -36,6 +36,7 @@ public:
 	bool Damage(float damage);
 
 	float GetHP() const { return _hp; }	// HP取得用ゲッター
+	bool IsAlive() const { return _is_alive; } // 生存確認用ゲッター
 
 protected:
 	int _attach_index;
@@ -49,5 +50,6 @@ protected:
 	float _collision_weight; // キャラの重さ
 
 	float _hp;// キャラの体力
+	bool _is_alive;// 生存フラグ
 };
 

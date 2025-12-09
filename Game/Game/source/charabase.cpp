@@ -15,6 +15,7 @@ bool CharaBase::Initialize()
 	_collision_r = 0.0f;
 	_collision_weight = 0.0f;
 	_status = STATUS::NONE;
+	_is_alive = true; // 生存フラグを初期化
 	return true;
 }
 
@@ -38,9 +39,10 @@ bool CharaBase::Damage(float damage)
 	_hp -= damage;
 
 	// 0以下になっていないか確認
-	if(_hp < 0.0f)
+	if(_hp <= 0.0f)
 	{
 		_hp = 0.0f;
+		_is_alive = false; // HPが0になったら生存フラグをfalseにする
 	}
 
 	return true;

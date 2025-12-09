@@ -407,16 +407,24 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 // ---------------------------------------------------------
 bool ModeGame::UpdateCheckAttackCollision()
 {
-	// 1. プレイヤーの攻撃リストを参照させる
-	auto attack_list = _player->GetAttackCollisionList();
+	// 1. プレイヤーの攻撃リストを参照させる（参照を明示的に取得）
+	auto& attack_list = _player->GetAttackCollisionList();
 
-	// 2.リストをループ
+	// デバッグ: 攻撃リストのサイズを表示
+	if(_d_view_collision)
+	{
+		DrawFormatString(10, 150, GetColor(255, 255, 0), "Attack List Size: %d", attack_list.size());
+	}
+
+	// 2. まず全ての攻撃を処理（範囲ベースforループ）
+	//int index = 0;
 	for(auto& attack : attack_list)
 	{
 		// 2-1.待機時間がある場合、待機時間を減らして次へ
 		if(attack.waittime > 0)
 		{
 			attack.waittime--;
+			//index++;
 			continue;
 		}
 		// 2-2.有効時間がある場合、有効時間を減らして次へ
@@ -476,6 +484,17 @@ bool ModeGame::UpdateCheckAttackCollision()
 				}
 			}
 		}
+		//index++;
 	}
+
+	// 3. 有効時間が終了した攻撃を削除（逆順にループして削除）
+	for(int i = (int)attack_list.size() - 1; i > 0; i--)
+	{
+		if(attack_list[i].waittime <= 0 && attack_list[i].activetime <= 0)
+		{
+			attack_list.erase(attack_list.begin() + i);
+		}
+	}
+
 	return true;
 }

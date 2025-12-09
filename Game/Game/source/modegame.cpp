@@ -95,10 +95,13 @@ bool ModeGame::Process()
 	
 	DebugProcess();// デバック処理
 	
-	// キャラ処理
+	// キャラ処理（生存しているもののみ）
 	for(auto& chara : _chara)
 	{
-		chara->Process();
+		if(chara->IsAlive())
+		{
+			chara->Process();
+		}
 	}
 
 	// オブジェクト処理
@@ -107,11 +110,14 @@ bool ModeGame::Process()
 		object->Process();
 	}
 
-	// 敵との当たり判定処理
+	// 敵との当たり判定処理（生存している敵のみ）
 	for(auto& enemy : _enemy)
 	{
-		CharaToCharaCollision(_player.get(), enemy.get());
-		CharaToCubeCollision(enemy.get(), _cube.get());
+		if(enemy->IsAlive())
+		{
+			CharaToCharaCollision(_player.get(), enemy.get());
+			CharaToCubeCollision(enemy.get(), _cube.get());
+		}
 	}
 
 	// 当たり判定の処理をここに書く
@@ -139,10 +145,13 @@ bool ModeGame::Render()
 	SetCameraPositionAndTarget_UpVecY(_camera->_v_pos, _camera->_v_target);
 	SetCameraNearFar(_camera->_clip_near, _camera->_clip_far);
 
-	// キャラを描画
+	// キャラを描画（生存しているもののみ）
 	for(auto& chara : _chara)
 	{
-		chara->Render();
+		if(chara->IsAlive())
+		{
+			chara->Render();
+		}
 	}
 
 	// オブジェクトを描画
@@ -153,16 +162,21 @@ bool ModeGame::Render()
 
 	DebugRender();// デバック描画処理
 
-	// 敵のHP情報を画面に表示
+	// 敵のHP情報を画面に表示（生存している敵のみ）
 	int y_offset = 100; // 画面上部からのオフセット
+	int alive_count = 0; // 生存している敵のカウント用
 	for(int i = 0; i < _enemy.size(); i++)
 	{
 		auto& enemy = _enemy[i];
-		DrawFormatString(10, y_offset + (i * 20), GetColor(255, 255, 0), 
-			"Enemy[%d] HP: %.1f / MaxHP: %.1f", 
-			i, 
-			enemy->GetHP(), 
-			enemy->GetHP()); // 最大HPが分からないので現在HPを表示
+		if(enemy->IsAlive())
+		{
+			DrawFormatString(10, y_offset + (alive_count * 20), GetColor(255, 0, 0), 
+				"Enemy[%d] HP: %.1f / MaxHP: %.1f", 
+				i, 
+				enemy->GetHP(), 
+				enemy->GetHP()); // 最大HPが分からないので現在HPを表示
+			alive_count++;
+		}
 	}
 
 	// プレイヤーのHP情報も表示
