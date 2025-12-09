@@ -341,7 +341,7 @@ bool ModeGame::LandCheck()
 		//キューブの上にいるか？
 		if(!is_ground && _d_use_collision)
 		{
-			is_ground = true;
+			is_ground = _landed_on_up;
 		}
 
 		// どの足場にも乗っていなければ、空中状態にする
