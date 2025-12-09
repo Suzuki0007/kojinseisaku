@@ -12,6 +12,7 @@ public:
 		WALK,
 		JUMP,
 		FALL,
+		ATTACK,
 		LANDING,
 		DASHING,
 		ROLLING,
@@ -32,7 +33,9 @@ public:
 	auto GetCollisionR() const { return _collision_r; }
 	auto GetCollisionWeight() const { return _collision_weight; }
 
-	//virtual void SetCamera(class Camera* cam) { (void)cam; }
+	bool Damage(float damage);
+
+	float GetHP() const { return _hp; }	// HP取得用ゲッター
 
 protected:
 	int _attach_index;
@@ -44,5 +47,7 @@ protected:
 	float _col_sub_y; // コリジョン判定用のYオフセット
 	float _collision_r; // 円の半径
 	float _collision_weight; // キャラの重さ
+
+	float _hp;// キャラの体力
 };
 

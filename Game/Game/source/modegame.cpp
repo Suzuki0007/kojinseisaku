@@ -101,22 +101,26 @@ bool ModeGame::Process()
 		chara->Process();
 	}
 
-
 	// オブジェクト処理
 	for(auto& object : _object)
 	{
 		object->Process();
 	}
 
-	CharaToCharaCollision(_player.get(), _enemy.get());
+	// 敵との当たり判定処理
+	for(auto& enemy : _enemy)
+	{
+		CharaToCharaCollision(_player.get(), enemy.get());
+		CharaToCubeCollision(enemy.get(), _cube.get());
+	}
 
 	// 当たり判定の処理をここに書く
 	EscapeCollision();
 	CharaToCubeCollision(_player.get(), _cube.get());
 	LandCheck();
 
-	CharaToCharaCollision(_player.get(), _enemy.get());
-
+	// 攻撃判定の更新処理
+	UpdateCheckAttackCollision();
 
 
 	// プレイヤーのカメラ情報表示
@@ -148,6 +152,22 @@ bool ModeGame::Render()
 	}
 
 	DebugRender();// デバック描画処理
+
+	// 敵のHP情報を画面に表示
+	int y_offset = 100; // 画面上部からのオフセット
+	for(int i = 0; i < _enemy.size(); i++)
+	{
+		auto& enemy = _enemy[i];
+		DrawFormatString(10, y_offset + (i * 20), GetColor(255, 255, 0), 
+			"Enemy[%d] HP: %.1f / MaxHP: %.1f", 
+			i, 
+			enemy->GetHP(), 
+			enemy->GetHP()); // 最大HPが分からないので現在HPを表示
+	}
+
+	// プレイヤーのHP情報も表示
+	DrawFormatString(10, 50, GetColor(0, 255, 0), 
+		"Player HP: %.1f", _player->GetHP());
 
 	return true;
 }

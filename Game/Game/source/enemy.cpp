@@ -21,6 +21,8 @@ bool Enemy::Initialize()
 	_collision_r = 30.0f;
 	_collision_weight = 10.0f;
 
+	_hp = 30.0f;
+
 	// 初期ステータスに対応するアニメを即アタッチしておく
 	{
 		int animIndex = MV1GetAnimIndex(_handle, "idle");

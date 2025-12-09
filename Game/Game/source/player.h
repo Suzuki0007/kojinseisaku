@@ -35,6 +35,10 @@ public:
 
 	bool PlayerMove(VECTOR v);
 
+	bool Attack();
+
+	std::vector<ATTACKCOLLISION>& GetAttackCollisionList() { return _attack_collision; }
+
 protected:
 	Camera* _cam;
 	float _mv_speed;
@@ -54,11 +58,16 @@ protected:
 	bool _is_rolling; 
 	float _roll_speed; 
 	float _roll_time; 
-	float _roll_timer; 
-	VECTOR _roll_direction; 
+	float _roll_timer;			// ドッジロール残り時間
+	VECTOR _roll_direction;		// ドッジロール方向
 
-	bool _jump_count; 
-	float _air_control; 
+	bool _jump_count;			// ジャンプ回数制限用フラグ
+	float _air_control;			// 空中制御係数
+
+	bool _is_attack;			// 攻撃中かどうか
+	bool _air_attack_used;		// 空中攻撃を使用したかどうか
+
+	std::vector<ATTACKCOLLISION> _attack_collision; // 攻撃用カプセル当たり判定リスト
 
 };
 

@@ -45,6 +45,7 @@ public:
 	bool CharaToCharaCollision(CharaBase* c1, CharaBase* c2);// キャラ同士の当たり判定処理
 	bool CharaToCubeCollision(CharaBase* chara, Cube* cube);// キャラとキューブの当たり判定処理
 	bool LandCheck();// 着地判定処理
+	bool UpdateCheckAttackCollision();// 攻撃用当たり判定の更新処理
 
 	// デバック関数
 	bool DebugInitialize();
@@ -69,7 +70,7 @@ protected:
 	// キューブ
 	std::shared_ptr<Cube> _cube;
 	// 敵
-	std::shared_ptr<Enemy> _enemy;
+	std::vector<std::shared_ptr<Enemy>> _enemy;
 	// デバッグ用
 	bool _d_view_collision;
 	bool _d_use_collision;

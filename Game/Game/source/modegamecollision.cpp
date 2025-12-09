@@ -262,6 +262,12 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	if(_d_use_collision && _resolve_on_y && _landed_on_up)
 	{
 		_player->SetLand(true);
+		// キューブの上面に着地した場合、Y座標をキューブの上面に合わせる
+		// 必要に応じてオフセット値を調整可能
+		VECTOR tmpPos = chara->GetPos();
+		float y_offset = 0.0f;  // キューブの上からさらに下にずらしたい場合は負の値を設定
+		tmpPos.y = box.max.y + y_offset;
+		chara->SetPos(tmpPos);
 	}
 
 	if(_d_use_collision)
@@ -338,7 +344,7 @@ bool ModeGame::LandCheck()
 			}
 		}
 
-		//キューブの上にいるか？
+		// キューブの上にいるか？ - _landed_on_upフラグで判定
 		if(!is_ground && _d_use_collision)
 		{
 			is_ground = _landed_on_up;
@@ -391,6 +397,84 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 			VECTOR tmpPos = move->GetPos();
 			tmpPos.y = hitpoly.HitPosition.y;
 			move->SetPos(tmpPos);
+		}
+	}
+	return true;
+}
+
+// ---------------------------------------------------------
+// 攻撃判定の更新・追従・衝突チェックを一括で行う
+// ---------------------------------------------------------
+bool ModeGame::UpdateCheckAttackCollision()
+{
+	// 1. プレイヤーの攻撃リストを参照させる
+	auto attack_list = _player->GetAttackCollisionList();
+
+	// 2.リストをループ
+	for(auto& attack : attack_list)
+	{
+		// 2-1.待機時間がある場合、待機時間を減らして次へ
+		if(attack.waittime > 0)
+		{
+			attack.waittime--;
+			continue;
+		}
+		// 2-2.有効時間がある場合、有効時間を減らして次へ
+		if(attack.activetime > 0)
+		{
+			attack.activetime--;
+
+			// 剣先に合わせてカプセル座標を更新
+            if(attack.follow)
+            {
+                int model_handle = attack.capsule.modelhandle;
+                int bone_num = attack.capsule.framenum;
+
+                // フレーム(ボーン)のローカル行列を取得
+                MATRIX frame_local = MV1GetFrameLocalMatrix(model_handle, bone_num);
+                // モデルのローカルワールド行列（SetPosition/Rotation 適用後）
+                MATRIX model_world = MV1GetMatrix(model_handle);
+                // フレームのワールド行列 = フレームローカル × モデルワールド
+                MATRIX frame_world = MMult(frame_local, model_world);
+
+                // 剣の根元と先端のローカル座標
+                // 注意: モデルによって剣の向き(どの軸が刃方向か)が異なる場合がある
+                // 必要に応じて (0,0,150) を (150,0,0) や (0,0,-150) に変更してください
+                VECTOR local_under_pos = VGet(0.0f, 0.0f, 0.0f);
+                VECTOR local_over_pos = VGet(0.0f, 0.0f, 150.0f);
+
+                // ワールド座標に変換
+                attack.capsule.underpos = VTransform(local_under_pos, frame_world);
+                attack.capsule.overpos = VTransform(local_over_pos, frame_world);
+            }
+
+			// 敵との当たり判定チェック
+			for(auto& enemy : _enemy)
+			{
+				if(attack.isHit)
+				{
+					// すでに当たっているならスキップ
+					continue;
+				}
+
+				// 当たり判定チェック
+				VECTOR c1_top = attack.capsule.overpos;
+				VECTOR c1_bottom = attack.capsule.underpos;
+				float c1_r = attack.capsule.r;
+				VECTOR c2_pos = enemy->GetPos();
+				float c2_half = enemy->GetColSubY();
+				VECTOR c2_top = VAdd(c2_pos, VGet(0.0f, c2_half, 0.0f));
+				VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
+				float c2_r = (float)enemy->GetCollisionR();
+				if(HitCheck_Capsule_Capsule(c1_top, c1_bottom, c1_r, c2_top, c2_bottom, c2_r))
+				{
+					// 当たった
+					attack.isHit = true;
+					// ダメージ処理
+					enemy->Damage(attack.damage);
+					break; // 1回当たったら終了
+				}
+			}
 		}
 	}
 	return true;

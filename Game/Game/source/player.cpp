@@ -43,13 +43,15 @@ bool Player::Initialize()
 
 	// ドッジロール関連初期化
 	_is_rolling = false;						// ドッジロール中かどうか
-	_roll_speed = 14.0f;						// ドッジロール速度
+	_roll_speed = 20.0f;						// ドッジロール速度
 	_roll_time = 14.0f;						// ドッジロール継続時間
 	_roll_timer = 0.0f;						// ドッジロール残り時間
 	_roll_direction = VGet(0.0f, 0.0f, 0.0f);	// ドッジロール方向
 
 	_jump_count = true;
 	_air_control = 1.0f;
+	
+	_air_attack_used = false;	// 空中攻撃フラグ初期化
 
 	return true;
 }
@@ -61,19 +63,49 @@ bool Player::Terminate()
 	return true;
 }
 
-//// 攻撃用カプセル当たり判定
-//bool Player::AttackCapsule(VECTOR underpos, VECTOR overpos, float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir)
-//{
-//	//// 攻撃用カプセル当たり判定情報を追加
-//	//ATTACKCOLLISION attackcapsule;
-//	//attackcapsule.capsule.underpos = underpos;
-//	//attackcapsule.capsule.overpos = overpos;
-//	//attackcapsule.capsule.r = r;
-//	//attackcapsule.capsule.modelhandle = _handle;
-//	//attackcapsule.capsule.framenum = framenum;
-//	//attackcapsule.waittime = waittime;
-//}
+// 攻撃アクション
+bool Player::Attack()
+{
+	AttackCapsule
+	(
+		VGet(0.0f, 0.0f, 0.0f),		// カプセルの下位置(剣の根元)
+		VGet(0.0f, 0.0f, 150.0f),	// カプセルの上位置(剣の先端)
+		30.0f,						// 半径
+		15,							// 発生までの時間
+		10,							// 有効時間
+		0,							// カプセルの伸縮速度
+		true,						// カプセルがキャラに追従するか
+		10.0f,						// ダメージ量
+		10,							// ノックバックフレーム数
+		_dir						// 攻撃方向
+	);
 
+	return true;
+}
+
+// 攻撃用カプセル当たり判定
+bool Player::AttackCapsule(VECTOR underpos, VECTOR overpos, float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir)
+{
+	// 攻撃用カプセル当たり判定情報を追加
+	ATTACKCOLLISION attackcollision;
+	attackcollision.capsule.underpos = underpos;
+	attackcollision.capsule.overpos = overpos;
+	attackcollision.capsule.r = r;
+	if(follow)
+	{
+		attackcollision.capsule.modelhandle = _handle;
+		attackcollision.capsule.framenum = MV1SearchFrame(_handle, "Character1_RightHandMiddle1"); // 右手中指先端に追従
+	}
+	attackcollision.waittime = waittime;		// 発生までの時間
+	attackcollision.activetime = activetime;	// 有効時間
+	attackcollision.damage = damage;			// ダメージ量
+	attackcollision.follow = follow;			// 追従するかどうか
+	attackcollision.attackChara = "Player";		// 攻撃をしたキャラクターの名前
+	attackcollision.isHit = false;				// 当たっていない状態で追加
+
+	_attack_collision.push_back(attackcollision);
+	return true;
+}
 
 // 計算処理
 bool Player::Process()
@@ -161,7 +193,7 @@ bool Player::Process()
 				{
 					_dash_direction = v;
 					_dash_direction.y = 0.0f;
-				
+
 					if(VSize(_dash_direction) > 0.0f)
 					{
 						_dash_direction = VNorm(_dash_direction);
@@ -171,7 +203,7 @@ bool Player::Process()
 				{
 					_dash_direction = _dir;
 					_dash_direction.y = 0.0f;
-					
+
 					if(VSize(_dash_direction) > 0.0f)
 					{
 						_dash_direction = VNorm(_dash_direction);
@@ -187,7 +219,7 @@ bool Player::Process()
 	}
 
 	// ドッジロール
-	if(_land == true && (trg & PAD_INPUT_2) && !_is_rolling && !_is_dashing)
+	if(_land == true && (trg & PAD_INPUT_3) && !_is_rolling && !_is_dashing)
 	{
 		_is_rolling = true;
 		_roll_timer = _roll_time;
@@ -217,7 +249,71 @@ bool Player::Process()
 		_roll_direction = dir;
 	}
 
-	if(_land == false)
+	// 攻撃入力（PAD_INPUT_4）: 押されたら攻撃モーションへ遷移し当たり判定を作成
+	// 攻撃する
+	if(trg & PAD_INPUT_2)
+	{
+		// 地上にいる場合、または空中で未使用の場合のみ攻撃可能
+		if(_status != STATUS::ATTACK)
+		{
+			// 地上にいる場合は常に攻撃可能
+			if(_land)
+			{
+				_status = STATUS::ATTACK;
+				Attack();
+			}
+			// 空中にいて、まだ空中攻撃を使っていない場合のみ攻撃可能
+			else if(!_air_attack_used)
+			{
+				_status = STATUS::ATTACK;
+				Attack();
+				_air_attack_used = true; // 空中攻撃を使用した
+			}
+		}
+	}
+
+	// 攻撃中は移動・ジャンプ処理をしない
+	if(_status == STATUS::ATTACK)
+	{
+		// 攻撃時は前方に移動（地上・空中共通）
+		// 攻撃アニメーションの前半だけ移動させる（再生時間が半分以下の場合）
+		if(_play_time < _total_time * 0.5f)
+		{
+			float attack_move_speed; // 攻撃時の前進速度（必要に応じて調整）
+			if(_land)
+			{
+				attack_move_speed = 5.0f;  // 地上攻撃の速度
+			}
+			else
+			{
+				attack_move_speed = 8.0f;  // 空中攻撃の速度（この値を変更）
+			}
+			VECTOR forward_dir = VNorm(_dir); // キャラの向き方向を正規化
+			_pos.x += forward_dir.x * attack_move_speed;
+			_pos.z += forward_dir.z * attack_move_speed;
+		}
+		
+		// 空中で攻撃している場合は重力を適用
+		if(!_land)
+		{
+			_gravity -= 0.5f; // 重力加速度
+			_pos.y += _gravity;
+			
+			// 地面に着いたか確認
+			if(_pos.y <= 0.0f)
+			{
+				_pos.y = 0.0f;
+				_land = true;
+				_gravity = 0.0f;
+				_jump_count = true;
+				
+				// 着地したら空中攻撃フラグをリセット
+				_air_attack_used = false;
+			}
+		}
+		// 攻撃アニメーション再生中のみ処理（状態遷移は後述の_play_time判定で行う）
+	}
+	else if(_land == false)
 	{
 		// 重力処理
 		_gravity -= 0.98f; // 重力加速度
@@ -237,6 +333,9 @@ bool Player::Process()
 
 			_is_dashing = false;
 			_dash_timer = 0.0f;
+			
+			// 着地したら空中攻撃フラグをリセット
+			_air_attack_used = false;
 		}
 
 		// ダッシュ処理
@@ -294,7 +393,7 @@ bool Player::Process()
 		{
 
 			// 移動量をそのままキャラの向きにする
-			if(VSize(v) > 0.0f)
+			if(VSize(v) > 0.0f && _status != STATUS::ATTACK)
 			{
 				_dir = v;
 				_status = STATUS::WALK;
@@ -317,15 +416,24 @@ bool Player::Process()
 	if(old_status == _status)
 	{
 		//再生時間を進める
-		_play_time += 0.5f;
+		float anim_speed = 0.5f; // デフォルトの再生速度
+		
+		// 攻撃アニメーションは速く再生
+		if(_status == STATUS::ATTACK)
+		{
+			anim_speed = 2.0f; // 攻撃アニメーションを2倍速に（必要に応じて調整）
+		}
+		
+		_play_time += anim_speed;
+		
 		// 再生時間をランダムに揺らがせる
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_play_time += (float)(rand() % 10) / 100.0f;// 0.00 ～ 0.09 の揺らぎ。積算するとずれが起きる
-				break;
-			}
+		case STATUS::WAIT:
+		{
+			_play_time += (float)(rand() % 10) / 100.0f;// 0.00 ～ 0.09 の揺らぎ。積算するとずれが起きる
+			break;
+		}
 		}
 	}
 	else
@@ -339,41 +447,46 @@ bool Player::Process()
 		// ステータスに合わせてアニメーションのアタッチ
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
-				break;
-			}
-			case STATUS::WALK:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_run"), -1, FALSE);
-				break;
-			}
-			case STATUS::JUMP:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_start"), -1, FALSE);
-				break;
-			}
-			case STATUS::FALL:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
-				break;
-			}
-			case STATUS::LANDING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_land"), -1, FALSE);
-				break;
-			}
-			case STATUS::DASHING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_step"), -1, FALSE);
-				break;
-			}
-			case STATUS::ROLLING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
-				break;
-			}
+		case STATUS::WAIT:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
+			break;
+		}
+		case STATUS::WALK:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_run"), -1, FALSE);
+			break;
+		}
+		case STATUS::JUMP:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_start"), -1, FALSE);
+			break;
+		}
+		case STATUS::FALL:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
+			break;
+		}
+		case STATUS::LANDING:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_land"), -1, FALSE);
+			break;
+		}
+		case STATUS::DASHING:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_step"), -1, FALSE);
+			break;
+		}
+		case STATUS::ATTACK:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_nomal"), -1, FALSE);
+			break;
+		}
+		case STATUS::ROLLING:
+		{
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
+			break;
+		}
 		}
 		// アタッチしたアニメーションの総再生時間を取得する
 		_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
@@ -382,11 +495,11 @@ bool Player::Process()
 		// 再生時間をランダムにずらす
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_play_time += rand() % 30; // 0 ～ 29 の揺らぎ
-				break;
-			}
+		case STATUS::WAIT:
+		{
+			_play_time += rand() % 30; // 0 ～ 29 の揺らぎ
+			break;
+		}
 		}
 	}
 	// 再生時間がアニメーションの総再生時間に達したら再生時間を0に戻す
@@ -407,12 +520,44 @@ bool Player::Process()
 			// アタッチしたアニメーションの総再生時間を取得する
 			_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
 		}
+		else if(_status == STATUS::ATTACK)
+		{
+			// 攻撃アニメーションが終わったら着地状態ならWAIT、空中ならFALLに移行
+			if(_land)
+			{
+				_status = STATUS::WAIT;
+				// アタッチされているアニメーションをデタッチ
+				if(_attach_index != -1)
+				{
+					MV1DetachAnim(_handle, _attach_index);
+					_attach_index = -1;
+				}
+				// WAITアニメーションをアタッチ
+				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
+				// アタッチしたアニメーションの総再生時間を取得する
+				_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+			}
+			else
+			{
+				// 空中なら落下状態に遷移
+				_status = STATUS::FALL;
+				// アタッチされているアニメションをデタッチ
+				if(_attach_index != -1)
+				{
+					MV1DetachAnim(_handle, _attach_index);
+					_attach_index = -1;
+				}
+				// FALLアニメーションをアタッチ
+				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
+				// アタッチしたアニメーションの総再生時間を取得する
+				_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+			}
+		}
 		_play_time = 0.0f;
 	}
 
 	return true;
 }
-
 // 描画処理
 bool Player::Render()
 {

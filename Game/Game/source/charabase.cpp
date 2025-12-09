@@ -32,6 +32,20 @@ bool CharaBase::Process()
 	return true;
 }
 
+bool CharaBase::Damage(float damage)
+{
+	// ダメージ量を減らす
+	_hp -= damage;
+
+	// 0以下になっていないか確認
+	if(_hp < 0.0f)
+	{
+		_hp = 0.0f;
+	}
+
+	return true;
+}
+
 // 描画処理
 bool CharaBase::Render()
 {
@@ -39,3 +53,5 @@ bool CharaBase::Render()
 	
 	return true;
 }
+
+
