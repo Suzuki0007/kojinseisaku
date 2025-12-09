@@ -50,9 +50,13 @@ bool Player::Initialize()
 
 	_jump_count = true;
 	_air_control = 1.0f;
-	
+
 	_air_attack_used = false;	// 空中攻撃フラグ初期化
 
+	_axis_hold_count = 0;		// 十字キー水平入力保持カウント初期化
+	_axis_lock = false;			// 十字キー水平入力ロックフラグ初期化
+	_is_attack = false;			// 攻撃中フラグ初期化
+	_hold_threshold = 15;		// 十字キー水平入力保持閾値設定
 	return true;
 }
 
@@ -83,7 +87,7 @@ bool Player::Attack()
 	return true;
 }
 
-// 攻撃用カプセル当たり判定
+// 攻撃用カプセル当たり判定登録
 bool Player::AttackCapsule(VECTOR underpos, VECTOR overpos, float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir)
 {
 	// 攻撃用カプセル当たり判定情報を追加
@@ -122,6 +126,18 @@ bool Player::Process()
 		_gravity = 0.0f;
 	}
 
+	// ヘルパー：角度を -PI..PI に丸める
+	const float TWO_PI = PI * 2.0f;
+	auto NormalizeAngle = [&](float a)->float {
+		// a を -PI .. PI の範囲にする
+		while(a > PI) a -= TWO_PI;
+		while(a < -PI) a += TWO_PI;
+		return a;
+		};
+
+	// 補間ターン速度（ラジアン／フレーム）: 小さくするとゆっくり回る
+	const float AXIS_TURN_SPEED = 0.12f; // 調整可
+
 	// 処理前のステータスを保存しておく
 	CharaBase::STATUS old_status = _status;
 	VECTOR v = { 0,0,0 };
@@ -159,14 +175,82 @@ bool Player::Process()
 		// 回転前のローカル入力を保存（斜め判定に使う）
 		_input_v = v;
 
+		if(key & PAD_INPUT_5)
+		{
+			_axis_hold_count++;
+			if(_axis_hold_count >= _hold_threshold)
+			{
+				_axis_lock = true;
+			}
+		}
+		else
+		{
+			_axis_hold_count = 0;
+			_axis_lock = false;
+		}
+
 		// vをrad分回転させる
 		if(VSize(v) > 0.0f)
 		{
-			length = _mv_speed;
+			// 軸ロック中は移動速度を遅くする（倍率は調整可）
+			const float AXIS_MOVE_MULT = 0.5f; // 例: 0.5 -> 半分の速さ
+			length = _axis_lock ? _mv_speed * AXIS_MOVE_MULT : _mv_speed;
 		}
 		rad = atan2(v.z, v.x);
-		v.x = cos(rad + camrad) * length;
-		v.z = sin(rad + camrad) * length;
+
+		// 十字キー水平入力ロック処理
+		if(_axis_lock)
+		{
+			// 軸ロック：カメラ回転を無視してワールド軸（X,Z）に沿って移動させる
+			// 十字キー入力から直接軸ベクトルを作成（X:左右, Z:前後）
+			VECTOR axis_v = VGet(0.0f, 0.0f, 0.0f);
+			if(key & PAD_INPUT_LEFT) axis_v.x = -0.1f;
+			if(key & PAD_INPUT_RIGHT) axis_v.x = 0.1f;
+			if(key & PAD_INPUT_UP) axis_v.z = 0.1f;
+			if(key & PAD_INPUT_DOWN) axis_v.z = -0.1f;
+
+			if(VSize(axis_v) > 0.0f)
+			{
+				// 対角移動時に速度が速くなりすぎないよう正規化
+				axis_v = VNorm(axis_v);
+				v.x = axis_v.x * length;
+				v.z = axis_v.z * length;
+			}
+			else
+			{
+				v.x = 0.0f;
+				v.z = 0.0f;
+			}
+
+			// 軸ロック中は向きをゆっくり回転させる（目標方向 = 今の移動方向）
+			if(VSize(v) > 0.0f)
+			{
+				// 目標角度（移動方向）
+				float target_yaw = atan2f(v.z, v.x);
+				// 現在角度（_dir の向き）
+				float current_yaw = atan2f(_dir.z, _dir.x);
+				float delta = NormalizeAngle(target_yaw - current_yaw);
+
+				// 角差に基づいて1フレーム分だけ回転
+				if(fabsf(delta) <= AXIS_TURN_SPEED)
+				{
+					current_yaw = target_yaw;
+				}
+				else
+				{
+					current_yaw += (delta > 0.0f) ? AXIS_TURN_SPEED : -AXIS_TURN_SPEED;
+				}
+				// _dir を更新（高さ y は変えない）
+				_dir.x = cosf(current_yaw);
+				_dir.z = sinf(current_yaw);
+			}
+		}
+		else
+		{
+			// 通常：カメラ方向に合わせて回転して移動
+			v.x = cos(rad + camrad) * length;
+			v.z = sin(rad + camrad) * length;
+		}
 	}
 
 	if(trg & PAD_INPUT_1)
@@ -292,13 +376,13 @@ bool Player::Process()
 			_pos.x += forward_dir.x * attack_move_speed;
 			_pos.z += forward_dir.z * attack_move_speed;
 		}
-		
+
 		// 空中で攻撃している場合は重力を適用
 		if(!_land)
 		{
 			_gravity -= 0.5f; // 重力加速度
 			_pos.y += _gravity;
-			
+
 			// 地面に着いたか確認
 			if(_pos.y <= 0.0f)
 			{
@@ -306,7 +390,7 @@ bool Player::Process()
 				_land = true;
 				_gravity = 0.0f;
 				_jump_count = true;
-				
+
 				// 着地したら空中攻撃フラグをリセット
 				_air_attack_used = false;
 			}
@@ -333,7 +417,7 @@ bool Player::Process()
 
 			_is_dashing = false;
 			_dash_timer = 0.0f;
-			
+
 			// 着地したら空中攻撃フラグをリセット
 			_air_attack_used = false;
 		}
@@ -362,8 +446,29 @@ bool Player::Process()
 			{
 				_pos.x += v.x * _air_control;
 				_pos.z += v.z * _air_control;
-				// 向き微調整（任意）
-				_dir = v;
+				// 向き微調整（軸ロック中はゆっくり回す）
+				if(_axis_lock)
+				{
+					// 軸ロック中は v の向きへ滑らかに回転（同様の処理を使う）
+					float target_yaw = atan2f(v.z, v.x);
+					float current_yaw = atan2f(_dir.z, _dir.x);
+					float delta = NormalizeAngle(target_yaw - current_yaw);
+					if(fabsf(delta) <= AXIS_TURN_SPEED)
+					{
+						current_yaw = target_yaw;
+					}
+					else
+					{
+						current_yaw += (delta > 0.0f) ? AXIS_TURN_SPEED : -AXIS_TURN_SPEED;
+					}
+					_dir.x = cosf(current_yaw);
+					_dir.z = sinf(current_yaw);
+				}
+				else
+				{
+					// 通常は即座に向きを合わせる（既存動作）
+					_dir = v;
+				}
 			}
 		}
 	}
@@ -395,7 +500,28 @@ bool Player::Process()
 			// 移動量をそのままキャラの向きにする
 			if(VSize(v) > 0.0f && _status != STATUS::ATTACK)
 			{
-				_dir = v;
+				// 軸ロック中は向きを一気に変えずに滑らか回転、そうでなければ即時更新
+				if(_axis_lock)
+				{
+					float target_yaw = atan2f(v.z, v.x);
+					float current_yaw = atan2f(_dir.z, _dir.x);
+					float delta = NormalizeAngle(target_yaw - current_yaw);
+					if(fabsf(delta) <= AXIS_TURN_SPEED)
+					{
+						current_yaw = target_yaw;
+					}
+					else
+					{
+						current_yaw += (delta > 0.0f) ? AXIS_TURN_SPEED : -AXIS_TURN_SPEED;
+					}
+					_dir.x = cosf(current_yaw);
+					_dir.z = sinf(current_yaw);
+				}
+				else
+				{
+					_dir = v;
+				}
+
 				_status = STATUS::WALK;
 				PlayerMove(v);
 			}
@@ -417,15 +543,15 @@ bool Player::Process()
 	{
 		//再生時間を進める
 		float anim_speed = 0.5f; // デフォルトの再生速度
-		
+
 		// 攻撃アニメーションは速く再生
 		if(_status == STATUS::ATTACK)
 		{
 			anim_speed = 2.0f; // 攻撃アニメーションを2倍速に（必要に応じて調整）
 		}
-		
+
 		_play_time += anim_speed;
-		
+
 		// 再生時間をランダムに揺らがせる
 		switch(_status)
 		{
