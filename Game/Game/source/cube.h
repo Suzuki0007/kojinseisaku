@@ -20,7 +20,7 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	const AABB& GetAABB() const { return _aabb; }
+	const mymath::AABB& GetAABB() const { return _aabb; }
 
 	bool UpdateAABB();
 
@@ -59,7 +59,7 @@ protected:
 
 	VECTOR _cube_pos;
 
-	AABB _aabb;
+	mymath::AABB _aabb;
 
 };
 

@@ -156,7 +156,7 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	_resolve_on_y = false;
 	_landed_on_up = false;
 
-	AABB box = cube->GetAABB();
+	mymath::AABB box = cube->GetAABB();
 	VECTOR pos = chara->GetPos();
 	float r = (float)chara->GetCollisionR();
 

@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include "playerbase.h"
 #include "camera.h"
 class Player : public PlayerBase
@@ -37,7 +38,7 @@ public:
 
 	bool Attack();
 
-	std::vector<ATTACKCOLLISION>& GetAttackCollisionList() { return _attack_collision; }
+	std::vector<mymath::ATTACKCOLLISION>& GetAttackCollisionList() { return _attack_collision; }
 
 protected:
 	Camera* _cam;
@@ -71,7 +72,9 @@ protected:
 	bool _axis_lock;			// 十字キー水平入力ロックフラグ
 	int _hold_threshold;		// 十字キー水平入力保持閾値
 
-	std::vector<ATTACKCOLLISION> _attack_collision; // 攻撃用カプセル当たり判定リスト
+	VECTOR _axis_lock_dir;
+
+	std::vector<mymath::ATTACKCOLLISION> _attack_collision; // 攻撃用カプセル当たり判定リスト
 
 };
 
