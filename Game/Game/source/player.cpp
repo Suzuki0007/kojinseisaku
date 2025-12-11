@@ -4,8 +4,8 @@
 // プレイヤーの移動
 bool Player::PlayerMove(VECTOR v)
 {
-	_pos.x += v.x;
-	_pos.z += v.z;
+	/*_pos.x += v.x;
+	_pos.z += v.z;*/
 	return true;
 }
 
@@ -169,22 +169,17 @@ bool Player::Process()
 				if(!_axis_lock)
 				{
 					_axis_lock = true;
-					// 押されている十字キーからロック方向（XZ 平面）を決定
-					VECTOR axis_init = VGet(0.0f, 0.0f, 0.0f);
-					if(key & PAD_INPUT_LEFT)  axis_init.x = -1.0f;
-					if(key & PAD_INPUT_RIGHT) axis_init.x = 1.0f;
-					if(key & PAD_INPUT_UP)    axis_init.z = 1.0f;
-					if(key & PAD_INPUT_DOWN)  axis_init.z = -1.0f;
-					if(VSize(axis_init) > 0.0f)
+					// 現在の向きをロック方向として保存
+					_axis_lock_dir = _dir;
+					_axis_lock_dir.y = 0.0f;
+					if(VSize(_axis_lock_dir) > 0.0f)
 					{
-						_axis_lock_dir = VNorm(axis_init);
+						_axis_lock_dir = VNorm(_axis_lock_dir);
 					}
 					else
 					{
-						// 十字キーが押されていない場合は現在の向きを採用
-						_axis_lock_dir = _dir;
-						_axis_lock_dir.y = 0.0f;
-						if(VSize(_axis_lock_dir) > 0.0f) _axis_lock_dir = VNorm(_axis_lock_dir);
+						// 向きが不定の場合はデフォルト方向を採用
+						_axis_lock_dir = VGet(0.0f, 0.0f, -1.0f);
 					}
 				}
 			}
@@ -207,135 +202,38 @@ bool Player::Process()
 		// 十字キー水平入力ロック処理
 		if(_axis_lock)
 		{
-			// 軸ロック：キャプチャした前方を基準に前後・左右入力を処理する
+			// 軸ロック：現在の向きを固定したまま、入力方向に移動する
 			VECTOR forward = _axis_lock_dir;
 			forward.y = 0.0f;
 			if(VSize(forward) > 0.0f) forward = VNorm(forward);
 
 			// 右ベクトル（XZ平面で前方の90度回転）
 			VECTOR right = VGet(forward.z, 0.0f, -forward.x);
-			
-			// ローカル入力 v.x = 前後, v.z = 右左
-			float forwardInput = v.x;  // -1, 0, 1
-			float sideInput = v.z;      // -1, 0, 1
 
-			// LボタンとRボタンの処理（軸ロック中の向き変更）
-			if(key & PAD_INPUT_4)  // Lボタン：右向き
+			// ローカル入力 v.x = 前後(UP/DOWN), v.z = 左右(LEFT/RIGHT)
+			float forwardInput = -v.x; // UP = 前進, DOWN = 後退
+			float sideInput = v.z;     // RIGHT = 右移動, LEFT = 左移動
+
+			// 移動ベクトルを計算（前方向 + 横方向）
+			VECTOR moveDir = VGet(0.0f, 0.0f, 0.0f);
+			moveDir.x = forward.x * forwardInput + right.x * sideInput;
+			moveDir.z = forward.z * forwardInput + right.z * sideInput;
+
+			// 移動ベクトルを正規化してから速度を掛ける
+			if(VSize(moveDir) > 0.0f)
 			{
-				_dir = right;
-				_dir.y = 0.0f;
-				if(VSize(_dir) > 0.0f) _dir = VNorm(_dir);
-			}
-			else if(key & PAD_INPUT_6)  // Rボタン：左向き
-			{
-				_dir.x = -right.x;
-				_dir.z = -right.z;
-				_dir.y = 0.0f;
-				if(VSize(_dir) > 0.0f) _dir = VNorm(_dir);
-			}
-			else if(VSize(v) > 0.0f)
-			{
-				// 通常の入力処理
-				// 前後移動は直線（前後入力がある場合）
-				if(fabs(forwardInput) > 0.001f)
-				{
-					float frameMoveForward = forwardInput * length;
-					_pos.x += forward.x * frameMoveForward;
-					_pos.z += forward.z * frameMoveForward;
-				}
-
-				// 左右移動は円形移動（左右入力がある場合）
-				if(fabs(sideInput) > 0.001f)
-				{
-					// 左右移動のみの場合は円形移動（移動しながら回転）
-					if(fabs(forwardInput) < 0.001f)
-					{
-						// 回転中心（プレイヤーの現在位置からright方向に配置）
-						// X軸の移動を最大化するため、回転中心をプレイヤーより左右に配置
-						VECTOR pivotCenter = _pos;
-						// right方向に大きく移動させる（_arc_pivot_distを2倍にすることでX軸移動量増加）
-						pivotCenter.x += right.x * _arc_pivot_dist * 2.0f;
-						pivotCenter.z += right.z * _arc_pivot_dist * 2.0f;
-
-						// 現在位置から回転中心への相対ベクトル
-						VECTOR relPos = VSub(_pos, pivotCenter);
-						float radius = VSize(relPos);
-
-						if(radius > 0.001f)
-						{
-							// 左右移動量（フレーム当たりの移動距離）
-							float arcLength = sideInput * length;
-
-							// 回転角を計算（弧長 / 半径）
-							float rotationAngle = arcLength / radius;
-
-							// 現在の角度を取得
-							float currentAngle = atan2(relPos.z, relPos.x);
-
-							// 新しい角度
-							float newAngle = currentAngle + rotationAngle;
-
-							// 新しい位置を計算（極座標から直交座標へ）
-							_pos.x = pivotCenter.x + cosf(newAngle) * radius;
-							_pos.z = pivotCenter.z + sinf(newAngle) * radius;
-
-							// 向きを相対位置の角度から計算
-							_dir.x = cosf(newAngle);
-							_dir.z = sinf(newAngle);
-							_dir.y = 0.0f;
-						}
-					}
-					else
-					{
-						// 斜め入力の場合も円形移動
-						VECTOR pivotCenter = _pos;
-						// right方向に大きく移動させる（_arc_pivot_distを2倍にすることでX軸移動量増加）
-						pivotCenter.x += right.x * _arc_pivot_dist * 2.0f;
-						pivotCenter.z += right.z * _arc_pivot_dist * 2.0f;
-
-						// 現在位置から回転中心への相対ベクトル
-						VECTOR relPos = VSub(_pos, pivotCenter);
-						float radius = VSize(relPos);
-
-						if(radius > 0.001f)
-						{
-							// 左右移動量（フレーム当たりの移動距離）
-							float arcLength = sideInput * length;
-
-							// 回転角を計算（弧長 / 半径）
-							float rotationAngle = arcLength / radius;
-
-							// 現在の角度を取得
-							float currentAngle = atan2(relPos.z, relPos.x);
-
-							// 新しい角度
-							float newAngle = currentAngle + rotationAngle;
-
-							// 新しい位置を計算（極座標から直交座標へ）
-							_pos.x = pivotCenter.x + cosf(newAngle) * radius;
-							_pos.z = pivotCenter.z + sinf(newAngle) * radius;
-
-							// 向きを相対位置の角度から計算
-							_dir.x = cosf(newAngle);
-							_dir.z = sinf(newAngle);
-							_dir.y = 0.0f;
-						}
-					}
-				}
-				else if(fabs(forwardInput) > 0.001f)
-				{
-					// 前後移動のみの場合は前方向を向く
-					_dir = forward;
-				}
+				moveDir = VNorm(moveDir);
+				v.x = moveDir.x * length;
+				v.z = moveDir.z * length;
 			}
 			else
 			{
-				// 入力なしの場合は向きを前方向に保つ
-				_dir = forward;
+				v.x = 0.0f;
+				v.z = 0.0f;
 			}
 
-			v.x = 0.0f;
-			v.z = 0.0f;
+			// 向きは固定
+			_dir = forward;
 		}
 		else
 		{
@@ -343,7 +241,6 @@ bool Player::Process()
 			v.x = cos(rad + camrad) * length;
 			v.z = sin(rad + camrad) * length;
 		}
-
 	}
 
 	// 以下は既存のロジック（攻撃、ジャンプ、空中処理等）。v はここからワールド移動量として使われます。
@@ -569,7 +466,7 @@ bool Player::Process()
 				}
 
 				_status = STATUS::WALK;
-				PlayerMove(v);
+				//PlayerMove(v);
 			}
 			else
 			{
