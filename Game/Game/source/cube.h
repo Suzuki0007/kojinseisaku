@@ -26,6 +26,10 @@ public:
 
 	size_t GetVertexCount() const { return _cube_vertex.size(); }
 
+	// 位置操作
+	const VECTOR& GetPosition() const { return _cube_pos; }
+	void SetPosition(const VECTOR& pos) { _cube_pos = pos; }
+
 protected:
 	int _cube_handle;
 	std::vector<VERTEX3D> _cube_vertex;

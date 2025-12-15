@@ -21,6 +21,12 @@ bool ModeGame::EscapeCollision()
 		VECTOR v = _player->GetInputVector();
 		VECTOR oldv = v;
 		float rad = atan2((float)v.z, (float)v.x);
+		float inputLen = sqrt(v.z * v.z + v.x * v.x);
+		if(inputLen < 0.01f)
+		{
+			// 入力がほぼ無いなら処理しない
+			break;
+		}
 		float length = _player->GetMoveSpeed() * sqrt(v.z * v.z + v.x * v.x);
 		float sx = _camera->_v_pos.x - _camera->_v_target.x;
 		float sz = _camera->_v_pos.z - _camera->_v_target.z;

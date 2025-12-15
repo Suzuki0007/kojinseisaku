@@ -4,8 +4,8 @@
 // プレイヤーの移動
 bool Player::PlayerMove(VECTOR v)
 {
-	/*_pos.x += v.x;
-	_pos.z += v.z;*/
+	_pos.x += v.x;
+	_pos.z += v.z;
 	return true;
 }
 
@@ -53,16 +53,6 @@ bool Player::Initialize()
 
 	_air_attack_used = false;	// 空中攻撃フラグ初期化
 
-	_axis_hold_count = 0;		// 十字キー水平入力保持カウント初期化
-	_axis_lock = false;			// 十字キー水平入力ロックフラグ初期化
-	_is_attack = false;			// 攻撃中フラグ初期化
-	_hold_threshold = 15;		// 十字キー水平入力保持閾値設定
-
-	_axis_lock_dir = VGet(0.0f, 0.0f, -1.0f);
-	
-	// 円形移動用パラメータ初期化
-	_arc_pivot_dist = 50.0f;	// 回転中心までの距離（調整可）
-	_arc_turn_speed = 1.0f;		// 円形移動速度係数（調整可）
 	return true;
 }
 
@@ -159,92 +149,21 @@ bool Player::Process()
 		// 回転前のローカル入力を保存（斜め判定に使う）
 		_input_v = v;
 
-		// 十字キー保持での軸ロック開始判定
-		if(key & PAD_INPUT_5)
-		{
-			_axis_hold_count++;
-			if(_axis_hold_count >= _hold_threshold)
-			{
-				// ロックに入る瞬間に一度だけロック方向をキャプチャする
-				if(!_axis_lock)
-				{
-					_axis_lock = true;
-					// 現在の向きをロック方向として保存
-					_axis_lock_dir = _dir;
-					_axis_lock_dir.y = 0.0f;
-					if(VSize(_axis_lock_dir) > 0.0f)
-					{
-						_axis_lock_dir = VNorm(_axis_lock_dir);
-					}
-					else
-					{
-						// 向きが不定の場合はデフォルト方向を採用
-						_axis_lock_dir = VGet(0.0f, 0.0f, -1.0f);
-					}
-				}
-			}
-		}
-		else
-		{
-			_axis_hold_count = 0;
-			_axis_lock = false;
-		}
-
 		// vをrad分回転させる（ローカル入力の角度）
-		if(VSize(v) > 0.0f)
-		{
-			// 軸ロック中は移動速度を遅くする（倍率は調整可）
-			const float AXIS_MOVE_MULT = 0.5f; // 例: 0.5 -> 半分の速さ
-			length = _axis_lock ? _mv_speed * AXIS_MOVE_MULT : _mv_speed;
-		}
+        if(VSize(v) > 0.0f)
+        {
+            length = _mv_speed;
+        }
 		rad = atan2(v.z, v.x);
 
-		// 十字キー水平入力ロック処理
-		if(_axis_lock)
-		{
-			// 軸ロック：現在の向きを固定したまま、入力方向に移動する
-			VECTOR forward = _axis_lock_dir;
-			forward.y = 0.0f;
-			if(VSize(forward) > 0.0f) forward = VNorm(forward);
-
-			// 右ベクトル（XZ平面で前方の90度回転）
-			VECTOR right = VGet(forward.z, 0.0f, -forward.x);
-
-			// ローカル入力 v.x = 前後(UP/DOWN), v.z = 左右(LEFT/RIGHT)
-			float forwardInput = -v.x; // UP = 前進, DOWN = 後退
-			float sideInput = v.z;     // RIGHT = 右移動, LEFT = 左移動
-
-			// 移動ベクトルを計算（前方向 + 横方向）
-			VECTOR moveDir = VGet(0.0f, 0.0f, 0.0f);
-			moveDir.x = forward.x * forwardInput + right.x * sideInput;
-			moveDir.z = forward.z * forwardInput + right.z * sideInput;
-
-			// 移動ベクトルを正規化してから速度を掛ける
-			if(VSize(moveDir) > 0.0f)
-			{
-				moveDir = VNorm(moveDir);
-				v.x = moveDir.x * length;
-				v.z = moveDir.z * length;
-			}
-			else
-			{
-				v.x = 0.0f;
-				v.z = 0.0f;
-			}
-
-			// 向きは固定
-			_dir = forward;
-		}
-		else
-		{
-			// 通常：カメラ方向に合わせて回転して移動（v はローカル入力）
-			v.x = cos(rad + camrad) * length;
-			v.z = sin(rad + camrad) * length;
-		}
+        // 十字キー水平入力ロック時の「軸移動のみ」処理を削除
+        // 常にカメラ方向に合わせてローカル入力をワールド移動量に変換する
+        // （軸ロック時の向き固定は後続の処理で行う）
+        v.x = cos(rad + camrad) * length;
+        v.z = sin(rad + camrad) * length;
 	}
 
-	// 以下は既存のロジック（攻撃、ジャンプ、空中処理等）。v はここからワールド移動量として使われます。
-
+	// 移動処理
 	if(trg & PAD_INPUT_1)
 	{
 		if(_land == true)
@@ -417,15 +336,7 @@ bool Player::Process()
 				_pos.x += v.x * _air_control;
 				_pos.z += v.z * _air_control;
 				// 軸ロック中は向きを固定
-				if(_axis_lock)
-				{
-					_dir.x = _axis_lock_dir.x;
-					_dir.z = _axis_lock_dir.z;
-				}
-				else
-				{
-					_dir = v;
-				}
+                _dir = v;
 			}
 		}
 	}
@@ -454,19 +365,10 @@ bool Player::Process()
 			// 地上移動（v はワールド移動量）
 			if(VSize(v) > 0.0f && _status != STATUS::ATTACK)
 			{
-				if(_axis_lock)
-				{
-					// 向きを固定（移動は v のまま）
-					_dir.x = _axis_lock_dir.x;
-					_dir.z = _axis_lock_dir.z;
-				}
-				else
-				{
-					_dir = v;
-				}
+                _dir = v;
 
 				_status = STATUS::WALK;
-				//PlayerMove(v);
+				PlayerMove(v);
 			}
 			else
 			{
@@ -576,27 +478,6 @@ bool Player::Process()
 		}
 		_play_time = 0.0f;
 	}
-
-	// --- ここから追加 ---
-	// ワールド移動量 v が決まった直後に「目標向き」を計算し、現在向きを補間で近づける
-	{
-		// 軸ロック中は向き補間をスキップ（軸ロック内で向きを計算済み）
-		if(!_axis_lock)
-		{
-			VECTOR desired_dir = _dir; // デフォルトは現在向き
-
-			// 入力があるなら入力方向を目標にする
-			if(VSize(v) > 0.0f)
-			{
-				desired_dir = VNorm(v);
-			}
-
-			// AXIS_TURN_SPEED を使って毎フレームの最大回転角を決めて補間（参照渡し）
-			mymath::RotateDirTowards(_dir, desired_dir, AXIS_TURN_SPEED);
-		}
-	}
-	// --- ここまで追加 ---
-
 	return true;
 }
 

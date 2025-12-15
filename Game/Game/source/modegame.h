@@ -12,7 +12,7 @@
 #include "map.h"
 #include "cube.h"
 
-
+#define CUBE_COUNT 2
 
 class ModeGame : public ModeBase
 {
@@ -68,7 +68,7 @@ protected:
 	// マップ
 	std::shared_ptr<Map> _map;
 	// キューブ
-	std::shared_ptr<Cube> _cube;
+	std::vector<std::shared_ptr<Cube>> _cube;
 	// 敵
 	std::vector<std::shared_ptr<Enemy>> _enemy;
 	// デバッグ用

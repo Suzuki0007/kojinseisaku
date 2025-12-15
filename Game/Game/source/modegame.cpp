@@ -28,6 +28,18 @@ bool ModeGame::Initialize()
 
 	_map->SetCamera(_camera);
 	_player->SetCamera(_camera);
+	
+	std::vector<VECTOR> cube_positions =
+	{
+		VGet(300.0f, 0.0f, 100.0f),
+		VGet(300.0f, 0.0f, 300.0f)
+	};
+
+	for(size_t i = 0; i < _cube.size(); i++)
+	{
+		_cube[i]->SetPosition(cube_positions[i]);
+		_cube[i]->UpdateAABB();
+	}
 
 	DebugInitialize();// デバック初期化
 
@@ -116,13 +128,22 @@ bool ModeGame::Process()
 		if(enemy->IsAlive())
 		{
 			CharaToCharaCollision(_player.get(), enemy.get());
-			CharaToCubeCollision(enemy.get(), _cube.get());
+			// 敵とキューブの当たり判定
+			for(auto& cube : _cube)
+			{
+				CharaToCubeCollision(enemy.get(), cube.get());
+			}
 		}
 	}
 
 	// 当たり判定の処理をここに書く
 	EscapeCollision();
-	CharaToCubeCollision(_player.get(), _cube.get());
+	// プレイヤーとキューブの当たり判定
+	for(auto& _cube : _cube)
+	{
+		CharaToCubeCollision(_player.get(), _cube.get());
+	}
+	
 	LandCheck();
 
 	// 攻撃判定の更新処理

@@ -8,8 +8,12 @@
 bool ModeGame::ObjectInitialize()
 {
 	// キューブ初期化
-	_cube = std::make_shared<Cube>();
-	_object.emplace_back(_cube);
+	for(int i = 0; i < CUBE_COUNT; i++)
+	{
+		auto cube = std::make_shared<Cube>();
+		_object.emplace_back(cube);
+		_cube.emplace_back(cube);
+	}
 
 	// マップ初期化
 	_map = std::make_shared<Map>();

@@ -68,16 +68,6 @@ protected:
 	bool _is_attack;			// 攻撃中かどうか
 	bool _air_attack_used;		// 空中攻撃を使用したかどうか
 
-	int _axis_hold_count;		// 十字キー水平入力保持カウント
-	bool _axis_lock;			// 十字キー水平入力ロックフラグ
-	int _hold_threshold;		// 十字キー水平入力保持閾値
-
-	VECTOR _axis_lock_dir;
-
-	// 円形移動用パラメータ
-	float _arc_pivot_dist;		// 回転中心までの距離
-	float _arc_turn_speed;		// 円形移動時の回転速度係数
-
 	std::vector<mymath::ATTACKCOLLISION> _attack_collision; // 攻撃用カプセル当たり判定リスト
 
 };
