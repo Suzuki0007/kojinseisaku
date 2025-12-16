@@ -5,7 +5,9 @@
 // 初期化
 bool ModeGame::Initialize()
 {
-	if(!base::Initialize()) { return false; }
+	if(!base::Initialize()) {
+		return false;
+	}
 
 	// カメラ初期化
 	_camera = new Camera();
@@ -28,11 +30,11 @@ bool ModeGame::Initialize()
 
 	_map->SetCamera(_camera);
 	_player->SetCamera(_camera);
-	
+
 	std::vector<VECTOR> cube_positions =
 	{
-		VGet(300.0f, 0.0f, 100.0f),
-		VGet(300.0f, 0.0f, 300.0f)
+		VGet(300.0f, 0.0f, 500.0f),
+		VGet(300.0f, 0.0f, 100.0f)
 	};
 
 	for(size_t i = 0; i < _cube.size(); i++)
@@ -104,9 +106,9 @@ bool ModeGame::Process()
 
 	// カメラ操作
 	_camera->Process();
-	
+
 	DebugProcess();// デバック処理
-	
+
 	// キャラ処理（生存しているもののみ）
 	for(auto& chara : _chara)
 	{
@@ -138,12 +140,15 @@ bool ModeGame::Process()
 
 	// 当たり判定の処理をここに書く
 	EscapeCollision();
+
+	_resolve_on_y = false;
+	_landed_on_up = false;
 	// プレイヤーとキューブの当たり判定
-	for(auto& _cube : _cube)
+	for(auto& cube : _cube)
 	{
-		CharaToCubeCollision(_player.get(), _cube.get());
+		CharaToCubeCollision(_player.get(), cube.get());
 	}
-	
+
 	LandCheck();
 
 	// 攻撃判定の更新処理
@@ -161,7 +166,7 @@ bool ModeGame::Render()
 {
 	base::Render();
 
-	
+
 	// カメラ設定更新
 	SetCameraPositionAndTarget_UpVecY(_camera->_v_pos, _camera->_v_target);
 	SetCameraNearFar(_camera->_clip_near, _camera->_clip_far);
@@ -191,17 +196,17 @@ bool ModeGame::Render()
 		auto& enemy = _enemy[i];
 		if(enemy->IsAlive())
 		{
-			DrawFormatString(10, y_offset + (alive_count * 20), GetColor(255, 0, 0), 
-				"Enemy[%d] HP: %.1f / MaxHP: %.1f", 
-				i, 
-				enemy->GetHP(), 
+			DrawFormatString(10, y_offset + (alive_count * 20), GetColor(255, 0, 0),
+				"Enemy[%d] HP: %.1f / MaxHP: %.1f",
+				i,
+				enemy->GetHP(),
 				enemy->GetHP()); // 最大HPが分からないので現在HPを表示
 			alive_count++;
 		}
 	}
 
 	// プレイヤーのHP情報も表示
-	DrawFormatString(10, 50, GetColor(0, 255, 0), 
+	DrawFormatString(10, 50, GetColor(0, 255, 0),
 		"Player HP: %.1f", _player->GetHP());
 
 	return true;
