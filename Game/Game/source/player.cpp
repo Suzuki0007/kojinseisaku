@@ -1,65 +1,120 @@
-#include "player.h"
+ï»¿#include "player.h"
+#include "appframe.h"
 
-// ‰Šú‰»
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•
+bool Player::PlayerMove(VECTOR v)
+{
+	_pos.x += v.x;
+	_pos.z += v.z;
+	return true;
+}
+
+// åˆæœŸåŒ–
 bool Player::Initialize()
 {
 	if(!base::Initialize()) { return false; }
 	_handle = MV1LoadModel("res/Player/Player.mv1");
 	_attach_index = -1;
-	// ƒXƒe[ƒ^ƒX‚ğu–³‚µv‚Éİ’è
+	// ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ã€Œç„¡ã—ã€ã«è¨­å®š
 	_status = STATUS::NONE;
-	// Ä¶ŠÔ‚Ì‰Šú‰»
+	// å†ç”Ÿæ™‚é–“ã®åˆæœŸåŒ–
 	_total_time = 0.0f;
 	_play_time = 0.0f;
-	// ˆÊ’uAŒü‚«‚Ì‰Šú‰»
-	_pos = VGet(0.0f, 0.0f, 0.0f); // ‰ŠúˆÊ’u‚ª“¯‚¶‚¾‚ªA‰Ÿ‚µo‚³‚êˆ—‚Ì‚¨‚©‚°‚ÅˆÊ’u‚ª‚¸‚ê‚é
-	_dir = VGet(0.0f, 0.0f, -1.0f);// ƒLƒƒƒ‰ƒ‚ƒfƒ‹‚ÍƒfƒtƒHƒ‹ƒg‚Å-Z•ûŒü‚ğŒü‚¢‚Ä‚¢‚é
-	// ˜ˆÊ’u‚Ìİ’è
+	// ä½ç½®ã€å‘ãã®åˆæœŸåŒ–
+	_pos = VGet(0.0f, 0.0f, 0.0f); // åˆæœŸä½ç½®ãŒåŒã˜ã ãŒã€æŠ¼ã—å‡ºã•ã‚Œå‡¦ç†ã®ãŠã‹ã’ã§ä½ç½®ãŒãšã‚Œã‚‹
+	_dir = VGet(0.0f, 0.0f, -1.0f);// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ‡ãƒ«ã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§-Zæ–¹å‘ã‚’å‘ã„ã¦ã„ã‚‹
+	// è…°ä½ç½®ã®è¨­å®š
 	_col_sub_y = 40.0f;
-	// ƒRƒŠƒWƒ‡ƒ“”¼Œa‚Ìİ’è
+	// ã‚³ãƒªã‚¸ãƒ§ãƒ³åŠå¾„ã®è¨­å®š
 	_collision_r = 30.0f;
-	_collision_weight = 10.0f;
+	_collision_weight = 20.0f;
 	_cam = nullptr;
 	_mv_speed = 6.0f;
-	// ƒWƒƒƒ“ƒvAd—ÍŠÖ˜A‰Šú‰»
+	// ã‚¸ãƒ£ãƒ³ãƒ—ã€é‡åŠ›é–¢é€£åˆæœŸåŒ–
 	_land = true;
 	_jump_height = 20;
 	_gravity = 0.0f;
-	// ƒ_ƒbƒVƒ…ŠÖ˜A‰Šú‰»
+	// ãƒ€ãƒƒã‚·ãƒ¥é–¢é€£åˆæœŸåŒ–
 	_is_dashing = false;
 	_dash_speed = 30.0f;
 	_dash_time = 12.0f;
 	_dash_timer = 0.0f;
 	_dash_direction = VGet(0.0f, 0.0f, 0.0f);
 
-	// ƒhƒbƒWƒ[ƒ‹ŠÖ˜A‰Šú‰»
-	_is_rolling = false;						// ƒhƒbƒWƒ[ƒ‹’†‚©‚Ç‚¤‚©
-	_roll_speed = 14.0f;						// ƒhƒbƒWƒ[ƒ‹‘¬“x
-	_roll_time = 14.0f;						// ƒhƒbƒWƒ[ƒ‹Œp‘±ŠÔ
-	_roll_timer = 0.0f;						// ƒhƒbƒWƒ[ƒ‹c‚èŠÔ
-	_roll_direction = VGet(0.0f, 0.0f, 0.0f);	// ƒhƒbƒWƒ[ƒ‹•ûŒü
+	// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«é–¢é€£åˆæœŸåŒ–
+	_is_rolling = false;						// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«ä¸­ã‹ã©ã†ã‹
+	_roll_speed = 20.0f;						// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«é€Ÿåº¦
+	_roll_time = 14.0f;						// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«ç¶™ç¶šæ™‚é–“
+	_roll_timer = 0.0f;						// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«æ®‹ã‚Šæ™‚é–“
+	_roll_direction = VGet(0.0f, 0.0f, 0.0f);	// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«æ–¹å‘
 
 	_jump_count = true;
 	_air_control = 1.0f;
 
+	_air_attack_used = false;	// ç©ºä¸­æ”»æ’ƒãƒ•ãƒ©ã‚°åˆæœŸåŒ–
+
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool Player::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// æ”»æ’ƒã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+bool Player::Attack()
+{
+	AttackCapsule
+	(
+		VGet(0.0f, 0.0f, 0.0f),		// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸‹ä½ç½®(å‰£ã®æ ¹å…ƒ)
+		VGet(0.0f, 0.0f, 150.0f),	// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸Šä½ç½®(å‰£ã®å…ˆç«¯)
+		50.0f,						// åŠå¾„
+		15,							// ç™ºç”Ÿã¾ã§ã®æ™‚é–“
+		10,							// æœ‰åŠ¹æ™‚é–“
+		0,							// ã‚«ãƒ—ã‚»ãƒ«ã®ä¼¸ç¸®é€Ÿåº¦
+		true,						// ã‚«ãƒ—ã‚»ãƒ«ãŒã‚­ãƒ£ãƒ©ã«è¿½å¾“ã™ã‚‹ã‹
+		10.0f,						// ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
+		10,							// ãƒãƒƒã‚¯ãƒãƒƒã‚¯ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+		_dir						// æ”»æ’ƒæ–¹å‘
+	);
+
+	return true;
+}
+
+// æ”»æ’ƒç”¨ã‚«ãƒ—ã‚»ãƒ«å½“ãŸã‚Šåˆ¤å®šç™»éŒ²
+bool Player::AttackCapsule(VECTOR underpos, VECTOR overpos, float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir)
+{
+	// æ”»æ’ƒç”¨ã‚«ãƒ—ã‚»ãƒ«å½“ãŸã‚Šåˆ¤å®šæƒ…å ±ã‚’è¿½åŠ 
+	mymath::ATTACKCOLLISION attackcollision;
+	attackcollision.capsule.underpos = underpos;
+	attackcollision.capsule.overpos = overpos;
+	attackcollision.capsule.r = r;
+	if(follow)
+	{
+		attackcollision.capsule.modelhandle = _handle;
+		attackcollision.capsule.framenum = MV1SearchFrame(_handle, "Character1_RightHandMiddle1"); // å³æ‰‹ä¸­æŒ‡å…ˆç«¯ã«è¿½å¾“
+	}
+	attackcollision.waittime = waittime;		// ç™ºç”Ÿã¾ã§ã®æ™‚é–“
+	attackcollision.activetime = activetime;	// æœ‰åŠ¹æ™‚é–“
+	attackcollision.damage = damage;			// ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
+	attackcollision.follow = follow;			// è¿½å¾“ã™ã‚‹ã‹ã©ã†ã‹
+	attackcollision.attackChara = "Player";		// æ”»æ’ƒã‚’ã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®åå‰
+	attackcollision.isHit = false;				// å½“ãŸã£ã¦ã„ãªã„çŠ¶æ…‹ã§è¿½åŠ 
+
+	_attack_collision.push_back(attackcollision);
+	return true;
+}
+
+// è¨ˆç®—å‡¦ç†
 bool Player::Process()
 {
 	base::Process();
 	int key = ApplicationBase::GetInstance()->GetKey();
 	int trg = ApplicationBase::GetInstance()->GetTrg();
 
-	// ˆ—‘O‚ÌˆÊ’u‚ğ•Û‘¶
+	// å‡¦ç†å‰ã®ä½ç½®ã‚’ä¿å­˜
 	_old_pos = _pos;
 
 	if(_land)
@@ -67,12 +122,15 @@ bool Player::Process()
 		_gravity = 0.0f;
 	}
 
-	// ˆ—‘O‚ÌƒXƒe[ƒ^ƒX‚ğ•Û‘¶‚µ‚Ä‚¨‚­
+	// è£œé–“ã‚¿ãƒ¼ãƒ³é€Ÿåº¦ï¼ˆãƒ©ã‚¸ã‚¢ãƒ³ï¼ãƒ•ãƒ¬ãƒ¼ãƒ ï¼‰: å°ã•ãã™ã‚‹ã¨ã‚†ã£ãã‚Šå›ã‚‹
+	const float AXIS_TURN_SPEED = 0.12f; // èª¿æ•´å¯
+
+	// å‡¦ç†å‰ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ä¿å­˜ã—ã¦ãŠã
 	CharaBase::STATUS old_status = _status;
 	VECTOR v = { 0,0,0 };
 	float length = 0.0f;
 
-	// ƒJƒƒ‰‚ÌŒü‚¢‚Ä‚¢‚éŠp“x‚ğæ“¾
+	// ã‚«ãƒ¡ãƒ©ã®å‘ã„ã¦ã„ã‚‹è§’åº¦ã‚’å–å¾—
 	float sx = _cam->_v_pos.x - _cam->_v_target.x;
 	float sz = _cam->_v_pos.z - _cam->_v_target.z;
 	float camrad = atan2(sz, sx);
@@ -80,45 +138,37 @@ bool Player::Process()
 
 	if((key & (PAD_INPUT_7 | PAD_INPUT_8)) == 0)
 	{
-		// ƒLƒƒƒ‰ˆÚ“®(ƒJƒƒ‰İ’è‚É‡‚í‚¹‚Ä)
+		// ã‚­ãƒ£ãƒ©ç§»å‹•(ã‚«ãƒ¡ãƒ©è¨­å®šã«åˆã‚ã›ã¦)
 
-		// ˆÚ“®•ûŒü‚ğŒˆ‚ß‚é
+		// ç§»å‹•æ–¹å‘ã‚’æ±ºã‚ã‚‹ï¼ˆãƒ­ãƒ¼ã‚«ãƒ«å…¥åŠ›ï¼‰
+		if(key & PAD_INPUT_DOWN) { v.x = 1; }
+		if(key & PAD_INPUT_UP) { v.x = -1; }
+		if(key & PAD_INPUT_LEFT) { v.z = -1; }
+		if(key & PAD_INPUT_RIGHT) { v.z = 1; }
 
-		if(key & PAD_INPUT_DOWN)
-		{
-			v.x = 1;
-		}
-		if(key & PAD_INPUT_UP)
-		{
-			v.x = -1;
-		}
-		if(key & PAD_INPUT_LEFT)
-		{
-			v.z = -1;
-		}
-		if(key & PAD_INPUT_RIGHT)
-		{
-			v.z = 1;
-		}
-
-		// ‰ñ“]‘O‚Ìƒ[ƒJƒ‹“ü—Í‚ğ•Û‘¶iÎ‚ß”»’è‚Ég‚¤j
+		// å›è»¢å‰ã®ãƒ­ãƒ¼ã‚«ãƒ«å…¥åŠ›ã‚’ä¿å­˜ï¼ˆæ–œã‚åˆ¤å®šã«ä½¿ã†ï¼‰
 		_input_v = v;
 
-		// v‚ğrad•ª‰ñ“]‚³‚¹‚é
-		if(VSize(v) > 0.0f)
-		{
-			length = _mv_speed;
-		}
+		// vã‚’radåˆ†å›è»¢ã•ã›ã‚‹ï¼ˆãƒ­ãƒ¼ã‚«ãƒ«å…¥åŠ›ã®è§’åº¦ï¼‰
+        if(VSize(v) > 0.0f)
+        {
+            length = _mv_speed;
+        }
 		rad = atan2(v.z, v.x);
-		v.x = cos(rad + camrad) * length;
-		v.z = sin(rad + camrad) * length;
+
+        // åå­—ã‚­ãƒ¼æ°´å¹³å…¥åŠ›ãƒ­ãƒƒã‚¯æ™‚ã®ã€Œè»¸ç§»å‹•ã®ã¿ã€å‡¦ç†ã‚’å‰Šé™¤
+        // å¸¸ã«ã‚«ãƒ¡ãƒ©æ–¹å‘ã«åˆã‚ã›ã¦ãƒ­ãƒ¼ã‚«ãƒ«å…¥åŠ›ã‚’ãƒ¯ãƒ¼ãƒ«ãƒ‰ç§»å‹•é‡ã«å¤‰æ›ã™ã‚‹
+        // ï¼ˆè»¸ãƒ­ãƒƒã‚¯æ™‚ã®å‘ãå›ºå®šã¯å¾Œç¶šã®å‡¦ç†ã§è¡Œã†ï¼‰
+        v.x = cos(rad + camrad) * length;
+        v.z = sin(rad + camrad) * length;
 	}
 
+	// ç§»å‹•å‡¦ç†
 	if(trg & PAD_INPUT_1)
 	{
 		if(_land == true)
 		{
-			// ƒWƒƒƒ“ƒv
+			// ã‚¸ãƒ£ãƒ³ãƒ—
 			_jump_count = false;
 			_gravity = _jump_height;
 			_pos.y += _gravity;
@@ -127,33 +177,31 @@ bool Player::Process()
 		}
 		else
 		{
-			// ‹ó’†‚©‚Âƒ_ƒbƒVƒ…‚µ‚Ä‚¢‚È‚¢ê‡Aƒ_ƒbƒVƒ…ŠJn
+			// ç©ºä¸­ã‹ã¤ãƒ€ãƒƒã‚·ãƒ¥ã—ã¦ã„ãªã„å ´åˆã€ãƒ€ãƒƒã‚·ãƒ¥é–‹å§‹
 			if(!_is_dashing)
 			{
 				_is_dashing = true;
 				_dash_timer = _dash_time;
 				_status = STATUS::DASHING;
-				// ƒ_ƒbƒVƒ…•ûŒü‚ÍŒ»İ‚Ì“ü—Í•ûŒü
+				// ãƒ€ãƒƒã‚·ãƒ¥æ–¹å‘ã¯ç¾åœ¨ã®å…¥åŠ›æ–¹å‘
 				if(VSize(v) > 0.0f)
 				{
 					_dash_direction = v;
 					_dash_direction.y = 0.0f;
-					float dl = VSize(_dash_direction);
-					if(dl > !0.0f)
+
+					if(VSize(_dash_direction) > 0.0f)
 					{
-						_dash_direction.x /= dl;
-						_dash_direction.z /= dl;
+						_dash_direction = VNorm(_dash_direction);
 					}
 				}
 				else
 				{
 					_dash_direction = _dir;
 					_dash_direction.y = 0.0f;
-					float dl = VSize(_dash_direction);
-					if(dl > !0.0f)
+
+					if(VSize(_dash_direction) > 0.0f)
 					{
-						_dash_direction.x /= dl;
-						_dash_direction.z /= dl; 
+						_dash_direction = VNorm(_dash_direction);
 					}
 					else
 					{
@@ -165,13 +213,13 @@ bool Player::Process()
 		}
 	}
 
-	// ƒhƒbƒWƒ[ƒ‹
-	if(_land == true && (trg & PAD_INPUT_2) && !_is_rolling && !_is_dashing)
+	// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«
+	if(_land == true && (trg & PAD_INPUT_3) && !_is_rolling && !_is_dashing)
 	{
 		_is_rolling = true;
 		_roll_timer = _roll_time;
 		_status = STATUS::ROLLING;
-		// ƒhƒbƒWƒ[ƒ‹•ûŒü‚ÍŒ»İ‚Ì“ü—Í•ûŒü
+		// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«æ–¹å‘ã¯ç¾åœ¨ã®å…¥åŠ›æ–¹å‘
 		VECTOR dir = { 0,0,0 };
 		if(VSize(v) > 0.0f)
 		{
@@ -187,66 +235,108 @@ bool Player::Process()
 			}
 		}
 
-		// ³‹K‰»
-		float dl = VSize(dir);
-		if(dl > 0.0f)
+		// æ­£è¦åŒ–
+		if(VSize(dir) > 0.0f)
 		{
-			dir.x / dl;
-			dir.z / dl;
+			dir = VNorm(dir);
 		}
 
 		_roll_direction = dir;
 	}
 
-
-	if(_land == false)
+	// æ”»æ’ƒå…¥åŠ›ï¼ˆPAD_INPUT_2ï¼‰
+	if(trg & PAD_INPUT_2)
 	{
-		// d—Íˆ—
-		_gravity -= 0.98f; // d—Í‰Á‘¬“x
-		_pos.y += _gravity;
-		// —‰º’†‚©H
-		if(_gravity < 0.0f)
+		// åœ°ä¸Šã«ã„ã‚‹å ´åˆã€ã¾ãŸã¯ç©ºä¸­ã§æœªä½¿ç”¨ã®å ´åˆã®ã¿æ”»æ’ƒå¯èƒ½
+		if(_status != STATUS::ATTACK)
 		{
-			_status = STATUS::FALL;
+			// åœ°ä¸Šã«ã„ã‚‹å ´åˆã¯å¸¸ã«æ”»æ’ƒå¯èƒ½
+			if(_land)
+			{
+				_status = STATUS::ATTACK;
+				Attack();
+			}
+			// ç©ºä¸­ã«ã„ã¦ã€ã¾ã ç©ºä¸­æ”»æ’ƒã‚’ä½¿ã£ã¦ã„ãªã„å ´åˆã®ã¿æ”»æ’ƒå¯èƒ½
+			else if(!_air_attack_used)
+			{
+				_status = STATUS::ATTACK;
+				Attack();
+				_air_attack_used = true; // ç©ºä¸­æ”»æ’ƒã‚’ä½¿ç”¨ã—ãŸ
+			}
 		}
+	}
+
+	// æ”»æ’ƒä¸­ã¯ç§»å‹•ãƒ»ã‚¸ãƒ£ãƒ³ãƒ—å‡¦ç†ã‚’ã—ãªã„
+	if(_status == STATUS::ATTACK)
+	{
+		// æ”»æ’ƒæ™‚ã®å‰é€²ï¼ˆçœç•¥ã›ãšæ—¢å­˜å‡¦ç†ï¼‰
+		if(_play_time < _total_time * 0.5f)
+		{
+			float attack_move_speed;
+			if(_land) attack_move_speed = 5.0f;
+			else      attack_move_speed = 8.0f;
+			VECTOR forward_dir = VNorm(_dir);
+			_pos.x += forward_dir.x * attack_move_speed;
+			_pos.z += forward_dir.z * attack_move_speed;
+		}
+
+		// ç©ºä¸­ã§æ”»æ’ƒã—ã¦ã„ã‚‹å ´åˆã¯é‡åŠ›ã‚’é©ç”¨
+		if(!_land)
+		{
+			_gravity -= 0.5f;
+			_pos.y += _gravity;
+
+			if(_pos.y <= 0.0f)
+			{
+				_pos.y = 0.0f;
+				_land = true;
+				_gravity = 0.0f;
+				_jump_count = true;
+				_air_attack_used = false;
+			}
+		}
+	}
+	else if(_land == false)
+	{
+		// é‡åŠ›å‡¦ç†
+		_gravity -= 0.98f;
+		_pos.y += _gravity;
+		if(_gravity < 0.0f) _status = STATUS::FALL;
 		if(_pos.y <= 0.0f)
 		{
-			// ’…’n
 			_pos.y = 0.0f;
 			_land = true;
 			_gravity = 0.0f;
 			_jump_count = true;
-
 			_is_dashing = false;
 			_dash_timer = 0.0f;
+			_air_attack_used = false;
 		}
 
-		// ƒ_ƒbƒVƒ…ˆ—
+		// ãƒ€ãƒƒã‚·ãƒ¥å‡¦ç†
 		if(_is_dashing)
 		{
 			if(_dash_timer > 0.0f)
 			{
-				// ƒ_ƒbƒVƒ…Œp‘±iƒ_ƒbƒVƒ…—Dæ‚ÅˆÚ“®j
 				_pos.x += _dash_direction.x * _dash_speed;
 				_pos.z += _dash_direction.z * _dash_speed;
 				_dash_timer -= 1.0f;
 			}
 			else
 			{
-				// ƒ_ƒbƒVƒ…I—¹
 				_is_dashing = false;
 				_status = STATUS::FALL;
 			}
 		}
 		else
 		{
-			// ‹ó’†’ÊíˆÚ“®i‹ó’†§ŒäŒW”‚ğ“K—pj
+			// ç©ºä¸­é€šå¸¸ç§»å‹•ï¼ˆv ã¯ãƒ¯ãƒ¼ãƒ«ãƒ‰ç§»å‹•é‡ï¼‰
 			if(VSize(v) > 0.0f)
 			{
 				_pos.x += v.x * _air_control;
 				_pos.z += v.z * _air_control;
-				// Œü‚«”÷’²®i”CˆÓj
-				_dir = v;
+				// è»¸ãƒ­ãƒƒã‚¯ä¸­ã¯å‘ãã‚’å›ºå®š
+                _dir = v;
 			}
 		}
 	}
@@ -254,10 +344,8 @@ bool Player::Process()
 	{
 		if(_is_rolling)
 		{
-			// ƒhƒbƒWƒ[ƒ‹ˆ—
 			if(_roll_timer > 0.0f)
 			{
-				// Œ¸‘¬‚µ‚È‚ª‚çˆÚ“®
 				float ratio = _roll_timer / _roll_time;
 				float speed = _roll_speed * (ratio * ratio);
 				_pos.x += _roll_direction.x * speed;
@@ -274,142 +362,142 @@ bool Player::Process()
 		}
 		else
 		{
-			// ˆÚ“®—Ê‚ğ‚»‚Ì‚Ü‚ÜƒLƒƒƒ‰‚ÌŒü‚«‚É‚·‚é
-			if(VSize(v) > 0.0f)
+			// åœ°ä¸Šç§»å‹•ï¼ˆv ã¯ãƒ¯ãƒ¼ãƒ«ãƒ‰ç§»å‹•é‡ï¼‰
+			if(VSize(v) > 0.0f && _status != STATUS::ATTACK)
 			{
-				_dir = v;
+                _dir = v;
+
 				_status = STATUS::WALK;
-				_pos.x += v.x;
-				_pos.z += v.z;
+				PlayerMove(v);
 			}
 			else
 			{
 				_status = STATUS::WAIT;
 				if(old_status == STATUS::FALL || old_status == STATUS::LANDING)
 				{
-					// ’…’n’¼Œã‚ÍWAIT‚É‚µ‚È‚¢
 					_status = STATUS::LANDING;
 				}
 			}
 		}
+
 	}
 
-	// ƒXƒe[ƒ^ƒX‚ª•Ï‚í‚Á‚Ä‚¢‚È‚¢‚©H
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³æ™‚é–“ãƒ»ã‚¢ã‚¿ãƒƒãƒç®¡ç†ï¼ˆæ—¢å­˜å‡¦ç†ãã®ã¾ã¾ï¼‰
 	if(old_status == _status)
 	{
-		//Ä¶ŠÔ‚ği‚ß‚é
-		_play_time += 0.5f;
-		// Ä¶ŠÔ‚ğƒ‰ƒ“ƒ_ƒ€‚É—h‚ç‚ª‚¹‚é
+		float anim_speed = 0.5f;
+		if(_status == STATUS::ATTACK) anim_speed = 2.0f;
+		_play_time += anim_speed;
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_play_time += (float)(rand() % 10) / 100.0f;// 0.00 ` 0.09 ‚Ì—h‚ç‚¬BÏZ‚·‚é‚Æ‚¸‚ê‚ª‹N‚«‚é
-				break;
-			}
+		case STATUS::WAIT:
+			_play_time += (float)(rand() % 10) / 100.0f;
+			break;
 		}
 	}
 	else
 	{
-		// ƒAƒjƒ[ƒVƒ‡ƒ“‚ªƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚½‚çAƒfƒ^ƒbƒ`‚·‚é
 		if(_attach_index != -1)
 		{
 			MV1DetachAnim(_handle, _attach_index);
 			_attach_index = -1;
 		}
-		// ƒXƒe[ƒ^ƒX‚É‡‚í‚¹‚ÄƒAƒjƒ[ƒVƒ‡ƒ“‚ÌƒAƒ^ƒbƒ`
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
-				break;
-			}
-			case STATUS::WALK:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_run"), -1, FALSE);
-				break;
-			}
-			case STATUS::JUMP:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_start"), -1, FALSE);
-				break;
-			}
-			case STATUS::FALL:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
-				break;
-			}
-			case STATUS::LANDING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_land"), -1, FALSE);
-				break;
-			}
-			case STATUS::DASHING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_step"), -1, FALSE);
-				break;
-			}
-			case STATUS::ROLLING:
-			{
-				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
-				break;
-			}
+		case STATUS::WAIT:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
+			break;
+		case STATUS::WALK:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_run"), -1, FALSE);
+			break;
+		case STATUS::JUMP:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_start"), -1, FALSE);
+			break;
+		case STATUS::FALL:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
+			break;
+		case STATUS::LANDING:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_land"), -1, FALSE);
+			break;
+		case STATUS::DASHING:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_step"), -1, FALSE);
+			break;
+		case STATUS::ATTACK:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_nomal"), -1, FALSE);
+			break;
+		case STATUS::ROLLING:
+			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
+			break;
 		}
-		// ƒAƒ^ƒbƒ`‚µ‚½ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘Ä¶ŠÔ‚ğæ“¾‚·‚é
 		_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
-		// Ä¶ŠÔ‚ğ‰Šú‰»
 		_play_time = 0.0f;
-		// Ä¶ŠÔ‚ğƒ‰ƒ“ƒ_ƒ€‚É‚¸‚ç‚·
 		switch(_status)
 		{
-			case STATUS::WAIT:
-			{
-				_play_time += rand() % 30; // 0 ` 29 ‚Ì—h‚ç‚¬
-				break;
-			}
+		case STATUS::WAIT:
+			_play_time += rand() % 30;
+			break;
 		}
 	}
-	// Ä¶ŠÔ‚ªƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘Ä¶ŠÔ‚É’B‚µ‚½‚çÄ¶ŠÔ‚ğ0‚É–ß‚·
 	if(_play_time >= _total_time)
 	{
 		if(_status == STATUS::LANDING)
 		{
-			// ’…’nƒAƒjƒ[ƒVƒ‡ƒ“‚ªI‚í‚Á‚½‚çWAIT‚ÉˆÚs
 			_status = STATUS::WAIT;
-			// ƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚éƒAƒjƒ[ƒVƒ‡ƒ“‚ğƒfƒ^ƒbƒ`
 			if(_attach_index != -1)
 			{
 				MV1DetachAnim(_handle, _attach_index);
 				_attach_index = -1;
 			}
-			// WAITƒAƒjƒ[ƒVƒ‡ƒ“‚ğƒAƒ^ƒbƒ`
 			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
-			// ƒAƒ^ƒbƒ`‚µ‚½ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘Ä¶ŠÔ‚ğæ“¾‚·‚é
 			_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+		}
+		else if(_status == STATUS::ATTACK)
+		{
+			if(_land)
+			{
+				_status = STATUS::WAIT;
+				if(_attach_index != -1)
+				{
+					MV1DetachAnim(_handle, _attach_index);
+					_attach_index = -1;
+				}
+				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_attack_charge_loop"), -1, FALSE);
+				_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+			}
+			else
+			{
+				_status = STATUS::FALL;
+				if(_attach_index != -1)
+				{
+					MV1DetachAnim(_handle, _attach_index);
+					_attach_index = -1;
+				}
+				_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_downloop"), -1, FALSE);
+				_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+			}
 		}
 		_play_time = 0.0f;
 	}
-
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool Player::Render()
 {
 	base::Render();
-	// Ä¶ŠÔ‚ğƒZƒbƒg‚·‚é
+	// å†ç”Ÿæ™‚é–“ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 	MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
 
-	// ˆÊ’u
+	// ä½ç½®
 	MV1SetPosition(_handle, _pos);
-	// Œü‚«‚©‚çY²‰ñ“]‚ğZo
+	// å‘ãã‹ã‚‰Yè»¸å›è»¢ã‚’ç®—å‡º
 	VECTOR vrot = { 0,0,0, };
-	vrot.y = atan2(_dir.x * -1, _dir.z * -1);// ƒ‚ƒfƒ‹‚ª•W€‚Å‚Ç‚¿‚ç‚ğŒü‚¢‚Ä‚¢‚é‚©‚Å®‚ª•Ï‚í‚é(‚±‚ê‚Í-z‚ğŒü‚¢‚Ä‚¢‚éê‡)
+	vrot.y = atan2(_dir.x * -1, _dir.z * -1);// ãƒ¢ãƒ‡ãƒ«ãŒæ¨™æº–ã§ã©ã¡ã‚‰ã‚’å‘ã„ã¦ã„ã‚‹ã‹ã§å¼ãŒå¤‰ã‚ã‚‹(ã“ã‚Œã¯-zã‚’å‘ã„ã¦ã„ã‚‹å ´åˆ)
 	MV1SetRotationXYZ(_handle, vrot);
-	// •`‰æ
+	// æç”»
 	MV1DrawModel(_handle);
 
 	return true;
 
 }
+

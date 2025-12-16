@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "objectbase.h"
 #include "camera.h"
 class CharaBase : public ObjectBase
@@ -12,6 +12,7 @@ public:
 		WALK,
 		JUMP,
 		FALL,
+		ATTACK,
 		LANDING,
 		DASHING,
 		ROLLING,
@@ -32,17 +33,23 @@ public:
 	auto GetCollisionR() const { return _collision_r; }
 	auto GetCollisionWeight() const { return _collision_weight; }
 
-	//virtual void SetCamera(class Camera* cam) { (void)cam; }
+	bool Damage(float damage);
+
+	float GetHP() const { return _hp; }	// HPå–å¾—ç”¨ã‚²ãƒƒã‚¿ãƒ¼
+	bool IsAlive() const { return _is_alive; } // ç”Ÿå­˜ç¢ºèªç”¨ã‚²ãƒƒã‚¿ãƒ¼
 
 protected:
 	int _attach_index;
 	float _total_time;
 	float _play_time;
-	VECTOR _pos; // ƒLƒƒƒ‰‚ÌˆÊ’u
-	VECTOR _old_pos; // 1ƒtƒŒ[ƒ€‘O‚ÌƒLƒƒƒ‰‚ÌˆÊ’u
-	VECTOR _dir; // ƒLƒƒƒ‰‚ÌŒü‚«
-	float _col_sub_y; // ƒRƒŠƒWƒ‡ƒ“”»’è—p‚ÌYƒIƒtƒZƒbƒg
-	float _collision_r; // ‰~‚Ì”¼Œa
-	float _collision_weight; // ƒLƒƒƒ‰‚Ìd‚³
+	VECTOR _pos; // ã‚­ãƒ£ãƒ©ã®ä½ç½®
+	VECTOR _old_pos; // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®ã‚­ãƒ£ãƒ©ã®ä½ç½®
+	VECTOR _dir; // ã‚­ãƒ£ãƒ©ã®å‘ã
+	float _col_sub_y; // ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®šç”¨ã®Yã‚ªãƒ•ã‚»ãƒƒãƒˆ
+	float _collision_r; // å††ã®åŠå¾„
+	float _collision_weight; // ã‚­ãƒ£ãƒ©ã®é‡ã•
+
+	float _hp;// ã‚­ãƒ£ãƒ©ã®ä½“åŠ›
+	bool _is_alive;// ç”Ÿå­˜ãƒ•ãƒ©ã‚°
 };
 

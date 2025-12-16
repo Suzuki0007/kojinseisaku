@@ -1,4 +1,5 @@
-#pragma once
+ï»¿#pragma once
+
 #include "playerbase.h"
 #include "camera.h"
 class Player : public PlayerBase
@@ -18,31 +19,56 @@ public:
 
 	void SetCamera(Camera* cam)  override { _cam = cam; }
 
-	bool AttackCapsule(VECTOR underpos, VECTOR overpos,float r, int waittime, int activetime, int timespeed, bool follow, float damage, int framenum, VECTOR dir);
+	// æ”»æ’ƒç”¨ã‚«ãƒ—ã‚»ãƒ«å½“ãŸã‚Šåˆ¤å®š
+	bool AttackCapsule
+	(
+		VECTOR underpos,	// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸‹ä½ç½®
+		VECTOR overpos,		// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸Šä¸‹ä½ç½®
+		float r,			// åŠå¾„
+		int waittime,		// ç™ºç”Ÿã¾ã§ã®æ™‚é–“
+		int activetime,		// æœ‰åŠ¹æ™‚é–“
+		int timespeed,		// ã‚«ãƒ—ã‚»ãƒ«ã®ä¼¸ç¸®é€Ÿåº¦
+		bool follow,		// ã‚«ãƒ—ã‚»ãƒ«ãŒã‚­ãƒ£ãƒ©ã«è¿½å¾“ã™ã‚‹ã‹		
+		float damage,		// ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
+		int framenum,		// ãƒãƒƒã‚¯ãƒãƒƒã‚¯ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+		VECTOR dir
+	);
+
+	bool PlayerMove(VECTOR v);
+
+	bool Attack();
+
+	std::vector<mymath::ATTACKCOLLISION>& GetAttackCollisionList() { return _attack_collision; }
 
 protected:
 	Camera* _cam;
 	float _mv_speed;
 	VECTOR _input_v;
-	// ƒWƒƒƒ“ƒvAd—ÍŠÖ˜A
-	bool _land; // ’…’n‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	float _jump_height; // ƒWƒƒƒ“ƒv‚Ì‚‚³
-	float _gravity; // d—Í
+	
+	bool _land;// ç€åœ°ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹ 
+	float _jump_height; // ã‚¸ãƒ£ãƒ³ãƒ—ã®é«˜ã•
+	float _gravity; // é‡åŠ›ã®å¼·ã•
 
-	bool _is_dashing;// ƒ_ƒbƒVƒ…’†‚©‚Ç‚¤‚©
-	float _dash_speed;// ƒ_ƒbƒVƒ…‘¬“x
-	float _dash_time;// ƒ_ƒbƒVƒ…Œp‘±ŠÔ
-	float _dash_timer;// ƒ_ƒbƒVƒ…c‚èŠÔ
-	VECTOR _dash_direction;// ƒ_ƒbƒVƒ…•ûŒü
+	bool _is_dashing;// ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã‹ã©ã†ã‹
+	float _dash_speed;
+	float _dash_time;
+	float _dash_timer;
+	VECTOR _dash_direction;
 
-	// ƒhƒbƒWƒ[ƒ‹
-	bool _is_rolling; // ƒhƒbƒWƒ[ƒ‹’†‚©‚Ç‚¤‚©
-	float _roll_speed; // ƒhƒbƒWƒ[ƒ‹‘¬“x
-	float _roll_time; // ƒhƒbƒWƒ[ƒ‹Œp‘±ŠÔ
-	float _roll_timer; // ƒhƒbƒWƒ[ƒ‹c‚èŠÔ
-	VECTOR _roll_direction; // ƒhƒbƒWƒ[ƒ‹•ûŒü
+	
+	bool _is_rolling; 
+	float _roll_speed; 
+	float _roll_time; 
+	float _roll_timer;			// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«æ®‹ã‚Šæ™‚é–“
+	VECTOR _roll_direction;		// ãƒ‰ãƒƒã‚¸ãƒ­ãƒ¼ãƒ«æ–¹å‘
 
-	bool _jump_count; // ƒWƒƒƒ“ƒv‰ñ”
-	float _air_control; // ‹ó’†§Œä—Í
+	bool _jump_count;			// ã‚¸ãƒ£ãƒ³ãƒ—å›æ•°åˆ¶é™ç”¨ãƒ•ãƒ©ã‚°
+	float _air_control;			// ç©ºä¸­åˆ¶å¾¡ä¿‚æ•°
+
+	bool _is_attack;			// æ”»æ’ƒä¸­ã‹ã©ã†ã‹
+	bool _air_attack_used;		// ç©ºä¸­æ”»æ’ƒã‚’ä½¿ç”¨ã—ãŸã‹ã©ã†ã‹
+
+	std::vector<mymath::ATTACKCOLLISION> _attack_collision; // æ”»æ’ƒç”¨ã‚«ãƒ—ã‚»ãƒ«å½“ãŸã‚Šåˆ¤å®šãƒªã‚¹ãƒˆ
+
 };
 

@@ -1,10 +1,10 @@
-#include "modemenu.h"
+ï»¿#include "modemenu.h"
 #include "appframe.h"
 #include "applicationmain.h"
 #include "applicationglobal.h"
 #include "menuitembase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ModeMenu::Initialize()
 {
 	if(!base::Initialize()) { return false; }
@@ -15,7 +15,7 @@ bool ModeMenu::Initialize()
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ModeMenu::Terminate()
 {
 	base::Terminate();
@@ -23,7 +23,7 @@ bool ModeMenu::Terminate()
 	return true;
 }
 
-// ƒNƒŠƒA
+// ã‚¯ãƒªã‚¢
 void ModeMenu::Clear()
 {
 	for(auto* ite : _items)
@@ -33,30 +33,30 @@ void ModeMenu::Clear()
 	_items.clear();
 }
 
-// €–Ú’Ç‰Á
+// é …ç›®è¿½åŠ 
 void ModeMenu::Add(MenuItemBase* itemBase)
 {
 	_items.push_back(itemBase);
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ModeMenu::Process()
 {
 	base::Process();
 	int key = ApplicationMain::GetInstance()->GetKey();
 	int trg = ApplicationMain::GetInstance()->GetTrg();
 
-	// ‚±‚Ìƒ‚[ƒh‚æ‚è‰º‚ÌƒŒƒCƒ„[‚ÍProcess()‚ğŒÄ‚Î‚È‚¢
+	// ã“ã®ãƒ¢ãƒ¼ãƒ‰ã‚ˆã‚Šä¸‹ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯Process()ã‚’å‘¼ã°ãªã„
 	ModeServer::GetInstance()->SkipProcessUnderLayer();
 
-	// ESCƒL[‚Åƒƒjƒ…[‚ğ•Â‚¶‚é
+	// ESCã‚­ãƒ¼ã§ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‰ã˜ã‚‹
 	bool close = false;
 	if(trg & PAD_INPUT_9)
 	{
 		close = true;
 	}
 
-	// ã‰º‚ÅƒJ[ƒ\ƒ‹‚ğˆÚ“®‚·‚é
+	// ä¸Šä¸‹ã§ã‚«ãƒ¼ã‚½ãƒ«ã‚’ç§»å‹•ã™ã‚‹
 	if(trg & PAD_INPUT_UP)
 	{
 		_cur_pos--;
@@ -68,22 +68,22 @@ bool ModeMenu::Process()
 		_cur_anim_cnt = 0;
 	}
 
-	// ƒJ[ƒ\ƒ‹ˆÊ’u‚ğã‰ºƒ‹[ƒv
+	// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã‚’ä¸Šä¸‹ãƒ«ãƒ¼ãƒ—
 	int itemNum = (int)_items.size();
 	_cur_pos = (_cur_pos + itemNum) % itemNum;
 
-	// Œˆ’è‚ÅƒAƒCƒeƒ€‚ÌSelected()‚ğŒÄ‚Ô
+	// æ±ºå®šã§ã‚¢ã‚¤ãƒ†ãƒ ã®Selected()ã‚’å‘¼ã¶
 	if(trg & PAD_INPUT_1)
 	{
 		int ret = _items[_cur_pos]->Selected();
 		if(ret == 1)
 		{
-			// ƒƒjƒ…[‚ğ•Â‚¶‚é
+			// ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‰ã˜ã‚‹
 			close = true;
 		}
 	}
 
-	// ƒƒjƒ…[‚ğ•Â‚¶‚é
+	// ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‰ã˜ã‚‹
 	if(close)
 	{
 		ModeServer::GetInstance()->Del(this);
@@ -94,12 +94,12 @@ bool ModeMenu::Process()
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ModeMenu::Render()
 {
 	base::Render();
 
-	// ƒƒjƒ…[€–Ú‚ÌŠm”F
+	// ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®ã®ç¢ºèª
 	int x = 128;
 	int y = 128;
 	int w = 0;
@@ -109,24 +109,24 @@ bool ModeMenu::Render()
 	SetFontSize(fontSize);
 	for(auto* ite : _items)
 	{
-		int item_w = GetDrawStringWidth((ite)->_text.c_str(), strlen((ite)->_text.c_str()));
+		int item_w = GetDrawStringWidth((ite)->_text.c_str(), static_cast<int>((ite)->_text.length()));
 		if(w < item_w)
 		{
 			w = item_w;
 		}
 		h += fontPitch;
 	}
-	// ƒJ[ƒ\ƒ‹A˜g•ª‚ÌƒTƒCƒYŠg’£
+	// ã‚«ãƒ¼ã‚½ãƒ«ã€æ åˆ†ã®ã‚µã‚¤ã‚ºæ‹¡å¼µ
 	w += 64 + 16;
 	h += 16;
 
-	// ‰º’n‚Ì•`‰æ
+	// ä¸‹åœ°ã®æç”»
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
 	DrawBox(x, y, x + w, y + h, GetColor(0, 0, 255), TRUE);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 	DrawBox(x, y, x + w, y + h, GetColor(0, 0, 255), TRUE);
 
-	// ƒƒjƒ…[€–Ú‚Ì•`‰æ
+	// ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®ã®æç”»
 	int start_y = 16 / 2;
 	h = 0;
 	for(auto* ite : _items)
@@ -134,8 +134,8 @@ bool ModeMenu::Render()
 		DrawString(x + 64, y + start_y + h, (ite)->_text.c_str(), GetColor(255, 0, 0));
 		h += fontPitch;
 	}
-	// ƒJ[ƒ\ƒ‹‚Ì•`‰æ
-	// xÀ•W‚ÍƒAƒjƒ[ƒVƒ‡ƒ“‚·‚é
+	// ã‚«ãƒ¼ã‚½ãƒ«ã®æç”»
+	// xåº§æ¨™ã¯ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹
 	DrawGraph(x + 4 + ((_cur_anim_cnt / 6) % 4) * 4, y + start_y + fontPitch * _cur_pos, gGlobal._cg_cursor, TRUE);
 
 	return true;

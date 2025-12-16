@@ -1,20 +1,20 @@
-#include "menuitembase.h"
+ï»¿#include "menuitembase.h"
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 MenuItemBase::MenuItemBase(void* param, std::string text)
 {
 	_param = param;
 	_text = text;
 }
 
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 MenuItemBase::~MenuItemBase()
 {
-	// “Á‚É‰½‚à‚µ‚È‚¢
+	// ç‰¹ã«ä½•ã‚‚ã—ãªã„
 }
 
-// €–Ú‚ğŒˆ’è‚µ‚½‚ç‚±‚ÌŠÖ”‚ªŒÄ‚Î‚ê‚é
-// return int : 0 = ƒƒjƒ…[Œp‘±, 1 = ƒƒjƒ…[I—¹
+// é …ç›®ã‚’æ±ºå®šã—ãŸã‚‰ã“ã®é–¢æ•°ãŒå‘¼ã°ã‚Œã‚‹
+// return int : 0 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç¶™ç¶š, 1 = ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 int MenuItemBase::Selected()
 {
 	return 0;

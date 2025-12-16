@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "appframe.h"
 #include <string>
 #include <vector>
@@ -8,10 +8,11 @@
 #include "objectbase.h"
 #include "camera.h"
 #include "player.h"
+#include "enemy.h"
 #include "map.h"
 #include "cube.h"
 
-
+#define CUBE_COUNT 2
 
 class ModeGame : public ModeBase
 {
@@ -22,10 +23,10 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	bool GetDebugViewCollision() { return _d_view_collision; }
-	bool GetDebugUseCollision() { return _d_use_collision; }
-	bool GetDebugViewCameraInfo() { return _d_view_camera_info; }
-	bool GetDebugViewShadowMap() { return _d_view_shadow_map; }
+	bool GetDebugViewCollision() const { return _d_view_collision; }
+	bool GetDebugUseCollision() const { return _d_use_collision; }
+	bool GetDebugViewCameraInfo() const { return _d_view_camera_info; }
+	bool GetDebugViewShadowMap() const { return _d_view_shadow_map; }
 	void SetDebugViewCollsion(bool d) { this->_d_view_collision = d; }
 	void SetDebugUseCollision(bool d) { this->_d_use_collision = d; }
 	void SetDebugViewCameraInfo(bool d) { this->_d_view_camera_info = d; }
@@ -39,42 +40,45 @@ public:
 		return IsHitCircle(_player.get(), target);
 	}
 
-	// “–‚½‚è”»’èˆ—
-	bool EscapeCollision();// ƒLƒƒƒ‰‚Ì‰ñ”ğˆ—
-	bool CharaToCharaCollision(CharaBase* c1, CharaBase* c2);// ƒLƒƒƒ‰“¯m‚Ì“–‚½‚è”»’èˆ—
-	bool CharaToCubeCollision(CharaBase* chara, Cube* cube);// ƒLƒƒƒ‰‚ÆƒLƒ…[ƒu‚Ì“–‚½‚è”»’èˆ—
-	bool LandCheck();// ’…’n”»’èˆ—
+	// å½“ãŸã‚Šåˆ¤å®šå‡¦ç†
+	bool EscapeCollision();// ã‚­ãƒ£ãƒ©ã®å›é¿å‡¦ç†
+	bool CharaToCharaCollision(CharaBase* c1, CharaBase* c2);// ã‚­ãƒ£ãƒ©åŒå£«ã®å½“ãŸã‚Šåˆ¤å®šå‡¦ç†
+	bool CharaToCubeCollision(CharaBase* chara, Cube* cube);// ã‚­ãƒ£ãƒ©ã¨ã‚­ãƒ¥ãƒ¼ãƒ–ã®å½“ãŸã‚Šåˆ¤å®šå‡¦ç†
+	bool LandCheck();// ç€åœ°åˆ¤å®šå‡¦ç†
+	bool UpdateCheckAttackCollision();// æ”»æ’ƒç”¨å½“ãŸã‚Šåˆ¤å®šã®æ›´æ–°å‡¦ç†
 
-	// ƒfƒoƒbƒNŠÖ”
+	// ãƒ‡ãƒãƒƒã‚¯é–¢æ•°
 	bool DebugInitialize();
 	bool DebugProcess();
 	bool DebugRender();
 
-	// ƒJƒƒ‰î•ñ
-	bool PlayerCameraInfo();// ƒvƒŒƒCƒ„[‚ÌƒJƒƒ‰î•ñ•\¦
+	// ã‚«ãƒ¡ãƒ©æƒ…å ±
+	bool PlayerCameraInfo();// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¡ãƒ©æƒ…å ±è¡¨ç¤º
 
-	// ƒIƒuƒWƒFƒNƒgŠÖ”
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆé–¢æ•°
 	bool ObjectInitialize();
 
 protected:
 	Camera* _camera;
 
-	// ƒLƒƒƒ‰ƒNƒ^ŠÇ—
+	// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ç®¡ç†
 	std::vector<std::shared_ptr<CharaBase>> _chara;
 	std::vector<std::shared_ptr<ObjectBase>> _object;
 	std::shared_ptr<Player> _player;
-	// ƒ}ƒbƒv
+	// ãƒãƒƒãƒ—
 	std::shared_ptr<Map> _map;
-	// ƒLƒ…[ƒu
-	std::shared_ptr<Cube> _cube;
-	// ƒfƒoƒbƒO—p
+	// ã‚­ãƒ¥ãƒ¼ãƒ–
+	std::vector<std::shared_ptr<Cube>> _cube;
+	// æ•µ
+	std::vector<std::shared_ptr<Enemy>> _enemy;
+	// ãƒ‡ãƒãƒƒã‚°ç”¨
 	bool _d_view_collision;
 	bool _d_use_collision;
 	bool _d_view_camera_info;
 	bool _d_view_shadow_map;
 
-	bool _resolve_on_y;// Y•ûŒü‚ÌƒRƒŠƒWƒ‡ƒ“‰ğŒˆ‚ğs‚¤‚©‚Ç‚¤‚©
-	bool _landed_on_up;// ã•ûŒü‚É’…’n‚µ‚½‚©‚Ç‚¤‚©
+	bool _resolve_on_y;// Yæ–¹å‘ã®ã‚³ãƒªã‚¸ãƒ§ãƒ³è§£æ±ºã‚’è¡Œã†ã‹ã©ã†ã‹
+	bool _landed_on_up;// ä¸Šæ–¹å‘ã«ç€åœ°ã—ãŸã‹ã©ã†ã‹
 
 };
 

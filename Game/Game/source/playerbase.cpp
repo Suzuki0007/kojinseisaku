@@ -1,27 +1,27 @@
-#include "playerbase.h"
+ï»¿#include "playerbase.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool PlayerBase::Initialize()
 {
 	base::Initialize();
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool PlayerBase::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool PlayerBase::Process()
 {
 	base::Process();
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool PlayerBase::Render()
 {
 	base::Render();

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "charabase.h"
 class EnemyBase : public CharaBase
 {
@@ -10,6 +10,8 @@ public:
 	virtual bool Terminate();
 	virtual bool Process();
 	virtual bool Render();
+
+
 
 protected:
 

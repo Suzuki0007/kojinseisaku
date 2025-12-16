@@ -1,10 +1,10 @@
-#include "modegame.h"
+ï»¿#include "modegame.h"
 #include "menuitembase.h"
 
-// ƒfƒoƒbƒN‚Ì‰Šú‰»
+// ãƒ‡ãƒãƒƒã‚¯ã®åˆæœŸåŒ–
 bool ModeGame::DebugInitialize()
 {
-	// ‚»‚Ì‘¼‰Šú‰»
+	// ãã®ä»–åˆæœŸåŒ–
 	_d_view_collision = true;
 	_d_use_collision = true;
 	_d_view_camera_info = true;
@@ -17,13 +17,13 @@ bool ModeGame::DebugProcess()
 {
 	int key = ApplicationMain::GetInstance()->GetKey();
 	int trg = ApplicationMain::GetInstance()->GetTrg();
-	// ESCƒL[‚Åƒƒjƒ…[‚ðŠJ‚­
+	// ESCã‚­ãƒ¼ã§ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‹ã
 	if(trg & PAD_INPUT_9)
 	{
 		ModeMenu* modemenu = new ModeMenu();
-		// ModeGame‚æ‚èã‚ÌƒŒƒCƒ„[‚Éƒƒjƒ…[‚ð“o˜^‚·‚é
+		// ModeGameã‚ˆã‚Šä¸Šã®ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’ç™»éŒ²ã™ã‚‹
 		ModeServer::GetInstance()->Add(modemenu, 99, "menu");
-		// ModeMenu‚Éƒƒjƒ…[€–Ú‚ð’Ç‰Á‚·‚é
+		// ModeMenuã«ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®ã‚’è¿½åŠ ã™ã‚‹
 		modemenu->Add(new MenuItemViewCollision(this, "ViewCollision"));
 		modemenu->Add(new MenuItemUseCollision(this, "UseCollision"));
 		modemenu->Add(new MenuItemViewCameraInfo(this, "ViewCameraInfo"));
@@ -31,34 +31,57 @@ bool ModeGame::DebugProcess()
 		modemenu->Add(new MenuItemViewShadowMap(this, "ShadowMapView"));
 	}
 
-	// ƒfƒoƒbƒO‹@”\
+	// ãƒ‡ãƒãƒƒã‚°æ©Ÿèƒ½
 	if(trg & PAD_INPUT_6)
 	{
 		_d_view_collision = !_d_view_collision;
 	}
 	if(_d_view_collision)
 	{
-		if(_map->GetHandleMap().count("main") > 0)
-		{
-			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), TRUE);
-		}
+			MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), TRUE);
 		
 	}
 	else
 	{
-		if(_map->GetHandleMap().count("main") >= 0)
-		{
-			MV1SetFrameVisible(_map->GetHandleMap().at("main"), _map->GetFrameMapCollision(), FALSE);
-		}
+			MV1SetFrameVisible(_map->GetHandleMap(), _map->GetFrameMapCollision(), FALSE);
 	}
 
 	return true;
 }
 
-// ƒfƒoƒbƒN—p‚Ì•`‰æ
+// ãƒ‡ãƒãƒƒã‚¯ç”¨ã®æç”»
 bool ModeGame::DebugRender()
 {
-	// 0,0,0‚ð’†S‚Éü‚ðˆø‚­
+	// ç”»é¢ã«ãƒ‡ãƒãƒƒã‚°æ–‡å­—åˆ—ã‚’å‡ºåŠ›ï¼ˆDrawFormatString ã‚’ä½¿ç”¨ï¼‰
+	{
+		int sx = 500;
+		int sy = 10;
+		int line = 18;
+		int y = sy;
+		int modelHandle = -1;
+		int frameIndex = -1;
+		if(_map && _map->GetHandleMap() > 0)
+		{
+			modelHandle = _map->GetHandleMap();
+		}
+		if(_map)
+		{
+			frameIndex = _map->GetFrameMapCollision();
+		}
+
+		DrawFormatString(sx, y, GetColor(255, 255, 255), "Map Handle(main) : %d", modelHandle); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 255), "Map Frame(collision) : %d", frameIndex); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 0), "ViewCollision : %d   UseCollision : %d", _d_view_collision ? 1 : 0, _d_use_collision ? 1 : 0); y += line;
+		DrawFormatString(sx, y, GetColor(255, 255, 0), "ViewShadowMap : %d", _d_view_shadow_map ? 1 : 0); y += line;
+
+		if(_camera)
+		{
+			DrawFormatString(sx, y, GetColor(192, 255, 192), "Cam Pos : %0.2f, %0.2f, %0.2f", _camera->_v_pos.x, _camera->_v_pos.y, _camera->_v_pos.z); y += line;
+			DrawFormatString(sx, y, GetColor(192, 255, 192), "Cam Target : %0.2f, %0.2f, %0.2f", _camera->_v_target.x, _camera->_v_target.y, _camera->_v_target.z); y += line;
+		}
+	}
+
+	// 0,0,0ã‚’ä¸­å¿ƒã«ç·šã‚’å¼•ã
 	{
 		float linelenght = 1000.f;
 		VECTOR v = { 0, 0, 0 };
@@ -67,15 +90,18 @@ bool ModeGame::DebugRender()
 		DrawLine3D(VAdd(v, VGet(0, 0, -linelenght)), VAdd(v, VGet(0, 0, linelenght)), GetColor(0, 0, 255));
 	}
 
-	// ƒJƒƒ‰ƒ^[ƒQƒbƒg‚ð’†S‚É’Z‚¢ü‚ðˆø‚­
+	// ã‚«ãƒ¡ãƒ©ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ä¸­å¿ƒã«çŸ­ã„ç·šã‚’å¼•ã
 	{
 		float linelength = 10.f;
-		DrawLine3D(VAdd(_camera->_v_target, VGet(-linelength, 0, 0)), VAdd(_camera->_v_target, VGet(linelength, 0, 0)), GetColor(255, 255, 0));
-		DrawLine3D(VAdd(_camera->_v_target, VGet(0, -linelength, 0)), VAdd(_camera->_v_target, VGet(0, linelength, 0)), GetColor(255, 255, 0));
-		DrawLine3D(VAdd(_camera->_v_target, VGet(0, 0, -linelength)), VAdd(_camera->_v_target, VGet(0, 0, linelength)), GetColor(255, 255, 0));
+		if(_camera)
+		{
+			DrawLine3D(VAdd(_camera->_v_target, VGet(-linelength, 0, 0)), VAdd(_camera->_v_target, VGet(linelength, 0, 0)), GetColor(255, 255, 0));
+			DrawLine3D(VAdd(_camera->_v_target, VGet(0, -linelength, 0)), VAdd(_camera->_v_target, VGet(0, linelength, 0)), GetColor(255, 255, 0));
+			DrawLine3D(VAdd(_camera->_v_target, VGet(0, 0, -linelength)), VAdd(_camera->_v_target, VGet(0, 0, linelength)), GetColor(255, 255, 0));
+		}
 	}
 
-	// ƒVƒƒƒhƒEƒ}ƒbƒv‚Ì•\Ž¦
+	// ã‚·ãƒ£ãƒ‰ã‚¦ãƒžãƒƒãƒ—ã®è¡¨ç¤º
 	if(_d_view_shadow_map)
 	{
 		TestDrawShadowMap(_map->GetHandleShadowMap(), 0, 0, 512, 512);

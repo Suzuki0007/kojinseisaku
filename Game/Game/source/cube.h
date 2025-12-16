@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "objectbase.h"
 
 class Cube : public ObjectBase
@@ -20,18 +20,22 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	const AABB& GetAABB() const { return _aabb; }
+	const mymath::AABB& GetAABB() const { return _aabb; }
 
 	bool UpdateAABB();
 
 	size_t GetVertexCount() const { return _cube_vertex.size(); }
+
+	// ä½ç½®æ“ä½œ
+	const VECTOR& GetPosition() const { return _cube_pos; }
+	void SetPosition(const VECTOR& pos) { _cube_pos = pos; }
 
 protected:
 	int _cube_handle;
 	std::vector<VERTEX3D> _cube_vertex;
 	std::vector<unsigned short> _cube_index;
 
-	// ’¸“_—p‚ÌŒÅ’èî•ñ
+	// é ‚ç‚¹ç”¨ã®å›ºå®šæƒ…å ±
 	VECTOR _cube_normal_front;
 	VECTOR _cube_normal_right;
 	VECTOR _cube_normal_back;
@@ -39,7 +43,7 @@ protected:
 	VECTOR _cube_normal_top;
 	VECTOR _cube_normal_bottom;
 	std::array<VECTOR, 6> _cube_normal_list;
-	// Šî–{‚Ì8’¸“_‚ÌÀ•W
+	// åŸºæœ¬ã®8é ‚ç‚¹ã®åº§æ¨™
 	VECTOR _cube_pos_0;
 	VECTOR _cube_pos_1;
 	VECTOR _cube_pos_2;
@@ -59,7 +63,7 @@ protected:
 
 	VECTOR _cube_pos;
 
-	AABB _aabb;
+	mymath::AABB _aabb;
 
 };
 

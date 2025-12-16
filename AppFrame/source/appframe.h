@@ -1,8 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #pragma comment(lib,"AppFrame.lib")
 
-#include "dxLib.h"
-#include "Application/ApplicationBase.h"
-#include "CFile/CFile.h"
+#include "Application/applicationbase.h"
+#include "CFile/cfile.h"
 #include "mymath.h"

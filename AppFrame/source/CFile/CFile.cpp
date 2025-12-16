@@ -1,67 +1,67 @@
-#include <fstream>
+ï»¿#include <fstream>
 #include <iostream>
 #include "CFile.h"
 #include "../Application/UtilMacro.h"
 
-// “Ç‚İ‚İ
+// èª­ã¿è¾¼ã¿
 CFile::CFile(const std::string filename) {
-	// ƒƒ“ƒo‚Ì‰Šú‰»
+	// ãƒ¡ãƒ³ãƒã®åˆæœŸåŒ–
 	Init();
 	_filename = filename;
 
-	// ƒtƒ@ƒCƒ‹‚ğŠJ‚­
-	std::ifstream ifs(filename, std::ios::in | std::ios::binary);	// “ü—Í‚ğƒoƒCƒiƒŠŒ`®‚Å
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
+	std::ifstream ifs(filename, std::ios::in | std::ios::binary);	// å…¥åŠ›ã‚’ãƒã‚¤ãƒŠãƒªå½¢å¼ã§
 	if (!ifs) {
-		// ŠJ‚­‚Ì¸”s
+		// é–‹ãã®å¤±æ•—
 		return;
 	}
 
-	// ƒtƒ@ƒCƒ‹ƒTƒCƒY‚Ìæ“¾
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºã®å–å¾—
 	ifs.seekg(0, std::ios_base::end);
 	_size = (int)ifs.tellg();
 	ifs.seekg(0, std::ios_base::beg);
 
-	// ƒƒ‚ƒŠ‚ğŠm•Û
-	// •¶š—ñ‚Æ‚µ‚Ä—˜—p‚Å‚«‚é‚æ‚¤‚ÉA+1byte—]Œv‚ÉŠm•Û
+	// ãƒ¡ãƒ¢ãƒªã‚’ç¢ºä¿
+	// æ–‡å­—åˆ—ã¨ã—ã¦åˆ©ç”¨ã§ãã‚‹ã‚ˆã†ã«ã€+1byteä½™è¨ˆã«ç¢ºä¿
 	_data = new char[_size + 1];
 
-	// ƒtƒ@ƒCƒ‹‚ğƒ[ƒh
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ãƒ­ãƒ¼ãƒ‰
 	ifs.read(_data, _size);
 
-	// ƒtƒ@ƒCƒ‹‚ğ•Â‚¶‚é
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‰ã˜ã‚‹
 	ifs.close();
 
-	// •¶š—ñ‚Æ‚µ‚Ä—˜—p‚Å‚«‚é‚æ‚¤‚ÉAƒf[ƒ^‚Ì––’[‚É\0‚ğ•t‚¯‚é
+	// æ–‡å­—åˆ—ã¨ã—ã¦åˆ©ç”¨ã§ãã‚‹ã‚ˆã†ã«ã€ãƒ‡ãƒ¼ã‚¿ã®æœ«ç«¯ã«\0ã‚’ä»˜ã‘ã‚‹
 	_data[_size] = '\0';
 
-	// ˆ—¬Œ÷
+	// å‡¦ç†æˆåŠŸ
 	_success = true;
 }
 
-// ‘‚«‚İ
+// æ›¸ãè¾¼ã¿
 CFile::CFile(const std::string filename, void* data, int size) {
-	// ƒƒ“ƒo‚Ì‰Šú‰»
+	// ãƒ¡ãƒ³ãƒã®åˆæœŸåŒ–
 	Init();
 	_filename = filename;
 
-	// ƒtƒ@ƒCƒ‹‚ğŠJ‚­
-	std::ofstream ofs(filename, std::ios::out | std::ios::binary);	// o—Í‚ğƒoƒCƒiƒŠŒ`®‚Å
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
+	std::ofstream ofs(filename, std::ios::out | std::ios::binary);	// å‡ºåŠ›ã‚’ãƒã‚¤ãƒŠãƒªå½¢å¼ã§
 	if (!ofs) {
-		// ŠJ‚­‚Ì¸”s
+		// é–‹ãã®å¤±æ•—
 		return;
 	}
 
-	// ƒf[ƒ^‚Ì‘‚«‚İ
+	// ãƒ‡ãƒ¼ã‚¿ã®æ›¸ãè¾¼ã¿
 	ofs.write((char*)data, size);
 
-	// ƒtƒ@ƒCƒ‹‚ğ•Â‚¶‚é
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‰ã˜ã‚‹
 	ofs.close();
 
-	// ˆ—¬Œ÷
+	// å‡¦ç†æˆåŠŸ
 	_success = true;
 }
 
-// ‘‚«‚İ
+// æ›¸ãè¾¼ã¿
 
 
 CFile::~CFile() {
