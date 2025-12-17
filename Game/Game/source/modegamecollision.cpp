@@ -256,7 +256,6 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 		pos.y += resolvery;
 		_resolve_on_y = true;
 		float land_y = (resolvery - dymax) * (resolvery - dymax);
-		// ƒoƒOC³: ˜_—”Û’è‚Å‚Í‚È‚­ 0.0f ‚Æ”äŠr
 		if(land_y == 0.0f)
 		{
 			_landed_on_up = true;
