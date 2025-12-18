@@ -36,14 +36,14 @@ bool Player::Initialize()
 	_gravity = 0.0f;
 	// ダッシュ関連初期化
 	_is_dashing = false;
-	_dash_speed = 30.0f;
+	_dash_speed = 20.0f;
 	_dash_time = 12.0f;
 	_dash_timer = 0.0f;
 	_dash_direction = VGet(0.0f, 0.0f, 0.0f);
 
 	// ドッジロール関連初期化
 	_is_rolling = false;						// ドッジロール中かどうか
-	_roll_speed = 20.0f;						// ドッジロール速度
+	_roll_speed = 50.0f;						// ドッジロール速度
 	_roll_time = 14.0f;						// ドッジロール継続時間
 	_roll_timer = 0.0f;						// ドッジロール残り時間
 	_roll_direction = VGet(0.0f, 0.0f, 0.0f);	// ドッジロール方向

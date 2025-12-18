@@ -21,7 +21,7 @@ bool Enemy::Initialize()
 	_collision_r = 30.0f;
 	_collision_weight = 10.0f;
 
-	_hp = 30.0f;
+	_hp = 20;
 
     // 初期アタッチは行わない。Process()でステータスに応じてアタッチする
 

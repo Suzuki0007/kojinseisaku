@@ -34,12 +34,12 @@ bool ModeGame::Initialize()
 
 	std::vector<VECTOR> cube_positions =
 	{
-		VGet(300.0f, 0.0f, 500.0f),
-		VGet(300.0f, 0.0f, 100.0f),
-		VGet(0.0f, 0.0f, 300.0f),
-		VGet(-300.0f, 0.0f, -200.0f),
-		VGet(-200.0f, 0.0f, -500.0f),
-		VGet(6934.0f, 0.0f, 2070.0f)
+		VGet(-1204.0f, 0.0f, 1700.0f),
+		VGet(-1500.0f, 250.0f, -1600.0f),
+		VGet(-950.0f, 0.0f, -1600.0f),
+		VGet(-1200.0f, 0.0f, 1700.0f),
+		VGet(1070.0f, 0.0f, -35.0f),
+		VGet(6000.0f, 0.0f, 1500.0f)
 	};
 
 	for(size_t i = 0; i < _cube.size(); i++)
@@ -50,12 +50,12 @@ bool ModeGame::Initialize()
 
 	std::vector<VECTOR> enemy_positions =
 	{
-		VGet(300.0f,100.0f, 500.0f),
-		VGet(-200.0f,0.0f, 200.0f),
-		VGet(200.0f, 0.0f, 200.0f),
-		VGet(-300.0f,0.0f, -200.0f),
-		VGet(0.0f, 0.0f, -300.0f),
-		VGet(100.0f, 0.0f, -500.0f)
+		VGet(-1350.0f, 400.0f, -1600.0f),
+		VGet(650.0f,0.0f, 1500.0f),
+		VGet(1100.0f, 0.0f, 150.0f),
+		VGet(-1200.0f,100.0f, 1700.0f),
+		VGet(150.0f, 0.0f, -3700.0f),
+		VGet(6000.0f, 100.0f, 1500.0f)
 	};
 
 	for(size_t i = 0; i < _enemy.size() && i < enemy_positions.size(); ++i)
@@ -150,13 +150,13 @@ bool ModeGame::Process()
 	if(_is_gameover)
 	{
 		// ゲームオーバー中は下のレイヤー処理を止める
-		ModeServer::GetInstance()->SkipProcessUnderLayer();
+		ModeServer::GetInstance()->SkipRenderUnderLayer();
 
 		// 決定ボタンでタイトルを呼び出す
 		if(trg & PAD_INPUT_1)
 		{
 			// タイトルモードを追加して、このモードを削除
-			ModeServer::GetInstance()->Add(new ModeTitle(), 1, "title");
+			ModeServer::GetInstance()->Add(new ModeTitle(), 0, "title");
 			ModeServer::GetInstance()->Del(this);
 		}
 
@@ -307,26 +307,26 @@ bool ModeGame::Render()
         if(enemy->IsAlive())
         {
             DrawFormatString(10, y_offset + (alive_count * 20), GetColor(255, 0, 0),
-                "Enemy[%d] HP: %.1f / MaxHP: %.1f",
+                "Enemy[%d] HP: %1f",
                 i,
-                enemy->GetHP(),
-                enemy->GetHP()); // 最大HPが分からないので現在HPを表示
+                enemy->GetHP()
+                ); // 最大HPが分からないので現在HPを表示
             alive_count++;
         }
     }
 
-	int cube_start_y = y_offset + (alive_count * 20) + 20;
-	for(int i = 0; i < static_cast<int>(_cube.size()); ++i)
-	{
-		auto& cube = _cube[i];
-		VECTOR pos = cube->GetPosition();
-		DrawFormatString(10, cube_start_y + (i * 18), GetColor(0, 0, 255),
-			"Cube[%d] Pos: %.1f, %.1f, %.1f",
-			i,
-			pos.x, pos.y, pos.z);
-	}
-    // フォントサイズを戻す
-    SetFontSize(64);
+	//int cube_start_y = y_offset + (alive_count * 20) + 20;
+	//for(int i = 0; i < static_cast<int>(_cube.size()); ++i)
+	//{
+	//	auto& cube = _cube[i];
+	//	VECTOR pos = cube->GetPosition();
+	//	DrawFormatString(10, cube_start_y + (i * 18), GetColor(0, 0, 255),
+	//		"Cube[%d] Pos: %.1f, %.1f, %.1f",
+	//		i,
+	//		pos.x, pos.y, pos.z);
+	//}
+ //   // フォントサイズを戻す
+ //   SetFontSize(64);
 
     // 残り時間表示
     unsigned long elapsed_ms = GetModeTm();

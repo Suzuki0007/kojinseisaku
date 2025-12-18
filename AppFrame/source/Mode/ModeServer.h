@@ -16,12 +16,12 @@ public:
 
 	int Add(ModeBase *mode, int layer, const char *name);		// 登録はするが、一度メインを回さないといけない
 	int Del(ModeBase *mode);		// 削除予約
-	ModeBase *Get(int uid);
-	ModeBase *Get(const char *name);
-	int GetId(ModeBase* mode);
-	int GetId(const char *name);
-	const char *GetName(ModeBase* mode);
-	const char *GetName(int uid);
+	ModeBase* Get(int uid);// uidで取得
+	ModeBase* Get(const char* name);// 名前で取得
+	int GetId(ModeBase* mode);// モードからuidを取得
+	int GetId(const char* name);// 名前からuidを取得
+	const char* GetName(ModeBase* mode);// モードから名前を取得
+	const char* GetName(int uid);// uidから名前を取得
 	void Clear();
 	int	LayerTop() { return INT32_MAX; }
 

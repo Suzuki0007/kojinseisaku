@@ -24,6 +24,9 @@ bool ModeTitle::Process()
 	base::Process();
 	int trg = ApplicationBase::GetInstance()->GetTrg();
 
+	ModeServer::GetInstance()->SkipProcessUnderLayer();
+	ModeServer::GetInstance()->SkipRenderUnderLayer();
+
 	// スタート（PAD_INPUT_1）でゲームモードへ遷移
 	if(trg & PAD_INPUT_1)
 	{
@@ -31,7 +34,11 @@ bool ModeTitle::Process()
 		if(ModeServer::GetInstance()->Get("game") == nullptr)
 		{
 			// レイヤーは game と重ならない適切な値を指定（例: 1）
-			ModeServer::GetInstance()->Add(new ModeGame(), 1, "game");
+			ModeServer::GetInstance()->Get("game");
+			if(ModeServer::GetInstance()->Get("game") == nullptr)
+			{
+				ModeServer::GetInstance()->Add(new ModeGame(), 1, "game");
+			}
 		}
 
 		// 自分を削除予約（安全に次フレームで削除される）

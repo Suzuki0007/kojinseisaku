@@ -232,13 +232,28 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 
 	if(_d_use_collision && _resolve_on_y && _landed_on_up)
 	{
-		_player->SetLand(true);
-		// キューブの上面に着地した場合、Y座標をキューブの上面に合わせる
-		// 必要に応じてオフセット値を調整可能
+		// プレイヤーが「空中攻撃中」であれば即時に着地フラグを立てない（アニメーションが上書きされるのを防ぐ）
+		bool suppressLand = false;
+		Player* p = dynamic_cast<Player*>(chara);
+		if(p != nullptr)
+		{
+			// プレイヤーが攻撃ステータスかつ現在は空中扱い（GetLand() == false）なら抑止
+			if(p->_status == CharaBase::STATUS::ATTACK && !p->GetLand())
+			{
+				suppressLand = true;
+			}
+		}
+
+		// 位置はキューブ上に合わせるが、攻撃中なら着地フラグは次フレーム以降に任せる
 		VECTOR tmpPos = chara->GetPos();
-		float y_offset = 0.0f;  // キューブの上からさらに下にずらしたい場合は負の値を設定
+		float y_offset = 0.0f;  // 必要なら調整
 		tmpPos.y = box.max.y + y_offset;
 		chara->SetPos(tmpPos);
+
+		if(!suppressLand)
+		{
+			_player->SetLand(true);
+		}
 		return true;
 	}
 

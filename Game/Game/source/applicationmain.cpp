@@ -17,7 +17,7 @@ bool ApplicationMain::Initialize(HINSTANCE hInstance)
 
 	// モードの登録
 	ModeServer::GetInstance()->Add(new ModeTitle(), 1, "title");
-	//ModeServer::GetInstance()->Add(new ModeGame(), 2, "game");
+	ModeServer::GetInstance()->Add(new ModeGame(), 0, "game");
 
 	return true;
 }
