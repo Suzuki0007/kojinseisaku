@@ -24,8 +24,12 @@ bool ModeGame::ObjectInitialize()
 	_chara.emplace_back(_player);
 
 	// 敵初期化
-	_enemy.emplace_back(std::make_shared<Enemy>());
-	_chara.emplace_back(_enemy.back());
+	for(int i = 0; i < ENEMY_COUNT; ++i)
+	{
+		auto enemy = std::make_shared<Enemy>();
+		_enemy.emplace_back(enemy);
+		_chara.emplace_back(enemy);
+	}
 
 	return true;
 }

@@ -2,6 +2,7 @@
 #include "appframe.h"
 #include "applicationglobal.h"
 #include "modegame.h"
+#include "modetitle.h"
 
 // 実体
 ApplicationMain g_application_main;
@@ -15,7 +16,8 @@ bool ApplicationMain::Initialize(HINSTANCE hInstance)
 	gGlobal.Init();
 
 	// モードの登録
-	ModeServer::GetInstance()->Add(new ModeGame(), 1, "game");
+	ModeServer::GetInstance()->Add(new ModeTitle(), 1, "title");
+	//ModeServer::GetInstance()->Add(new ModeGame(), 2, "game");
 
 	return true;
 }

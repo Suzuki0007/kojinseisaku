@@ -12,7 +12,8 @@
 #include "map.h"
 #include "cube.h"
 
-#define CUBE_COUNT 2
+#define CUBE_COUNT 6
+#define ENEMY_COUNT 6
 
 class ModeGame : public ModeBase
 {
@@ -80,5 +81,11 @@ protected:
 	bool _resolve_on_y;// Y方向のコリジョン解決を行うかどうか
 	bool _landed_on_up;// 上方向に着地したかどうか
 
+	int _time_limit;// 制限時間
+	bool _is_gameover;// ゲームオーバーフラグ
+	int _enemy_count;// 敵の総数
+	std::vector<bool> _enemy_alive_list;// 敵の生存フラグリスト
+	// 全滅または時間切れになったときの残り時間を保持。未設定は -1
+	int _final_remaining_time;
 };
 

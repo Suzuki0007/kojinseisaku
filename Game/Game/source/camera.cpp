@@ -29,13 +29,25 @@ bool Camera::Process()
     float ry = (float)di.Ry / 1000.f; // 高さ変更
 	float analogMin = 0.3f;
 
+	// ズーム設定
+	const float zoomSpeed = 8.0f; // 1フレームあたりの距離変化量
+	const float distMin = 50.0f;  // 最小距離（プレイヤーに近づきすぎないようにする）
+	const float distMax = 2000.0f; // 最大距離
+
 	// 1. 右スティックによるカメラ角度の変更（カメラクラスの責務）
 	if(rx < -analogMin) { _angle -= 0.05f; } // 左回転
 	if(rx > analogMin) { _angle += 0.05f; } // 右回転
 
-	// 2. 右スティックによる注視点高さの変更
-	if(ry > analogMin) { _height_y -= 1.0f; }
-	if(ry < -analogMin) { _height_y += 1.0f; }
+    // 2a. 右スティック縦でズーム（プレイヤーに近づいたり遠ざかったり）
+    if(ry > analogMin) { // スティックを下に入れるとカメラが遠ざかる
+        _dist += zoomSpeed;
+    }
+    if(ry < -analogMin) { // スティックを上に入れるとカメラが近づく
+        _dist -= zoomSpeed;
+    }
+    // 距離をクランプ
+    if(_dist < distMin) _dist = distMin;
+    if(_dist > distMax) _dist = distMax;
 
 	// 座標の反映（注視点を基準に角度と距離から位置を算出）
 	_v_target.y = _height_y;

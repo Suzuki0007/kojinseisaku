@@ -2,7 +2,8 @@
 #include "ModeBase.h"
 
 
-ModeBase::ModeBase() {
+ModeBase::ModeBase()
+{
 	_szName = "";
 	_uid = 1;
 	_layer = 0;

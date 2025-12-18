@@ -128,19 +128,6 @@ bool ModeGame::CharaToCharaCollision(CharaBase* c1, CharaBase* c2)
 		PushChara(move, stop);
 	}
 
-	// デバック描画
-	if(_d_view_collision)
-	{
-		VECTOR mid = VGet(
-			(stop->GetPos().x + move->GetPos().x) / 2,
-			(stop->GetPos().y + move->GetPos().y) / 2,
-			(stop->GetPos().z + move->GetPos().z) / 2);
-		float halfSize = 8.0f;
-		VECTOR aBox = VAdd(mid, VGet(-halfSize, -halfSize, -halfSize));
-		VECTOR bBox = VAdd(mid, VGet(halfSize, halfSize, halfSize));
-		DrawCube3D(aBox, bBox, GetColor(255, 0, 255), TRUE, FALSE);
-	}
-
 	return true;
 }
 
@@ -172,31 +159,6 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 	if(!IsHitSphereAABB(pos, r, box))
 	{
 		return false;
-	}
-
-	// デバッグ表示：プレイヤー位置と AABB の最短点を線で描画し、AABB を可視化する
-	if(_d_view_collision)
-	{
-		// AABB の最短点 (clamp)
-		VECTOR closest = pos;
-		if(closest.x < box.min.x) closest.x = box.min.x;
-		else if(closest.x > box.max.x) closest.x = box.max.x;
-		if(closest.y < box.min.y) closest.y = box.min.y;
-		else if(closest.y > box.max.y) closest.y = box.max.y;
-		if(closest.z < box.min.z) closest.z = box.min.z;
-		else if(closest.z > box.max.z) closest.z = box.max.z;
-
-		// AABB をワイヤー/薄緑で描画（デバッグ）
-		DrawCube3D(box.min, box.max, GetColor(0, 200, 0), FALSE, FALSE);
-
-		// プレイヤー中心から最短点までの線を赤で描画
-		DrawLine3D(pos, closest, GetColor(255, 0, 0));
-
-		// 最短点に小さな赤い立方体を置いて当たり点を表示
-		float markerHalf = 0.25f;
-		VECTOR aMarker = VAdd(closest, VGet(-markerHalf, -markerHalf, -markerHalf));
-		VECTOR bMarker = VAdd(closest, VGet(markerHalf, markerHalf, markerHalf));
-		DrawCube3D(aMarker, bMarker, GetColor(255, 0, 0), TRUE, FALSE);
 	}
 
 	float dxmin = box.min.x - (pos.x + r);

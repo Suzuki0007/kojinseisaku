@@ -127,35 +127,40 @@ bool Player::Process()
 	VECTOR v = { 0,0,0 };
 	float length = 0.0f;
 
-	// スティック入力の取得
-	DINPUT_JOYSTATE di;
-	GetJoypadDirectInputState(DX_INPUT_PAD1, &di);
-	float lx = (float)di.X / 1000.f;
-	float ly = (float)di.Y / 1000.f;
+	float sx = _cam->_v_pos.x - _cam->_v_target.x;
+	float sz = _cam->_v_pos.z - _cam->_v_target.z;
+	float camrad = atan2(sz, sx);
+	float rad = 0.0f;
 
-	float rad = atan2(-ly, -lx);
-	float inputLen = sqrt(lx * lx + ly * ly);
+	if((key & (PAD_INPUT_7 | PAD_INPUT_8)) == 0)
+	{
 
-	if(inputLen > 0.3f)
-	{ // スティックが一定以上倒れたら
-
-		// カメラの回転角を取得（カメラクラスに追加したGetAngleを使用）
-		float camAngle = 0.0f;
-		if(_cam != nullptr)
+		if(key & PAD_INPUT_DOWN)
 		{
-			camAngle = _cam->GetAngle();
+			v.x = 1;
+		}
+		if(key & PAD_INPUT_UP)
+		{
+			v.x = -1;
+		}
+		if(key & PAD_INPUT_LEFT)
+		{
+			v.z = -1;
+		}
+		if(key & PAD_INPUT_RIGHT)
+		{
+			v.z = 1;
 		}
 
-		// 移動方向を計算（スティック入力角 + カメラ角）
-		v.z = cos(rad + camAngle) * _mv_speed;
-		v.x = sin(rad + camAngle) * _mv_speed;
+		_input_v = v;
 
-		_status = STATUS::WALK;
-	}
-	else 
-	{
-		v = VGet(0, 0, 0);
-		_status = STATUS::WAIT;
+		if(VSize(v) > 0.0f)
+		{
+			length = _mv_speed;
+		}
+		rad = atan2(v.z, v.x);
+		v.x = cos(rad + camrad) * length;
+		v.z = sin(rad + camrad) * length;
 	}
 
 	// 移動処理
@@ -424,7 +429,14 @@ bool Player::Process()
 			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
 			break;
 		}
-		_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+                if(_attach_index != -1)
+                {
+                    _total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+                }
+                else
+                {
+                    _total_time = 1.0f;
+                }
 		_play_time = 0.0f;
 		switch(_status)
 		{
@@ -479,20 +491,23 @@ bool Player::Process()
 // 描画処理
 bool Player::Render()
 {
-	base::Render();
-	// 再生時間をセットする
-	MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
+    base::Render();
+    // 再生時間をセットする
+    if(_attach_index != -1)
+    {
+        MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
+    }
 
-	// 位置
-	MV1SetPosition(_handle, _pos);
-	// 向きからY軸回転を算出
-	VECTOR vrot = { 0,0,0, };
-	vrot.y = atan2(_dir.x * -1, _dir.z * -1);// モデルが標準でどちらを向いているかで式が変わる(これは-zを向いている場合)
-	MV1SetRotationXYZ(_handle, vrot);
-	// 描画
-	MV1DrawModel(_handle);
+    // 位置
+    MV1SetPosition(_handle, _pos);
+    // 向きからY軸回転を算出
+    VECTOR vrot = { 0,0,0, };
+    vrot.y = atan2(_dir.x * -1, _dir.z * -1);// モデルが標準でどちらを向いているかで式が変わる(これは-zを向いている場合)
+    MV1SetRotationXYZ(_handle, vrot);
+    // 描画
+    MV1DrawModel(_handle);
 
-	return true;
+    return true;
 
 }
 
