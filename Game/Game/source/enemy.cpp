@@ -41,7 +41,7 @@ bool Enemy::Process()
 	base::Process();
 
     CharaBase::STATUS old_status = _status;
-    // If status hasn't been initialized, move to WAIT so the idle animation can be attached
+   
     if(_status == STATUS::NONE)
     {
         _status = STATUS::WAIT;

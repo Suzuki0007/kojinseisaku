@@ -94,8 +94,12 @@ bool ModeGame::PlayerCameraInfo()
 {
 	// カメラの位置/視点の移動を、プレイヤーの移動量に追従する
 	VECTOR playermove = VSub(_player->GetPos(), _player->GetOldPos());
-	_camera->_v_pos = VAdd(_camera->_v_pos, playermove);
-	_camera->_v_target = VAdd(_camera->_v_target, playermove);
+    // 水平移動は従来通り位置を移す
+    _camera->_v_pos = VAdd(_camera->_v_pos, VGet(playermove.x, 0.0f, playermove.z));
+    // 注視点はプレイヤーの現在位置を基準に高さも含めて追従させる
+    VECTOR player_target = _player->GetPos();
+    player_target.y += 60.0f; // プレイヤーの目線高さなどのオフセット
+    _camera->SetTargetPosition(player_target);
 	return true;
 }
 
@@ -104,10 +108,7 @@ bool ModeGame::Process()
 {
 	base::Process();
 
-	// カメラ操作
-	_camera->Process();
-
-	DebugProcess();// デバック処理
+    DebugProcess();// デバック処理
 
 	// キャラ処理（生存しているもののみ）
 	for(auto& chara : _chara)
@@ -157,6 +158,9 @@ bool ModeGame::Process()
 
 	// プレイヤーのカメラ情報表示
 	PlayerCameraInfo();
+
+    // カメラ操作はプレイヤー処理の後に行い、ジャンプなどの高さ変化を追従させる
+    _camera->Process();
 
 	return true;
 }

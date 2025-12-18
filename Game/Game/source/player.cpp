@@ -127,37 +127,35 @@ bool Player::Process()
 	VECTOR v = { 0,0,0 };
 	float length = 0.0f;
 
-	// カメラの向いている角度を取得
-	float sx = _cam->_v_pos.x - _cam->_v_target.x;
-	float sz = _cam->_v_pos.z - _cam->_v_target.z;
-	float camrad = atan2(sz, sx);
-	float rad = 0.0f;
+	// スティック入力の取得
+	DINPUT_JOYSTATE di;
+	GetJoypadDirectInputState(DX_INPUT_PAD1, &di);
+	float lx = (float)di.X / 1000.f;
+	float ly = (float)di.Y / 1000.f;
 
-	if((key & (PAD_INPUT_7 | PAD_INPUT_8)) == 0)
+	float rad = atan2(-ly, -lx);
+	float inputLen = sqrt(lx * lx + ly * ly);
+
+	if(inputLen > 0.3f)
+	{ // スティックが一定以上倒れたら
+
+		// カメラの回転角を取得（カメラクラスに追加したGetAngleを使用）
+		float camAngle = 0.0f;
+		if(_cam != nullptr)
+		{
+			camAngle = _cam->GetAngle();
+		}
+
+		// 移動方向を計算（スティック入力角 + カメラ角）
+		v.z = cos(rad + camAngle) * _mv_speed;
+		v.x = sin(rad + camAngle) * _mv_speed;
+
+		_status = STATUS::WALK;
+	}
+	else 
 	{
-		// キャラ移動(カメラ設定に合わせて)
-
-		// 移動方向を決める（ローカル入力）
-		if(key & PAD_INPUT_DOWN) { v.x = 1; }
-		if(key & PAD_INPUT_UP) { v.x = -1; }
-		if(key & PAD_INPUT_LEFT) { v.z = -1; }
-		if(key & PAD_INPUT_RIGHT) { v.z = 1; }
-
-		// 回転前のローカル入力を保存（斜め判定に使う）
-		_input_v = v;
-
-		// vをrad分回転させる（ローカル入力の角度）
-        if(VSize(v) > 0.0f)
-        {
-            length = _mv_speed;
-        }
-		rad = atan2(v.z, v.x);
-
-        // 十字キー水平入力ロック時の「軸移動のみ」処理を削除
-        // 常にカメラ方向に合わせてローカル入力をワールド移動量に変換する
-        // （軸ロック時の向き固定は後続の処理で行う）
-        v.x = cos(rad + camrad) * length;
-        v.z = sin(rad + camrad) * length;
+		v = VGet(0, 0, 0);
+		_status = STATUS::WAIT;
 	}
 
 	// 移動処理

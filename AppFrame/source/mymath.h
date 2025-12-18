@@ -33,7 +33,7 @@ namespace mymath
 	};
 
 
-	// AABB(軸に平行な境界ボックス)構造体
+	// AABB(Axis-Aligned Bounding Box(軸に平行な境界ボックス))構造体
 	struct AABB
 	{
 		VECTOR min;

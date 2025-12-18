@@ -3,119 +3,47 @@
 
 bool Camera::Initialize()
 {
-	// カメラの設定(わかりやすい位置に)
 	_v_pos = VGet(0.0f, 90.0f, -300.0f);
 	_v_target = VGet(0.0f, 60.0f, 0.0f);
 	_clip_near = 2.0f;
 	_clip_far = 10000.0f;
+
+	// 初期状態の角度と距離を計算
+	float sx = _v_pos.x - _v_target.x;
+	float sz = _v_pos.z - _v_target.z;
+	_angle = atan2(sz, sx);
+	_dist = sqrt(sz * sz + sx * sx);
+	_height_y = _v_target.y;
+	_height_offset = _v_pos.y - _v_target.y; // カメラ高さと注視点の差を保持
 
 	return true;
 }
 
 bool Camera::Process()
 {
-	int key = ApplicationMain::GetInstance()->GetKey();
-	int trg = ApplicationMain::GetInstance()->GetTrg();
+    // 右スティック入力の取得
+    DINPUT_JOYSTATE di;
+    GetJoypadDirectInputState(DX_INPUT_PAD1, &di);
+    // 右スティックは Rx, Ry に入るのでそれを使う（Z/Rz はトリガ等になることがある）
+    float rx = (float)di.Rx / 1000.f;  // 水平回転
+    float ry = (float)di.Ry / 1000.f; // 高さ変更
+	float analogMin = 0.3f;
 
-	// カメラ操作
-	if((key & (PAD_INPUT_7 | PAD_INPUT_8)) == (PAD_INPUT_7 | PAD_INPUT_8))
-	{
-		// 距離、ターゲットの高さ変更
-		float sx = _v_pos.x - _v_target.x;
-		float sz = _v_pos.z - _v_target.z;
-		float rad = atan2(sz, sx);
-		float length = sqrt(sz * sz + sx * sx);
-		if(key & PAD_INPUT_LEFT)
-		{
-			length -= 1.0f;
-		}
-		if (key & PAD_INPUT_RIGHT)
-		{
-			length += 1.0f;
-		}
-		_v_pos.x = _v_target.x + cos(rad) * length;
-		_v_pos.z = _v_target.z + sin(rad) * length;
+	// 1. 右スティックによるカメラ角度の変更（カメラクラスの責務）
+	if(rx < -analogMin) { _angle -= 0.05f; } // 左回転
+	if(rx > analogMin) { _angle += 0.05f; } // 右回転
 
-		// Y位置
-		if(key & PAD_INPUT_DOWN)
-		{
-			_v_target.y -= 1.0f;
-		}
-		if(key & PAD_INPUT_UP)
-		{
-			_v_target.y += 1.0f;
-		}
-	}
-	else if(key & PAD_INPUT_7)
-	{
-		// 角度変更
-		// Y軸回転
-		float sx = _v_pos.x - _v_target.x;
-		float sz = _v_pos.z - _v_target.z;
-		float rad = atan2(sz, sx);
-		float length = sqrt(sz * sz + sx * sx);
-		if(key & PAD_INPUT_LEFT)
-		{
-			rad -= 0.05f;
-		}
-		if(key & PAD_INPUT_RIGHT)
-		{
-			rad += 0.05f;
-		}
-		_v_pos.x = _v_target.x + cos(rad) * length;
-		_v_pos.z = _v_target.z + sin(rad) * length;
+	// 2. 右スティックによる注視点高さの変更
+	if(ry > analogMin) { _height_y -= 1.0f; }
+	if(ry < -analogMin) { _height_y += 1.0f; }
 
-		// Y軸位置
-		if(key & PAD_INPUT_DOWN)
-		{
-			_v_pos.y -= 5.0f;
-		}
-		if(key & PAD_INPUT_UP)
-		{
-			_v_pos.y += 5.0f;
-		}
-	}
-	else if(key & PAD_INPUT_8)
-	{
-		// カメラ位置(注目位置もXZスライド)
-		float sx = _v_pos.x - _v_target.x;
-		float sz = _v_pos.z - _v_target.z;
-		float camrad = atan2(sz, sx);
+	// 座標の反映（注視点を基準に角度と距離から位置を算出）
+	_v_target.y = _height_y;
+	_v_pos.x = _v_target.x + cos(_angle) * _dist;
+	_v_pos.z = _v_target.z + sin(_angle) * _dist;
+	// カメラの高さは注視点の高さにオフセットを足す
+	_v_pos.y = _v_target.y + _height_offset;
 
-		// 移動方向を決める
-		VECTOR v = { 0,0,0 };
-		float mvSpeed = 2.0f;
-		if(key & PAD_INPUT_DOWN)
-		{
-			v.x = 1;
-		}
-		if(key & PAD_INPUT_UP)
-		{
-			v.x = -1;
-		}
-		if(key & PAD_INPUT_LEFT)
-		{
-			v.z = -1;
-		}
-		if(key & PAD_INPUT_RIGHT)
-		{
-			v.z = 1;
-		}
-
-		// vをrad分回転させる
-		float length = 0.0f;
-		if(VSize(v) > 0.0f)
-		{
-			length = mvSpeed;
-		}
-		float rad = atan2(v.z, v.x);
-		v.x = cos(rad + camrad) * length;
-		v.z = sin(rad + camrad) * length;
-
-		// vの分移動
-		_v_pos = VAdd(_v_pos, v);
-		_v_target = VAdd(_v_target, v);
-	}
 	return true;
 }
 
