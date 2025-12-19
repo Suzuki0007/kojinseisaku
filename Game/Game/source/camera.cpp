@@ -61,7 +61,7 @@ bool Camera::Process()
 
 bool Camera::Render()
 {
-	int x = 0, y = 0, size = 16;
+	/*int x = 0, y = 0, size = 16;
 	SetFontSize(size);
 	DrawFormatString(x, y, GetColor(255, 0, 0), "Camera:"); y += size;
 	DrawFormatString(x, y, GetColor(255, 0, 0), "  target = (%5.2f, %5.2f, %5.2f)", _v_target.x, _v_target.y, _v_target.z); y += size;
@@ -71,6 +71,6 @@ bool Camera::Render()
 	float length = sqrt(sz * sz + sx * sx);
 	float rad = atan2(sz, sx);
 	float deg = RAD2DEG(rad);
-	DrawFormatString(x, y, GetColor(255, 0, 0), "  len = %5.2f, rad = %5.2f, deg = %5.2f", length, rad, deg); y += size;
+	DrawFormatString(x, y, GetColor(255, 0, 0), "  len = %5.2f, rad = %5.2f, deg = %5.2f", length, rad, deg); y += size;*/
 	return true;
 }

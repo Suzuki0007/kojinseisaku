@@ -298,8 +298,8 @@ bool ModeGame::Render()
 
     // 敵のHP情報を画面に表示（生存している敵のみ）と生存カウント取得
     // フォントサイズを小さくして表示する
-    SetFontSize(12);
-    int y_offset = 100; // 画面上部からのオフセット
+    SetFontSize(16);
+    int y_offset = 10; // 画面上部からのオフセット
     int alive_count = 0; // 生存している敵のカウント用
     for(int i = 0; i < _enemy.size(); i++)
     {
@@ -326,7 +326,7 @@ bool ModeGame::Render()
 	//		pos.x, pos.y, pos.z);
 	//}
  //   // フォントサイズを戻す
- //   SetFontSize(64);
+	 SetFontSize(64);
 
     // 残り時間表示
     unsigned long elapsed_ms = GetModeTm();
