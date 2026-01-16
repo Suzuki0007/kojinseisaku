@@ -429,15 +429,18 @@ bool Player::Process()
 			_attach_index = MV1AttachAnim(_handle, MV1GetAnimIndex(_handle, "mot_move_jump_f_uploop"), -1, FALSE);
 			break;
 		}
-                if(_attach_index != -1)
-                {
-                    _total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
-                }
-                else
-                {
-                    _total_time = 1.0f;
-                }
+
+        if(_attach_index != -1)
+        {
+            _total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+        }
+        else
+        {
+            _total_time = 1.0f;
+        }
+
 		_play_time = 0.0f;
+
 		switch(_status)
 		{
 		case STATUS::WAIT:
