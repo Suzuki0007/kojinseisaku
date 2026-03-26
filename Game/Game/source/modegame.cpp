@@ -7,7 +7,8 @@
 // 初期化
 bool ModeGame::Initialize()
 {
-	if(!base::Initialize()) {
+	if(!base::Initialize())
+	{
 		return false;
 	}
 
@@ -180,7 +181,7 @@ bool ModeGame::Process()
 	}
 
 	// 敵との当たり判定処理（生存している敵のみ） & 死亡カウント検出
-	for(size_t i = 0; i < _enemy.size(); ++i)
+	for(size_t i = 0; i < _enemy.size(); i++)
 	{
 		auto& enemy = _enemy[i];
 		if(enemy->IsAlive())
@@ -315,17 +316,6 @@ bool ModeGame::Render()
         }
     }
 
-	//int cube_start_y = y_offset + (alive_count * 20) + 20;
-	//for(int i = 0; i < static_cast<int>(_cube.size()); ++i)
-	//{
-	//	auto& cube = _cube[i];
-	//	VECTOR pos = cube->GetPosition();
-	//	DrawFormatString(10, cube_start_y + (i * 18), GetColor(0, 0, 255),
-	//		"Cube[%d] Pos: %.1f, %.1f, %.1f",
-	//		i,
-	//		pos.x, pos.y, pos.z);
-	//}
- //   // フォントサイズを戻す
 	 SetFontSize(64);
 
     // 残り時間表示
@@ -361,7 +351,10 @@ bool ModeGame::Render()
 		SetFontSize(32);
 		// 倒した敵数は初期総数 - 現在生存数
 		int defeated = _enemy_count - alive_count;
-		if(defeated < 0) { defeated = 0; }
+		if(defeated < 0)
+		{
+			defeated = 0;
+		}
 		DrawFormatString(cx + 200, cy + 100, GetColor(255, 0, 0), "敵を倒した数: %d", defeated);
         // 残り時間も表示（時間切れなら 0）。ゲームオーバー時に確定した残り時間を使う
         int display_final;

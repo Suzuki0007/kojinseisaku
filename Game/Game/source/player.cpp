@@ -71,7 +71,7 @@ bool Player::Attack()
 		VGet(0.0f, 0.0f, 0.0f),		// カプセルの下位置(剣の根元)
 		VGet(0.0f, 0.0f, 0.0f),		// カプセルの上位置(剣の先端)
 		80.0f,						// 半径
-		15,							// 発生までの時間
+		10,							// 発生までの時間
 		10,							// 有効時間
 		0,							// カプセルの伸縮速度
 		true,						// カプセルがキャラに追従するか
@@ -273,8 +273,14 @@ bool Player::Process()
 		if(_play_time < _total_time * 0.5f)
 		{
 			float attack_move_speed;
-			if(_land) attack_move_speed = 5.0f;
-			else      attack_move_speed = 8.0f;
+			if(_land)
+			{
+				attack_move_speed = 5.0f;
+			}
+			else
+			{
+				attack_move_speed = 8.0f;
+			}
 			VECTOR forward_dir = VNorm(_dir);
 			_pos.x += forward_dir.x * attack_move_speed;
 			_pos.z += forward_dir.z * attack_move_speed;
@@ -301,7 +307,10 @@ bool Player::Process()
 		// 重力処理
 		_gravity -= 0.98f;
 		_pos.y += _gravity;
-		if(_gravity < 0.0f) _status = STATUS::FALL;
+		if(_gravity < 0.0f)
+		{
+			_status = STATUS::FALL;
+		}
 		if(_pos.y <= 0.0f)
 		{
 			_pos.y = 0.0f;
@@ -386,13 +395,18 @@ bool Player::Process()
 	if(old_status == _status)
 	{
 		float anim_speed = 0.5f;
-		if(_status == STATUS::ATTACK) anim_speed = 2.0f;
+		if(_status == STATUS::ATTACK)
+		{
+			anim_speed = 2.0f;
+		}
 		_play_time += anim_speed;
 		switch(_status)
 		{
 		case STATUS::WAIT:
+		{
 			_play_time += (float)(rand() % 10) / 100.0f;
 			break;
+		}
 		}
 	}
 	else

@@ -148,10 +148,6 @@ bool ModeGame::CharaToCubeCollision(CharaBase* chara, Cube* cube)
 		return false;
 	}
 
-	// NOTE: リセットは Process() 側で一度だけ行う（ここで毎回リセットすると複数キューブ判定が壊れる）
-	// _resolve_on_y = false;
-	// _landed_on_up = false;
-
 	mymath::AABB box = cube->GetAABB();
 	VECTOR pos = chara->GetPos();
 	float r = (float)chara->GetCollisionR();
@@ -464,14 +460,6 @@ bool ModeGame::UpdateCheckAttackCollision()
 				VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
 				float c2_r = (float)enemy->GetCollisionR();
 
-				if(_d_view_collision)
-				{
-					// 攻撃カプセル: 赤、ワイヤー（FillFlag=0）
-					DrawCapsule3D(c1_top, c1_bottom, c1_r, 32, GetColor(255, 0, 0), GetColor(255, 255, 255), FALSE);
-					// 敵カプセル: 青、ワイヤー（FillFlag=0）
-					DrawCapsule3D(c2_top, c2_bottom, c2_r, 32, GetColor(0, 0, 255), GetColor(255, 255, 255), FALSE);
-				}
-
 				if(HitCheck_Capsule_Capsule(c1_top, c1_bottom, c1_r, c2_top, c2_bottom, c2_r))
 				{
 					// 当たった
@@ -486,11 +474,10 @@ bool ModeGame::UpdateCheckAttackCollision()
 
 			}
 		}
-		//index++;
 	}
 
 	// 3. 有効時間が終了した攻撃を削除（逆順にループして削除）
-	for(int i = (int)attack_list.size() - 1; i > 0; i--)
+	for(int i = (int)attack_list.size() - 1; i >= 0; --i)
 	{
 		if(attack_list[i].waittime <= 0 && attack_list[i].activetime <= 0)
 		{
