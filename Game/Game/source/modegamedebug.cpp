@@ -73,6 +73,40 @@ bool ModeGame::DebugRender()
 		}
 	}
 
+	if(_d_view_collision)
+	{
+		auto& attack_list = _player->GetAttackCollisionList();
+		for(auto& attack : attack_list)
+		{
+			// 有効レンジのみ描画
+			if(attack.waittime > 0 || attack.activetime <= 0) continue;
+
+			VECTOR c1_top = attack.capsule.overpos;
+			VECTOR c1_bottom = attack.capsule.underpos;
+			float c1_r = attack.capsule.r;
+
+			// 攻撃カプセル: ワイヤー
+			DrawCapsule3D(c1_top, c1_bottom, c1_r, 8, GetColor(255, 0, 0), GetColor(255, 255, 255), DX_FILL_WIREFRAME);
+
+			// 敵カプセルを全敵描画（ワイヤー）
+			for(auto& enemy : _enemy)
+			{
+				VECTOR c2_pos = enemy->GetPos();
+				float c2_half = enemy->GetColSubY();
+				VECTOR c2_top = VAdd(c2_pos, VGet(0.0f, c2_half, 0.0f));
+				VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
+				float c2_r = (float)enemy->GetCollisionR();
+				DrawCapsule3D(c2_top, c2_bottom, c2_r, 8, GetColor(0, 0, 255), GetColor(255, 255, 255), DX_FILL_WIREFRAME);
+			}
+
+			// ヒット時の強調（塗りつぶし）
+			if(attack.isHit)
+			{
+				DrawCapsule3D(c1_top, c1_bottom, c1_r, 8, GetColor(255, 255, 0), GetColor(255, 255, 255), DX_FILL_SOLID);
+			}
+		}
+	}
+
 	// シャドウマップの表示
 	if(_d_view_shadow_map)
 	{
@@ -83,6 +117,18 @@ bool ModeGame::DebugRender()
 	{
 		_camera->Render();
 	}
+
+	{
+		int x = 10;
+		int y = 200;
+		int color = GetColor(0, 0, 0);
+		SetFontSize(16);
+		// 表示内容：Aボタンがダッシュ、2回押しで空中ダッシュ、Bボタンが攻撃、Xボタンがドッジロール
+		DrawFormatString(x, y, color, "A: ダッシュ (2回押しで空中ダッシュ)");
+		DrawFormatString(x, y + 18, color, "B: 攻撃(ジャンプ攻撃可)");
+		DrawFormatString(x, y + 36, color, "X: ドッジロール");
+	}
+
 	return true;
 }
 

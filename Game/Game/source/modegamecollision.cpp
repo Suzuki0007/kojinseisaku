@@ -437,8 +437,8 @@ bool ModeGame::UpdateCheckAttackCollision()
 				// 剣の根元と先端のローカル座標
 				// 注意: モデルによって剣の向き(どの軸が刃方向か)が異なる場合がある
 				// 必要に応じて (0,0,150) を (150,0,0) や (0,0,-150) に変更してください
-				VECTOR local_under_pos = VGet(0.0f, 0.0f, 0.0f);
-				VECTOR local_over_pos = VGet(0.0f, 0.0f, 150.0f);
+				VECTOR local_under_pos = VGet(50.0f, 50.0f, -100.0f);
+				VECTOR local_over_pos = VGet(50.0f, 50.0f, -100.0f);
 
 				// ワールド座標に変換
 				attack.capsule.underpos = VTransform(local_under_pos, frame_world);
@@ -463,14 +463,27 @@ bool ModeGame::UpdateCheckAttackCollision()
 				VECTOR c2_top = VAdd(c2_pos, VGet(0.0f, c2_half, 0.0f));
 				VECTOR c2_bottom = VAdd(c2_pos, VGet(0.0f, -c2_half, 0.0f));
 				float c2_r = (float)enemy->GetCollisionR();
+
+				if(_d_view_collision)
+				{
+					// 攻撃カプセル: 赤、ワイヤー（FillFlag=0）
+					DrawCapsule3D(c1_top, c1_bottom, c1_r, 32, GetColor(255, 0, 0), GetColor(255, 255, 255), FALSE);
+					// 敵カプセル: 青、ワイヤー（FillFlag=0）
+					DrawCapsule3D(c2_top, c2_bottom, c2_r, 32, GetColor(0, 0, 255), GetColor(255, 255, 255), FALSE);
+				}
+
 				if(HitCheck_Capsule_Capsule(c1_top, c1_bottom, c1_r, c2_top, c2_bottom, c2_r))
 				{
 					// 当たった
 					attack.isHit = true;
 					// ダメージ処理
 					enemy->Damage(attack.damage);
+
+
 					break; // 1回当たったら終了
 				}
+
+
 			}
 		}
 		//index++;
