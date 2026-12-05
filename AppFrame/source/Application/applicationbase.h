@@ -1,4 +1,5 @@
-﻿
+﻿// 授業
+
 #include "dxlib.h"
 #include <stdio.h>
 #include <stdlib.h>

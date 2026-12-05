@@ -1,4 +1,6 @@
-﻿#include "modeeffekseer.h"
+﻿// 授業
+
+#include "modeeffekseer.h"
 #include "appframe.h"
 #include "applicationmain.h"
 #include "applicationglobal.h"

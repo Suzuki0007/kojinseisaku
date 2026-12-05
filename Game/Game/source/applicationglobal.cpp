@@ -1,4 +1,6 @@
-﻿#include "applicationglobal.h"
+﻿// 授業
+
+#include "applicationglobal.h"
 #include "appframe.h"
 
 // 実体

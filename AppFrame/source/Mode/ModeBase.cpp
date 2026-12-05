@@ -1,4 +1,5 @@
-﻿
+﻿// 授業
+
 #include "ModeBase.h"
 
 

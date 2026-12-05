@@ -1,4 +1,6 @@
-﻿#include "applicationmain.h"
+﻿// 授業
+
+#include "applicationmain.h"
 #include "appframe.h"
 #include "applicationglobal.h"
 #include "modegame.h"

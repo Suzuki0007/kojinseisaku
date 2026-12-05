@@ -1,4 +1,5 @@
-﻿
+﻿// 授業
+
 #include <cstddef>
 #include "DxLib.h"
 #include "ModeServer.h"

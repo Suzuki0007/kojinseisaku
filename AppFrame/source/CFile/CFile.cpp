@@ -1,4 +1,6 @@
-﻿#include <fstream>
+﻿// 授業
+
+#include <fstream>
 #include <iostream>
 #include "CFile.h"
 #include "../Application/UtilMacro.h"

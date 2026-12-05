@@ -1,4 +1,6 @@
-﻿#include "modegame.h"
+﻿// 授業
+
+#include "modegame.h"
 #include "applicationmain.h"
 #include "modeeffekseer.h"
 #include "modetitle.h"

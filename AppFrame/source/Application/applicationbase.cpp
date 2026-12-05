@@ -1,4 +1,5 @@
-﻿
+﻿// 授業
+
 #include "ApplicationBase.h"
 
 ApplicationBase	*ApplicationBase::_lp_instance = nullptr;

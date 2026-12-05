@@ -1,4 +1,6 @@
-﻿#include "modemenu.h"
+﻿// 授業
+
+#include "modemenu.h"
 #include "appframe.h"
 #include "applicationmain.h"
 #include "applicationglobal.h"

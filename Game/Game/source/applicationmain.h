@@ -1,4 +1,6 @@
-﻿#pragma once
+﻿// 授業
+
+#pragma once
 #include "appframe.h"
 
 
