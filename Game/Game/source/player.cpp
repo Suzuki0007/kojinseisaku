@@ -345,7 +345,7 @@ bool Player::Process()
 				_pos.x += v.x * _air_control;
 				_pos.z += v.z * _air_control;
 				// 軸ロック中は向きを固定
-                _dir = v;
+				_dir = v;
 			}
 		}
 	}
@@ -374,7 +374,7 @@ bool Player::Process()
 			// 地上移動（v はワールド移動量）
 			if(VSize(v) > 0.0f && _status != STATUS::ATTACK)
 			{
-                _dir = v;
+				_dir = v;
 
 				_status = STATUS::WALK;
 				PlayerMove(v);
@@ -444,14 +444,14 @@ bool Player::Process()
 			break;
 		}
 
-        if(_attach_index != -1)
-        {
-            _total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
-        }
-        else
-        {
-            _total_time = 1.0f;
-        }
+		if(_attach_index != -1)
+		{
+			_total_time = MV1GetAttachAnimTotalTime(_handle, _attach_index);
+		}
+		else
+		{
+			_total_time = 1.0f;
+		}
 
 		_play_time = 0.0f;
 
@@ -508,23 +508,23 @@ bool Player::Process()
 // 描画処理
 bool Player::Render()
 {
-    base::Render();
-    // 再生時間をセットする
-    if(_attach_index != -1)
-    {
-        MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
-    }
+	base::Render();
+	// 再生時間をセットする
+	if(_attach_index != -1)
+	{
+		MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
+	}
 
-    // 位置
-    MV1SetPosition(_handle, _pos);
-    // 向きからY軸回転を算出
-    VECTOR vrot = { 0,0,0, };
-    vrot.y = atan2(_dir.x * -1, _dir.z * -1);// モデルが標準でどちらを向いているかで式が変わる(これは-zを向いている場合)
-    MV1SetRotationXYZ(_handle, vrot);
-    // 描画
-    MV1DrawModel(_handle);
+	// 位置
+	MV1SetPosition(_handle, _pos);
+	// 向きからY軸回転を算出
+	VECTOR vrot = { 0,0,0, };
+	vrot.y = atan2(_dir.x * -1, _dir.z * -1);// モデルが標準でどちらを向いているかで式が変わる(これは-zを向いている場合)
+	MV1SetRotationXYZ(_handle, vrot);
+	// 描画
+	MV1DrawModel(_handle);
 
-    return true;
+	return true;
 
 }
 

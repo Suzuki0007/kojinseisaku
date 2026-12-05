@@ -21,12 +21,12 @@ bool Camera::Initialize()
 
 bool Camera::Process()
 {
-    // 右スティック入力の取得
-    DINPUT_JOYSTATE di;
-    GetJoypadDirectInputState(DX_INPUT_PAD1, &di);
-    // 右スティックは Rx, Ry に入るのでそれを使う（Z/Rz はトリガ等になることがある）
-    float rx = (float)di.Rx / 1000.f;  // 水平回転
-    float ry = (float)di.Ry / 1000.f; // 高さ変更
+	// 右スティック入力の取得
+	DINPUT_JOYSTATE di;
+	GetJoypadDirectInputState(DX_INPUT_PAD1, &di);
+	// 右スティックは Rx, Ry に入るのでそれを使う（Z/Rz はトリガ等になることがある）
+	float rx = (float)di.Rx / 1000.f;  // 水平回転
+	float ry = (float)di.Ry / 1000.f; // 高さ変更
 	float analogMin = 0.3f;
 
 	// ズーム設定
@@ -38,16 +38,16 @@ bool Camera::Process()
 	if(rx < -analogMin) { _angle -= 0.05f; } // 左回転
 	if(rx > analogMin) { _angle += 0.05f; } // 右回転
 
-    // 2a. 右スティック縦でズーム（プレイヤーに近づいたり遠ざかったり）
-    if(ry > analogMin) { // スティックを下に入れるとカメラが遠ざかる
-        _dist += zoomSpeed;
-    }
-    if(ry < -analogMin) { // スティックを上に入れるとカメラが近づく
-        _dist -= zoomSpeed;
-    }
-    // 距離をクランプ
-    if(_dist < distMin) _dist = distMin;
-    if(_dist > distMax) _dist = distMax;
+	// 2a. 右スティック縦でズーム（プレイヤーに近づいたり遠ざかったり）
+	if(ry > analogMin) { // スティックを下に入れるとカメラが遠ざかる
+		_dist += zoomSpeed;
+	}
+	if(ry < -analogMin) { // スティックを上に入れるとカメラが近づく
+		_dist -= zoomSpeed;
+	}
+	// 距離をクランプ
+	if(_dist < distMin) _dist = distMin;
+	if(_dist > distMax) _dist = distMax;
 
 	// 座標の反映（注視点を基準に角度と距離から位置を算出）
 	_v_target.y = _height_y;

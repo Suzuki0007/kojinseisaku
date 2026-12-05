@@ -1,8 +1,8 @@
-#include "modetitle.h"
+ï»¿#include "modetitle.h"
 #include "appframe.h"
 #include "modegame.h"
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 bool ModeTitle::Initialize()
 {
 	if(!base::Initialize()) {
@@ -11,14 +11,14 @@ bool ModeTitle::Initialize()
 	return true;
 }
 
-// I—¹
+// çµ‚äº†
 bool ModeTitle::Terminate()
 {
 	base::Terminate();
 	return true;
 }
 
-// ŒvZˆ—
+// è¨ˆç®—å‡¦ç†
 bool ModeTitle::Process()
 {
 	base::Process();
@@ -27,13 +27,13 @@ bool ModeTitle::Process()
 	ModeServer::GetInstance()->SkipProcessUnderLayer();
 	ModeServer::GetInstance()->SkipRenderUnderLayer();
 
-	// ƒXƒ^[ƒgiPAD_INPUT_1j‚ÅƒQ[ƒ€ƒ‚[ƒh‚Ö‘JˆÚ
+	// ã‚¹ã‚¿ãƒ¼ãƒˆï¼ˆPAD_INPUT_1ï¼‰ã§ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ã¸é·ç§»
 	if(trg & PAD_INPUT_1)
 	{
-		// d•¡“o˜^–h~
+		// é‡è¤‡ç™»éŒ²é˜²æ­¢
 		if(ModeServer::GetInstance()->Get("game") == nullptr)
 		{
-			// ƒŒƒCƒ„[‚Í game ‚Æd‚È‚ç‚È‚¢“KØ‚È’l‚ğw’èi—á: 1j
+			// ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯ game ã¨é‡ãªã‚‰ãªã„é©åˆ‡ãªå€¤ã‚’æŒ‡å®šï¼ˆä¾‹: 1ï¼‰
 			ModeServer::GetInstance()->Get("game");
 			if(ModeServer::GetInstance()->Get("game") == nullptr)
 			{
@@ -41,22 +41,22 @@ bool ModeTitle::Process()
 			}
 		}
 
-		// ©•ª‚ğíœ—\–ñiˆÀ‘S‚ÉŸƒtƒŒ[ƒ€‚Åíœ‚³‚ê‚éj
+		// è‡ªåˆ†ã‚’å‰Šé™¤äºˆç´„ï¼ˆå®‰å…¨ã«æ¬¡ãƒ•ãƒ¬ãƒ¼ãƒ ã§å‰Šé™¤ã•ã‚Œã‚‹ï¼‰
 		ModeServer::GetInstance()->Del(this);
 	}
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool ModeTitle::Render()
 {
 	base::Render();
 	int x = 200, y = 200, size = 64;
-    SetFontSize(size);
-    DrawFormatString(350, y, GetColor(255, 255, 0), "‘S–Å1•ªƒ`ƒƒƒŒƒ“ƒW");
-    y += 64;
-    // ‘€ìà–¾‚ÍƒtƒHƒ“ƒg‚ğ¬‚³‚­‚·‚é
-    SetFontSize(size / 2);
-    DrawFormatString(x + 100, y + 200, GetColor(255, 255, 255), "ƒL[ƒ{[ƒh:Z‚Ü‚¾‚Íƒpƒbƒh:A‚ÅƒXƒ^[ƒg");
+	SetFontSize(size);
+	DrawFormatString(350, y, GetColor(255, 255, 0), "å…¨æ»…1åˆ†ãƒãƒ£ãƒ¬ãƒ³ã‚¸");
+	y += 64;
+	// æ“ä½œèª¬æ˜ã¯ãƒ•ã‚©ãƒ³ãƒˆã‚’å°ã•ãã™ã‚‹
+	SetFontSize(size / 2);
+	DrawFormatString(x + 100, y + 200, GetColor(255, 255, 255), "ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰:Zã¾ã ã¯ãƒ‘ãƒƒãƒ‰:Aã§ã‚¹ã‚¿ãƒ¼ãƒˆ");
 	return true;
 }

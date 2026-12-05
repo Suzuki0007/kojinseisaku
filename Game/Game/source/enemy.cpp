@@ -3,15 +3,15 @@
 // 初期化
 bool Enemy::Initialize()
 {
-    if(!base::Initialize()) { return false; }
+	if(!base::Initialize()) { return false; }
 
-    _handle = MV1LoadModel("res/PoorEnemyMelee/PoorEnemy.mv1");
-    _attach_index = -1;
-    // ステータスを「無し」に設定
-    _status = STATUS::NONE;
-    // 再生時間の初期化
-    _total_time = 0.0f;
-    _play_time = 0.0f;
+	_handle = MV1LoadModel("res/PoorEnemyMelee/PoorEnemy.mv1");
+	_attach_index = -1;
+	// ステータスを「無し」に設定
+	_status = STATUS::NONE;
+	// 再生時間の初期化
+	_total_time = 0.0f;
+	_play_time = 0.0f;
 	// 位置、向きの初期化
 	_pos = VGet(100.0f, 0.0f, 0.0f);
 	_dir = VGet(0.0f, 0.0f, -1.0f);// キャラモデルはデフォルトで-Z方向を向いている
@@ -23,7 +23,7 @@ bool Enemy::Initialize()
 
 	_hp = 20;
 
-    // 初期アタッチは行わない。Process()でステータスに応じてアタッチする
+	// 初期アタッチは行わない。Process()でステータスに応じてアタッチする
 
 	return true;
 }
@@ -40,12 +40,12 @@ bool Enemy::Process()
 {
 	base::Process();
 
-    CharaBase::STATUS old_status = _status;
+	CharaBase::STATUS old_status = _status;
    
-    if(_status == STATUS::NONE)
-    {
-        _status = STATUS::WAIT;
-    }
+	if(_status == STATUS::NONE)
+	{
+		_status = STATUS::WAIT;
+	}
 
 	// ステータスが変わっていないか？
 	if(old_status == _status)
@@ -107,11 +107,11 @@ bool Enemy::Process()
 bool Enemy::Render()
 {
 	base::Render();
-    // 再生時間をセット
-    if(_attach_index != -1)
-    {
-        MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
-    }
+	// 再生時間をセット
+	if(_attach_index != -1)
+	{
+		MV1SetAttachAnimTime(_handle, _attach_index, _play_time);
+	}
 
 	// 位置
 	MV1SetPosition(_handle, _pos);
